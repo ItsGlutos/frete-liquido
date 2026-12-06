@@ -325,10 +325,20 @@ Execute o JAR a partir da raiz do projeto, para que `./calculadora/db` seja enco
 ## Referências
 
 - [Code of conduct](https://www.contributor-covenant.org)
-- [MIT license](https://choosealicense.com/licenses/mit/)
+- [Licença proprietária](LICENSE)
 - [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 - [Semantic Versioning](https://semver.org/lang/pt-BR/)
 
 ## Licença
 
-Este projeto é distribuído sob a licença especificada no arquivo [LICENSE](LICENSE).
+O **Frete Líquido** é um produto proprietário. O código original deste repositório — aplicação web, app
+desktop, API de frete, documentação e design — é distribuído sob a licença descrita em [LICENSE](LICENSE):
+todos os direitos reservados, sem concessão de uso, cópia, modificação, distribuição ou exploração comercial
+sem autorização prévia e por escrito.
+
+Os dois motores oficiais da Receita Federal incorporados ao fork continuam sob a licença **MIT** e mantêm
+seus avisos de copyright. Os créditos e o texto integral estão em
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); o subtree do Simples mantém o arquivo
+[simples-nacional/LICENSE](simples-nacional/LICENSE).
+
+Para licenciamento comercial, entre em contato: <gustavinpinhero123@gmail.com>.

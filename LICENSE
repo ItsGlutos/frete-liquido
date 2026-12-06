@@ -1,21 +1,47 @@
-MIT License
+LICENÇA PROPRIETÁRIA — FRETE LÍQUIDO
+Copyright (c) 2026 Gustavo Pinheiro. Todos os direitos reservados.
 
-Copyright (c) 2026 Receita Federal do Brasil
+Este repositório, o software Frete Líquido e todos os seus componentes originais
+— código-fonte, binários, banco de dados, documentação, textos, imagens, designs
+e demais materiais — são propriedade exclusiva do titular dos direitos autorais.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Nenhuma licença ou autorização de uso, cópia, modificação, distribuição,
+publicação, sublicenciamento ou exploração comercial é concedida por este
+repositório, salvo mediante contrato ou autorização prévia e expressa por escrito
+do titular.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+É expressamente proibido, sem a autorização acima:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+1. usar o software para fins comerciais, inclusive SaaS, consultoria, revenda ou
+   incorporação em outro produto;
+2. copiar, reproduzir, distribuir, publicar, vender, alugar ou emprestar o
+   software, no todo ou em parte;
+3. modificar, adaptar, traduzir, descompilar ou criar obras derivadas;
+4. remover ou alterar avisos de copyright, marca ou propriedade;
+5. disponibilizar o software ou o código-fonte a terceiros.
+
+O acesso ao código-fonte em repositório público, quando existir, tem finalidade
+informativa e não concede qualquer direito além da leitura. O uso do software por
+clientes ou parceiros depende de contrato de licença comercial específico.
+
+COMPONENTES DE TERCEIROS
+
+Os componentes listados em THIRD_PARTY_NOTICES.md permanecem sob suas próprias
+licenças. Em especial, os motores oficiais da Receita Federal incorporados a este
+projeto são distribuídos sob a licença MIT e mantêm os avisos de copyright da
+Receita Federal do Brasil. Esta licença não restringe os direitos que a licença
+MIT concede sobre esses componentes.
+
+SEM GARANTIAS
+
+O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIA DE QUALQUER
+ESPÉCIE, EXPRESSA OU IMPLÍCITA, INCLUINDO, SEM LIMITAÇÃO, GARANTIAS DE
+COMERCIALIZAÇÃO, ADEQUAÇÃO A UM PROPÓSITO ESPECÍFICO E NÃO VIOLAÇÃO. EM NENHUM
+CASO O TITULAR DOS DIREITOS AUTORAIS SERÁ RESPONSÁVEL POR QUALQUER RECLAMAÇÃO,
+DANO OU OUTRA RESPONSABILIDADE, SEJA EM AÇÃO CONTRATUAL, ILÍCITO OU DE OUTRA
+NATUREZA, DECORRENTE DO SOFTWARE OU DO SEU USO.
+
+LICENCIAMENTO COMERCIAL
+
+Para autorização de uso, licenciamento comercial, distribuição ou parceria,
+entre em contato: gustavinpinhero123@gmail.com.

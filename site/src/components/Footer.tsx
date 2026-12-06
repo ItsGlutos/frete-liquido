@@ -30,7 +30,7 @@ export default function Footer() {
               Releases
             </a>
             <a href={LINKS.license} target="_blank" rel="noreferrer">
-              Licença MIT
+              Licença proprietária
             </a>
           </nav>
 

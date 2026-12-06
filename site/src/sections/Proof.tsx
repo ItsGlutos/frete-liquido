@@ -5,7 +5,7 @@ const FACTS = [
   { label: 'Motor do Simples Nacional', value: 'Spring Boot · :8082', href: LINKS.engineSimples },
   { label: 'CBS/IBS', value: 'apurados pelo motor' },
   { label: 'Base de dados', value: 'SQLite · Flyway' },
-  { label: 'Licença', value: 'MIT', href: LINKS.license }
+  { label: 'Licença', value: 'Proprietária', href: LINKS.license }
 ];
 
 const REQUEST = `POST /api/calculadora/regime-geral
