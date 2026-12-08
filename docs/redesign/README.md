@@ -76,6 +76,8 @@ Reproduzir:
 - O app desktop em Avalonia usa os mesmos tokens desde o M1: tema escuro, fontes empacotadas e a
   Norte nativa. O M2 levou o desenho para Horizonte e Comparador; o M3 fechou a Memória com o
   recibo do Norte, cenários salvos/abertos, exportação JSON, bandeja, instância única e atalhos.
-  Ver [desktop/docs/m3-nativo.md](../../desktop/docs/m3-nativo.md).
+  O M4 publicou o executável autocontido, os sidecars e o instalador por usuário. Ver
+  [desktop/docs/m3-nativo.md](../../desktop/docs/m3-nativo.md) e
+  [desktop/docs/m4-nativo.md](../../desktop/docs/m4-nativo.md).
 - O tempo de cálculo continua dependendo dos motores oficiais; a interface mostra o estado "calculando" e o
   resultado anterior fica sinalizado como obsoleto.

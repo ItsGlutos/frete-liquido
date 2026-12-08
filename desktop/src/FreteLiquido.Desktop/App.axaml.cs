@@ -6,6 +6,7 @@ using Avalonia.Platform;
 using Avalonia.Threading;
 using FreteLiquido.Core.Servicos;
 using FreteLiquido.Desktop.Api;
+using FreteLiquido.Desktop.Infrastructure;
 using FreteLiquido.Desktop.Servicos;
 using FreteLiquido.Desktop.ViewModels;
 using FreteLiquido.Desktop.Views;
@@ -77,7 +78,7 @@ public partial class App : Application
                 simulador,
                 "conectados",
                 detalhe,
-                $"0.5.0 · {versaoApi}");
+                $"{VersaoApp.Numero} · {versaoApi}");
             _janela = new MainWindow { DataContext = _principal };
             _principal.DefinirArmazenamento(new ArmazenamentoAvalonia(_janela));
             _janela.Closing += AoFecharJanela;

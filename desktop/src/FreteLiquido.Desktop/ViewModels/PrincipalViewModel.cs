@@ -34,7 +34,7 @@ public sealed class PrincipalViewModel : ObservableObject
             new SimuladorDemonstracao(),
             "Dados de demonstração",
             "Sem conexão com os motores",
-            "0.5.0 · prévia desktop")
+            $"{VersaoApp.Numero} · prévia desktop")
     {
     }
 
@@ -68,7 +68,7 @@ public sealed class PrincipalViewModel : ObservableObject
                     Memoria.Atualizar(consulta, resposta, "Norte · motor oficial");
                 }
             },
-            $"0.5.0 · {statusDetalhe}");
+            $"{VersaoApp.Numero} · {statusDetalhe}");
 
         Calculadora.PropertyChanged += (_, evento) =>
         {
@@ -467,5 +467,5 @@ public sealed class PrincipalViewModel : ObservableObject
     }
 
     private static string VersaoCurta(string versao) =>
-        versao.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "0.5.0";
+        versao.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? VersaoApp.Numero;
 }

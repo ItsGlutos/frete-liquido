@@ -9,6 +9,13 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ### Adicionado
 
+- **Desktop nativo 1.0.0 (M4): pacote autocontido, instalador e fim do launcher Edge.** O build
+  publica `FreteLiquido.exe` single-file .NET 8 para `win-x64` e copia Node, JRE (`jlink`), JARs e
+  banco para a mesma pasta. O instalador Inno Setup instala por usuário em
+  `%LOCALAPPDATA%\Programs\FreteLiquido`, cria atalho no menu Iniciar (e opcional na área de
+  trabalho), registra desinstalador e preserva os cenários. O build também gera ZIP portátil e
+  aceita assinatura com `-Certificado`; sem certificado de produção, o instalador sai não assinado.
+  O launcher que abria o Edge foi removido. Ver [desktop/docs/m4-nativo.md](desktop/docs/m4-nativo.md).
 - **Desktop nativo 0.5.0 (M3): cenários, exportação, bandeja e recibo do Norte.** O formulário salva
   e abre cenários `frete-liquido.cenario` (versão 1) com validação de todos os campos; o botão de
   exportar grava `frete-liquido.relatorio` (versão 1) com o cenário, a resposta do Norte e, quando

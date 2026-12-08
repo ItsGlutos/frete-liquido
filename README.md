@@ -142,52 +142,48 @@ o teto do crédito; apenas o Simples/DAS sem PGDAS e o autônomo/MEI usam faixa 
 Interface local: `http://127.0.0.1:5180` · site do projeto:
 <https://frete-liquido.vercel.app/>
 
-### Pacote portátil (Windows x64)
+### Distribuição do desktop (Windows x64)
 
-Para rodar sem instalar Node, Java ou .NET, gere o pacote executável:
+O app nativo é distribuído com os motores oficiais e os runtimes na mesma pasta. O
+build publica o executável Avalonia autocontido, copia os sidecars, gera o instalador
+por usuário e, opcionalmente, um ZIP portátil:
 
 ```powershell
-.\scripts\build-portatil.ps1
+# na raiz, com os JARs já compilados
+.\scripts\build-desktop.ps1
+
+# só o pacote portátil, ou pacote + ZIP
+.\scripts\build-desktop.ps1 -SemInstalador
+.\scripts\build-portatil.ps1 -Zip
 ```
 
-O resultado fica em `artefatos\FreteLiquido\` (~319 MB): `FreteLiquido.exe` abre a interface em uma
-janela do Edge em modo aplicativo, sobe os dois motores e o servidor Node, e permanece na bandeja do
-sistema para reabrir a janela ou encerrar tudo. Tudo escuta só em `127.0.0.1`.
+O resultado fica em `artefatos\FreteLiquido\` (~363 MB) e o instalador em
+`artefatos\instalador\FreteLiquido-1.0.0-instalador.exe` (~247 MB). A instalação é por
+usuário em `%LOCALAPPDATA%\Programs\FreteLiquido`, sem UAC, com atalho no menu Iniciar,
+atalho opcional na área de trabalho e desinstalador em Aplicativos.
 
 | Conteúdo | Papel |
 |---|---|
-| `FreteLiquido.exe` | launcher (.NET Framework 4.8, embutido no Windows 10/11) |
-| `app/` | interface web de referência, incluindo `tokens.css` e `tema-escuro.css` |
+| `FreteLiquido.exe` | app Avalonia single-file, .NET 8 autocontido |
+| `app/` | BFF Node, interface de referência e referências de diária |
 | `motores/` | os dois JARs oficiais (regime regular e Simples) |
-| `runtime/` | JRE enxuto gerado por `jlink` (~51 MB) |
-| `node/` | `node.exe` (~80 MB) |
+| `runtime/` | JRE enxuto gerado por `jlink` |
+| `node/` | `node.exe` portátil |
 | `calculadora/db/` | base tributária somente leitura |
 | `LEIA-ME.txt`, `versao.txt`, `logs/` | instruções, versões e diagnóstico |
 
-Para conferir o pacote sem abrir a janela:
-
-```powershell
-.\artefatos\FreteLiquido\FreteLiquido.exe --verificar --porta 5198
-```
-
-O launcher reaproveita motores já saudáveis nas portas pedidas, escolhe a próxima porta livre quando
-há conflito e grava `logs\motor-regular.log`, `logs\motor-simples.log` e `logs\app.log`. Requisitos de
-build: JDK 21+ com `jlink`, Node 20+ e .NET Framework 4.8 (presente no Windows).
-
-O app nativo em Avalonia (marcos M1–M3) já é a interface principal do desktop: tema escuro/magma,
-Norte com `/api/norte`, Horizonte com `/api/reforma` + `/api/norte`, Comparador com
-`/api/comparar` e Memória com o recibo nativo do Norte, todos assíncronos. Cenários salvos/abertos,
-exportação JSON, bandeja, instância única e atalhos completam a operação. Ele ainda não está dentro
-deste pacote — o launcher portátil acima abre a UI web no Edge e o empacotamento nativo com os
-sidecars é o M4. Ver [desktop/docs/m1-nativo.md](desktop/docs/m1-nativo.md),
-[desktop/docs/m2-nativo.md](desktop/docs/m2-nativo.md) e
-[desktop/docs/m3-nativo.md](desktop/docs/m3-nativo.md).
+Não é preciso instalar .NET, Java ou Node. O app escuta só em `127.0.0.1`, reaproveita
+serviços saudáveis e usa Job Object para não deixar processo órfão. O instalador desta
+rodada **não está assinado** (não há certificado de código na máquina de build); o
+SmartScreen vai avisar. O caminho de assinatura está em
+[desktop/docs/m4-nativo.md](desktop/docs/m4-nativo.md#assinatura).
 
 O site é uma página editorial em **React 19 + Vite** (`site/`), publicada na Vercel a partir do
 `vercel.json` da raiz. A narrativa apresenta a ideia, responde **para que, como e quando usar**, explica
 o mecanismo e demonstra o exemplo de 2027 no cliente (R$ 1.000,00, SP → BA): crédito e líquido das três
-transportadoras. O download do desktop está reservado em destaque, com aviso de que o instalador chega
-em breve; o cálculo completo continua nos motores locais.
+transportadoras. O instalador do desktop está pronto para distribuição (ainda sem
+assinatura de código); a publicação do download no site fica para a próxima rodada. O
+cálculo completo continua nos motores locais.
 
 As três fotografias são royalty-free (Unsplash License): Barrett Ward, Luke Chesser e Adrian Sulyok.
 O crédito aparece na página, no rodapé e em [site/ASSETS.md](site/ASSETS.md); as imagens são
@@ -218,12 +214,14 @@ crédito de 15,50% e recomendação de renegociar até R$ 65.909,76 (R$ 3.468,93
 
 ### App desktop: Frete Líquido (nativo, .NET + Avalonia)
 
-> **Status (08/12/2026): M3 concluído.** A janela é Avalonia nativa, abre com o tema escuro/magma
+> **Status (08/12/2026): M4 concluído.** A janela é Avalonia nativa, abre com o tema escuro/magma
 > dos tokens, sobe os motores oficiais e cobre Norte, Horizonte, Comparador e Memória. O M3 trouxe
 > cenários salvos/abertos, exportação JSON, recibo nativo do Norte, bandeja, instância única e
-> atalhos. A decisão está na [ADR 002](desktop/docs/adr-002-ui-nativa.md), com os checkpoints
-> [M0](desktop/docs/m0-nativo.md), [M1](desktop/docs/m1-nativo.md),
-> [M2](desktop/docs/m2-nativo.md) e [M3](desktop/docs/m3-nativo.md).
+> atalhos. O M4 publica o executável autocontido com os sidecars, gera o instalador por usuário e
+> aposenta o launcher do Edge. A decisão está na [ADR 002](desktop/docs/adr-002-ui-nativa.md), com
+> os checkpoints [M0](desktop/docs/m0-nativo.md), [M1](desktop/docs/m1-nativo.md),
+> [M2](desktop/docs/m2-nativo.md), [M3](desktop/docs/m3-nativo.md) e
+> [M4](desktop/docs/m4-nativo.md).
 
 A consolidação em software instalável começou pela interface: o **Norte** (diferença vs. hoje) é a
 tela principal, e o horizonte 2025–2033, o comparador e a memória de cálculo ficam em abas
@@ -244,16 +242,20 @@ secundárias. O projeto está em [desktop/](desktop/README.md).
   anual, avisos, premissas e JSON de auditoria;
 - **arquivos e sessão** — cenário `frete-liquido.cenario` (versão 1), relatório
   `frete-liquido.relatorio` (versão 1), bandeja, instância única e atalhos;
+- **distribuição** — executável single-file .NET 8 autocontido, Node portátil, JRE
+  gerado por `jlink`, JARs e banco; instalador Inno Setup por usuário, atalho no menu
+  Iniciar, atalho opcional na área de trabalho e desinstalador;
 - **comandos assíncronos** com debounce de 280 ms, cancelamento da consulta anterior e estado de erro
   com “Tentar de novo” — o resultado antigo fica marcado como desatualizado;
 - **motores oficiais**: partida fria sobe BFF Node e os dois Java em `127.0.0.1`, com Job Object para
   não deixar processo órfão;
-- **testes**: 43/43 (32 no Core + 11 de apresentação, arquivo e instância única); build sem avisos no SDK 8.
+- **testes**: 43/43 no desktop (32 no Core + 11 de apresentação, arquivo e instância única) e
+  95/95 no app web; build sem avisos no SDK 8.
 
 ```powershell
 cd desktop
 dotnet build FreteLiquido.sln
-dotnet test tests/FreteLiquido.Core.Tests
+dotnet test FreteLiquido.sln
 
 # com os serviços de desenvolvimento no ar (reaproveita)
 dotnet run --project src/FreteLiquido.Desktop
@@ -262,6 +264,16 @@ dotnet run --project src/FreteLiquido.Desktop
 dotnet run --project src/FreteLiquido.Desktop -- --porta 5198 --motor 18080 --motor-simples 18082
 ```
 
+Para gerar o pacote e o instalador:
+
+```powershell
+.\scripts\build-desktop.ps1
+```
+
+O instalador sai em `artefatos\instalador\FreteLiquido-1.0.0-instalador.exe`. A
+instalação é por usuário, sem elevação; sem certificado, o binário não é assinado e o
+SmartScreen avisa.
+
 O tema dos dois apps nasce do mesmo `design/tokens.json`:
 
 ```powershell
@@ -269,8 +281,12 @@ O tema dos dois apps nasce do mesmo `design/tokens.json`:
 .\scripts\gerar-tokens.ps1 -Conferir  # falha se os gerados estiverem desatualizados
 ```
 
-O pacote portátil de `artefatos\FreteLiquido\` ainda é o launcher que abre a UI web no Edge; o
-empacotamento do app nativo com os sidecars é o M4.
+O pacote portátil de `artefatos\FreteLiquido\` e o instalador já usam o app nativo:
+o executável abre a janela Avalonia, sobe os sidecars e permanece na bandeja. O
+launcher que abria o Edge foi removido. A assinatura de código e a publicação do
+download ficam para a próxima rodada.
+
+![App instalado, tela Norte](docs/redesign/desktop-nativo/m4-instalado.png)
 
 ![Horizonte nativo: crédito por marco e efeito no caixa](docs/redesign/desktop-nativo/m2-horizonte-fim.png)
 

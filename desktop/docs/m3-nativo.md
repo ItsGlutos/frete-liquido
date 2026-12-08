@@ -1,7 +1,7 @@
 # M3 — cenários, exportação, bandeja e recibo nativo
 
-**Data:** 08/12/2026 · **Status:** concluído · **Versão:** 0.5.0 · **Próxima etapa:** M4
-(empacotamento autocontido, instalador e substituição do launcher Edge)
+**Data:** 08/12/2026 · **Status:** concluído · **Versão:** 0.5.0
+**M4:** concluído em 08/12/2026 — ver [m4-nativo.md](m4-nativo.md).
 
 ## O que foi entregue
 
@@ -122,9 +122,13 @@ dotnet run --project src/FreteLiquido.Desktop
 Na janela: `Ctrl+S` salva o cenário, `Ctrl+O` abre, `Ctrl+E` exporta e `F5` recalcula. Para
 conferir a instância única, feche a janela (ela vai para a bandeja) e execute o app outra vez.
 
-## Próximo passo (M4)
+## Próximo passo (M4, concluído)
 
 1. `publish` autocontido e cópia dos sidecars (Node, JRE, JARs, banco e logs).
 2. Instalador com atalhos, assinatura e atualização.
 3. Substituir `artefatos/FreteLiquido/` (launcher Edge) pelo executável nativo.
 4. Smoke test em máquina limpa, sem .NET/Java/Node instalados.
+
+Concluído no [M4](m4-nativo.md): publish, sidecars, instalador por usuário, substituição
+do launcher e teste com ambiente limpo. A assinatura ficou implementada como opção, mas
+sem certificado de produção nesta rodada; a atualização in-app ficou para depois.

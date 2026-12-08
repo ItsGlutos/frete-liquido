@@ -1,12 +1,12 @@
 # Frete Líquido — desktop
 
-> **Status (08/12/2026): M3 concluído.** A janela é Avalonia nativa, com o tema escuro/magma
-> gerado de [`design/tokens.json`](../design/tokens.json), fontes empacotadas e as telas **Norte**,
-> **Horizonte**, **Comparador** e **Memória** falando com os endpoints oficiais. O M3 trouxe cenários
-> salvos/abertos, exportação JSON, recibo nativo do Norte, bandeja, instância única e atalhos.
-> Decisão na [ADR 002](docs/adr-002-ui-nativa.md); checkpoints em
-> [M0](docs/m0-nativo.md), [M1](docs/m1-nativo.md), [M2](docs/m2-nativo.md) e
-> [M3](docs/m3-nativo.md).
+> **Status (08/12/2026): M4 concluído.** O app Avalonia agora é distribuído como
+> executável autocontido com os sidecars na mesma pasta e instalador por usuário. A
+> janela continua com o tema escuro/magma gerado de [`design/tokens.json`](../design/tokens.json),
+> fontes empacotadas e as telas **Norte**, **Horizonte**, **Comparador** e **Memória**
+> falando com os endpoints oficiais. Decisão na [ADR 002](docs/adr-002-ui-nativa.md);
+> checkpoints em [M0](docs/m0-nativo.md), [M1](docs/m1-nativo.md),
+> [M2](docs/m2-nativo.md), [M3](docs/m3-nativo.md) e [M4](docs/m4-nativo.md).
 
 ![Norte com toolbar de arquivo](../docs/redesign/desktop-nativo/m3-norte.png)
 
@@ -36,6 +36,9 @@
 - **Arquivos e sessão** — salvar/abrir cenário (`frete-liquido.cenario`, versão 1), exportar um
   relatório JSON com Norte, Horizonte e Comparador, aviso flutuante de sucesso/erro, bandeja,
   instância única e atalhos `Ctrl+1…4`, `Ctrl+S`, `Ctrl+O`, `Ctrl+E` e `F5`.
+- **Distribuição** — `FreteLiquido.exe` single-file .NET 8 autocontido, Node portátil, JRE gerado
+  por `jlink`, JARs e banco na mesma pasta. Instalador Inno Setup por usuário, atalho no menu
+  Iniciar, atalho opcional na área de trabalho e desinstalador. O launcher do Edge foi removido.
 
 ## Design system
 
@@ -87,8 +90,8 @@ já alimenta a Norte.
 
 ## Rodar
 
-Requisitos: **.NET SDK 8.0+**, .NET Framework 4.8 (Windows) e, para subir os sidecars, **Node 20+**
-e **JDK 21+**.
+Para desenvolver: **.NET SDK 8.0+** e, para subir os sidecars, **Node 20+** e
+**JDK 21+**. Para gerar a distribuição: **Inno Setup 6/7**.
 
 ```powershell
 cd desktop
@@ -98,6 +101,21 @@ dotnet test tests/FreteLiquido.Core.Tests
 dotnet test tests/FreteLiquido.Desktop.Tests
 dotnet run --project src/FreteLiquido.Desktop
 ```
+
+Para gerar o pacote e o instalador (a partir da raiz, com os JARs já compilados):
+
+```powershell
+.\scripts\build-desktop.ps1
+
+# só o pacote portátil, ou pacote + ZIP
+.\scripts\build-desktop.ps1 -SemInstalador
+.\scripts\build-portatil.ps1 -Zip
+```
+
+As saídas ficam em `artefatos\FreteLiquido\` e
+`artefatos\instalador\FreteLiquido-<versão>-instalador.exe`. O instalador é por
+usuário e não pede elevação. Sem certificado, ele sai **não assinado**; veja
+[M4](docs/m4-nativo.md#assinatura).
 
 Com os serviços de desenvolvimento no ar, o app reaproveita as portas 5180/8080/8082. Para uma
 partida fria em portas alternativas:
@@ -112,8 +130,8 @@ Logs em `logs/app.log`, `logs/motor-regular.log` e `logs/motor-simples.log`.
 
 ### Verificação visual
 
-As capturas do M3 são da janela real em 1725 × 953 (monitor a 125%); as capturas `m1-*` e `m2-*`
-são das rodadas anteriores:
+As capturas do M3 são da janela real em 1725 × 953 (monitor a 125%); a do M4 é do app
+aberto a partir da instalação. As capturas `m1-*` e `m2-*` são das rodadas anteriores:
 
 | Arquivo | Tela |
 |---|---|
@@ -132,13 +150,15 @@ são das rodadas anteriores:
 | `m3-norte.png` | Norte com o toolbar de arquivo |
 | `m3-memoria.png` | recibo nativo do Norte |
 | `m3-memoria-fim.png` | série anual, avisos e premissas |
+| `m4-instalado.png` | app aberto a partir do pacote instalado |
 
 ## Estrutura
 
 ```
 desktop/
   FreteLiquido.sln
-  Directory.Build.props              versão do Avalonia/.NET e versão 0.5.0
+  Directory.Build.props              versão do Avalonia/.NET e versão 1.0.0
+  instalador/FreteLiquido.iss        instalador Inno Setup (por usuário)
   src/
     FreteLiquido.Core/               catálogo, contrato do simulador e formatação pt-BR
     FreteLiquido.Desktop/
@@ -160,14 +180,20 @@ desktop/
     m1-nativo.md                     tokens, tema escuro e Norte nativa
     m2-nativo.md                     Horizonte e Comparador nativos e assíncronos
     m3-nativo.md                     cenários, JSON, bandeja e recibo do Norte
+    m4-nativo.md                     publish autocontido, instalador e pacote portátil
     design-soft-ui.md                sistema anterior (substituído)
   scripts/                           build, publicação, captura e verificação de XAML
 ```
 
+O build de distribuição fica na raiz: `scripts/build-desktop.ps1` e o atalho
+`scripts/build-portatil.ps1`.
+
 ## Próximos passos
 
-1. **M4** — `publish` autocontido + sidecars, instalador assinado e substituição do launcher Edge.
-2. **Depois do M4** — atualização, diagnóstico de campo e assinatura de código.
+1. **Assinatura de código** — certificado de produção, assinar EXE e instalador, validar
+   no SmartScreen.
+2. **Publicação e atualização** — hospedar o instalador assinado, verificar versão e
+   oferecer atualização in-app.
 
 ## Decisões
 
