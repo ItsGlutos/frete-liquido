@@ -10,9 +10,9 @@ rodapé e no README do site.
 
 | Arquivo                 | Autor         | Origem                                                                   | Uso                  |
 | ----------------------- | ------------- | ------------------------------------------------------------------------ | -------------------- |
-| `photos/containers.jpg` | Barrett Ward  | [Unsplash](https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3) | Hero · frete         |
-| `photos/dashboard.jpg`  | Luke Chesser  | [Unsplash](https://images.unsplash.com/photo-1551288049-bebda4e38f71)    | Hero · software      |
-| `photos/warehouse.jpg`  | Adrian Sulyok | [Unsplash](https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d) | Manifesto · operação |
+| `photos/containers.jpg` | Barrett Ward  | [Unsplash](https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3) | Hero — frete         |
+| `photos/dashboard.jpg`  | Luke Chesser  | [Unsplash](https://images.unsplash.com/photo-1551288049-bebda4e38f71)    | Hero — software      |
+| `photos/warehouse.jpg`  | Adrian Sulyok | [Unsplash](https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d) | Manifesto — operação |
 
 - **Licença:** [Unsplash License](https://unsplash.com/license) — uso gratuito, inclusive comercial,
   sem exigência de atribuição. O crédito é mantido por transparência.
@@ -29,12 +29,23 @@ rodapé e no README do site.
 - **Uso:** `og:image` e cartão de compartilhamento.
 - **Data:** 7 de dezembro de 2026.
 
-## `src/assets/desktop/calculadora.png`
+## `src/assets/desktop/`
 
-- **Origem:** `desktop/docs/preview/app-calculadora.png` (captura real da interface do app desktop).
-- **Transformação:** nenhuma; o arquivo é servido como está.
-- **Uso:** prova visual na seção `#desktop` da home.
-- **Legenda na página:** “Captura real da prévia 0.1 · dados de demonstração”.
+Capturas reais do app desktop **Frete Líquido 1.0.0** em tema escuro, com os motores oficiais
+conectados (regime regular, base V0073). Foram geradas em 8 de dezembro de 2026 a partir do build de
+`desktop/src/FreteLiquido.Desktop` em execução, em uma janela de 1725 × 1023 px.
+
+| Arquivo          | Tela        | Uso na seção `#desktop`              |
+| ---------------- | ----------- | ------------------------------------ |
+| `norte.png`      | Norte       | Diferença vs. hoje e painel do cenário |
+| `horizonte.png`  | Horizonte   | Transição do crédito de 2026 a 2033  |
+| `comparador.png` | Comparador  | Ranking de três transportadoras      |
+| `memoria.png`    | Memória     | Recibo do Norte e JSON de auditoria  |
+
+- **Transformação:** nenhuma; os arquivos são servidos como capturados.
+- **Legenda na página:** “Tela · captura real da versão 1.0.0”.
+- **Reprodutibilidade:** o script `.impeccable/review/boot-capture.ps1` sobe os motores, a interface e
+  o app, e captura as quatro abas via UI Automation.
 
 ## `src/assets/norte.png`
 
