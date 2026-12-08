@@ -22,13 +22,19 @@ export default function Hero() {
 
         <div className="hero__intro">
           <p className="lede">
-            O crédito de CBS/IBS não é o mesmo para todo transportador. O Frete Líquido apura o destaque nos dois
-            motores oficiais da Receita e mostra o que sobra para pagar — com a memória de cada número.
+            O crédito de CBS/IBS não é o mesmo para todo transportador. O Frete Líquido apura o
+            destaque nos dois motores oficiais da Receita e mostra o que sobra para pagar — com a
+            memória de cada número.
           </p>
 
           <div className="hero__actions">
             <Magnet padding={70} magnetStrength={4.5} maxOffset={7} wrapperClassName="cta-magnet">
-              <a className="btn btn--primary" href={LINKS.linkedin} target="_blank" rel="noreferrer">
+              <a
+                className="btn btn--primary"
+                href={LINKS.linkedin}
+                target="_blank"
+                rel="noreferrer"
+              >
                 Falar com o time
                 <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
                   <path

@@ -10,8 +10,8 @@ export default function Footer() {
               Frete Líquido<span className="brand__dot">.</span>
             </p>
             <p className="foot__desc">
-              O custo do frete depois do crédito de CBS/IBS. CBS/IBS apurados pelos motores oficiais da Receita
-              Federal.
+              O custo do frete depois do crédito de CBS/IBS. CBS/IBS apurados pelos motores oficiais
+              da Receita Federal.
             </p>
             <a className="foot__contact" href={LINKS.linkedin} target="_blank" rel="noreferrer">
               Falar com o time <span aria-hidden="true">↗</span>

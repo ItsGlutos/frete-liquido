@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Vitrine: React 19 + Vite + TypeScript, publicada no GitHub Pages a partir de `site/`.
+Vitrine: React 19 + Vite + TypeScript, publicada na Vercel a partir de `site/`.
 Produto: aplicação Node + SPA em `app/`, dois motores Spring Boot oficiais (regime regular na 8080 e
 Simples Nacional na 8082) e app desktop .NET 8 + Avalonia em `desktop/`.
 
@@ -54,7 +54,9 @@ teto do crédito é o destaque; a diferença entre regimes é o que a planilha n
 - B2C: crédito zero, custo é o preço cheio.
 - Alíquotas de 2027–2033 são premissa de referência (LC 214/2025); a resolução do Senado pode mudar o
   número. O produto deve nomear a certeza (Lei, Referência, Premissa).
-- A vitrine é estática: não há backend hospedado nem cálculo server-side no Pages.
+- A vitrine é estática: não há backend hospedado nem cálculo server-side na Vercel.
+- Distribuição: o Frete Líquido é proprietário (`LICENSE`); uso por clientes ou parceiros depende de
+  contrato de licença comercial. Apenas os motores oficiais da Receita Federal permanecem sob MIT.
 
 ## Brand Commitments
 
@@ -69,7 +71,8 @@ teto do crédito é o destaque; a diferença entre regimes é o que a planilha n
 - `app/docs/capturas/` — capturas reais do app (Norte, Horizonte, Comparador, Memória, mobile).
 - `app/README.md` — tabela de aceite de 2027: R$ 155,00 / R$ 85,00 / R$ 23,85 de crédito para R$ 1.000,00.
 - `ARCHITECTURE.md` e `docs/frete.md` — arquitetura dos dois motores e cronograma.
-- Release do desktop no GitHub; licença MIT; motores oficiais públicos da Receita Federal.
+- Release do desktop no GitHub; motores oficiais públicos da Receita Federal (MIT); licença do produto
+  proprietária (`LICENSE`, desde 05/12/2026).
 - Não há clientes, depoimentos, preços ou SLA confirmados; a vitrine não deve inventá-los.
 
 ## Product Principles

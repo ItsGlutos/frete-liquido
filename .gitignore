@@ -53,6 +53,7 @@ node_modules/
 Thumbs.db
 .env
 site/dist/
+site/coverage/
 .preview/
 
 # estado local das ferramentas de design (Impeccable)

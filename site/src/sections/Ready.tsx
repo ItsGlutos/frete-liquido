@@ -38,8 +38,8 @@ export default function Ready() {
         </header>
 
         <p className="sec-lede">
-          Do delta contra hoje à resposta bruta do motor. Cada número traz o selo de certeza — Lei, Referência ou
-          Premissa — para você saber o que está decidindo.
+          Do delta contra hoje à resposta bruta do motor. Cada número traz o selo de certeza — Lei,
+          Referência ou Premissa — para você saber o que está decidindo.
         </p>
 
         <figure className="shot">

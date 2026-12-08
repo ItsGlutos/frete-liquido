@@ -8,11 +8,16 @@ export default function Closing() {
           <h2>Traga o seu frete. A conta a gente confere.</h2>
           <div className="closing__copy">
             <p>
-              Se você paga frete e quer entender o que a reforma faz com o seu custo — ou quer rodar a calculadora com
-              os seus números —, fale com o time.
+              Se você paga frete e quer entender o que a reforma faz com o seu custo — ou quer rodar
+              a calculadora com os seus números —, fale com o time.
             </p>
             <div className="closing__actions">
-              <a className="btn btn--primary" href={LINKS.linkedin} target="_blank" rel="noreferrer">
+              <a
+                className="btn btn--primary"
+                href={LINKS.linkedin}
+                target="_blank"
+                rel="noreferrer"
+              >
                 Falar com o time
                 <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
                   <path
@@ -29,8 +34,8 @@ export default function Closing() {
               </a>
             </div>
             <p className="fine">
-              Simulação, não apuração fiscal. Os números do exemplo são do aceite do projeto, com CBS/IBS apurados
-              pelos motores oficiais.
+              Simulação, não apuração fiscal. Os números do exemplo são do aceite do projeto, com
+              CBS/IBS apurados pelos motores oficiais.
             </p>
           </div>
         </div>

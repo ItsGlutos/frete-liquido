@@ -137,11 +137,17 @@ o teto do crédito; apenas o Simples/DAS sem PGDAS e o autônomo/MEI usam faixa 
 ```
 
 Interface local: `http://127.0.0.1:5180` · site do projeto:
-<https://itsglutos.github.io/frete-liquido/>
+<https://frete-liquido.vercel.app/>
 
-O site é uma vitrine em **React 19 + Vite** (`site/`), publicada pelo workflow do Pages. A folha de
-conferência da página inicial recalcula o exemplo de 2027 no cliente (R$ 1.000,00, SP → BA) e mostra o
-crédito e o líquido das três transportadoras; o cálculo completo continua nos motores locais.
+O site é uma página editorial em **React 19 + Vite** (`site/`), publicada na Vercel a partir do
+`vercel.json` da raiz. A narrativa apresenta a ideia, responde **para que, como e quando usar**, explica
+o mecanismo e demonstra o exemplo de 2027 no cliente (R$ 1.000,00, SP → BA): crédito e líquido das três
+transportadoras. O download do desktop está reservado em destaque, com aviso de que o instalador chega
+em breve; o cálculo completo continua nos motores locais.
+
+As três fotografias são royalty-free (Unsplash License): Barrett Ward, Luke Chesser e Adrian Sulyok.
+O crédito aparece na página, no rodapé e em [site/ASSETS.md](site/ASSETS.md); as imagens são
+ilustrativas e não retratam clientes ou operações reais.
 
 ```bash
 cd site

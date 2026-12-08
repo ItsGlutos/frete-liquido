@@ -109,7 +109,8 @@ const mod = (value: number, base: number) => ((value % base) + base) % base;
 const wrap = (offset: number) => mod(offset + 5, 10) - 5;
 
 const prefersReduced = () =>
-  typeof window !== 'undefined' && (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
+  typeof window !== 'undefined' &&
+  (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
 
 const stepBetween = (from: number, to: number, direction: string) => {
   const up = mod(to - from, 10);
@@ -159,7 +160,13 @@ const slotsFor = (formatter: Intl.NumberFormat, digits: string[], value: number)
         }
       });
     } else if (part.type === 'group') {
-      slots.push({ key: `g${place}`, kind: 'symbol', digit: 0, text: part.value, rank: 1 - 2 * place });
+      slots.push({
+        key: `g${place}`,
+        kind: 'symbol',
+        digit: 0,
+        text: part.value,
+        rank: 1 - 2 * place
+      });
     } else if (part.type === 'decimal') {
       slots.push({ key: 'd', kind: 'symbol', digit: 0, text: part.value, rank: 0.5 });
     } else {
@@ -337,10 +344,13 @@ function Counter({
           const steps = Math.ceil(left * 240);
           const dt = left / steps;
           for (let i = 0; i < steps; i++) {
-            item.vel += (-omega * omega * (item.pos - item.target) - 2 * zeta * omega * item.vel) * dt;
+            item.vel +=
+              (-omega * omega * (item.pos - item.target) - 2 * zeta * omega * item.vel) * dt;
             item.pos += item.vel * dt;
             item.shownVel +=
-              (-presence * presence * (item.shown - item.shownTarget) - 2 * presence * item.shownVel) * dt;
+              (-presence * presence * (item.shown - item.shownTarget) -
+                2 * presence * item.shownVel) *
+              dt;
             item.shown += item.shownVel * dt;
           }
         }
@@ -384,7 +394,9 @@ function Counter({
     const e = engine.current;
     const s = settingsRef.current;
     if (!e.ready) {
-      slots.forEach(slot => e.items.set(slot.key, makeItem(slot, slot.kind === 'digit' ? slot.digit : 0, 1)));
+      slots.forEach(slot =>
+        e.items.set(slot.key, makeItem(slot, slot.kind === 'digit' ? slot.digit : 0, 1))
+      );
       e.ready = true;
       e.value = amount;
       return;
@@ -541,7 +553,9 @@ function Counter({
   }, []);
 
   const affix = (node: ReactNode) =>
-    node === undefined || node === null || node === false ? null : <span className={AFFIX}>{node}</span>;
+    node === undefined || node === null || node === false ? null : (
+      <span className={AFFIX}>{node}</span>
+    );
 
   return (
     <span

@@ -18,8 +18,8 @@ export default function Run() {
           <div className="run__copy">
             <h2>Roda local, com os motores oficiais.</h2>
             <p>
-              A vitrine é estática; a conta não. Um comando sobe os dois motores, espera as portas e abre a interface.
-              Se os JARs ainda não existem, o script mostra o build que falta.
+              A vitrine é estática; a conta não. Um comando sobe os dois motores, espera as portas e
+              abre a interface. Se os JARs ainda não existem, o script mostra o build que falta.
             </p>
             <ul className="req" aria-label="Requisitos">
               <li>Java 25</li>
@@ -36,8 +36,8 @@ export default function Run() {
               </a>
             </div>
             <p className="fine run__fine">
-              Desktop para Windows x64, autocontido: não exige .NET instalado. A interface web completa roda junto com
-              os motores.
+              Desktop para Windows x64, autocontido: não exige .NET instalado. A interface web
+              completa roda junto com os motores.
             </p>
           </div>
 

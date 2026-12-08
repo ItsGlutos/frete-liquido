@@ -12,7 +12,13 @@ export default function Header() {
     <header className="topbar">
       <div className="shell topbar__inner">
         <a className="brand" href="#top" aria-label="Frete Líquido, início">
-          <svg className="brand__mark" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+          <svg
+            className="brand__mark"
+            viewBox="0 0 32 32"
+            width="22"
+            height="22"
+            aria-hidden="true"
+          >
             <path
               d="M13 7H8v18h5M19 7h5v18h-5"
               fill="none"
@@ -38,7 +44,13 @@ export default function Header() {
         <a className="topbar__cta" href={LINKS.linkedin} target="_blank" rel="noreferrer">
           Falar com o time
           <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-            <path d="M3 13 13 3M6 3h7v7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" />
+            <path
+              d="M3 13 13 3M6 3h7v7"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="square"
+            />
           </svg>
         </a>
       </div>

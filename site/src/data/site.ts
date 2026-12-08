@@ -74,7 +74,14 @@ export type HorizonPoint = {
 /** Regime regular, R$ 1.000,00, SP → BA, preço travado (aceite do projeto). */
 export const HORIZON: HorizonPoint[] = [
   { year: 2026, load: 0.1625, credit: 0.1625, net: 837.5, delta: 0, note: 'Hoje' },
-  { year: 2027, load: 0.155, credit: 0.155, net: 845, delta: 7.5, note: 'Primeiro ano acima de hoje' },
+  {
+    year: 2027,
+    load: 0.155,
+    credit: 0.155,
+    net: 845,
+    delta: 7.5,
+    note: 'Primeiro ano acima de hoje'
+  },
   { year: 2029, load: 0.1665, credit: 0.1665, net: 833.5, delta: -4, note: 'IBS começa a subir' },
   { year: 2033, load: 0.27, credit: 0.27, net: 730, delta: -107.5, note: 'Regime pleno' }
 ];

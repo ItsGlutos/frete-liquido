@@ -1,4 +1,5 @@
 import { LINKS } from '../data/site';
+import SectionHead from '../components/SectionHead';
 
 const FACTS = [
   { label: 'Motor do regime regular', value: 'Spring Boot · :8080', href: LINKS.engineRegular },
@@ -32,17 +33,15 @@ const RESPONSE = `{
 
 export default function Proof() {
   return (
-    <section className="section" id="prova">
+    <section className="edi-section" id="prova" aria-labelledby="prova-title">
       <div className="shell">
-        <header className="sec-head">
-          <h2>Nenhuma alíquota é inventada.</h2>
-          <p className="sec-note">Dois motores oficiais · LC 214/2025</p>
-        </header>
-
-        <p className="sec-lede">
-          O app não recria o cronograma da reforma. Ele chama o motor do regime regular ou o do Simples Nacional e usa
-          o destaque do documento como teto do crédito.
-        </p>
+        <SectionHead
+          index="06"
+          id="prova-title"
+          title="Nenhuma alíquota é inventada."
+          lede="O app não recria o cronograma da reforma. Ele chama o motor do regime regular ou o do Simples Nacional e usa o destaque do documento como teto do crédito."
+          note="Dois motores oficiais · LC 214/2025"
+        />
 
         <div className="proof">
           <div className="proof__facts">
@@ -65,9 +64,9 @@ export default function Proof() {
             </dl>
 
             <p className="proof__note">
-              O motor devolve CBS/IBS e a memória. O ICMS e o PIS/COFINS entram pelo cronograma da LC 214/2025; na
-              conta do crédito, o destaque é o limite. Quando o motor não responde, o app mostra o erro e o comando
-              para subir — não inventa um cálculo de reserva.
+              O motor devolve CBS/IBS e a memória. O ICMS e o PIS/COFINS entram pelo cronograma da
+              LC 214/2025; na conta do crédito, o destaque é o limite. Quando o motor não responde,
+              o app mostra o erro e o comando para subir — não inventa um cálculo de reserva.
             </p>
           </div>
 
@@ -85,8 +84,8 @@ export default function Proof() {
               </pre>
             </div>
             <p className="contract__caption">
-              Recorte da API · 2027 · R$ 1.000,00 · CBS R$ 84,00 + IBS R$ 1,00. O ICMS de R$ 70,00 é composto pelo
-              cronograma e entra na conta do crédito do regime regular.
+              Recorte da API · 2027 · R$ 1.000,00 · CBS R$ 84,00 + IBS R$ 1,00. O ICMS de R$ 70,00 é
+              composto pelo cronograma e entra na conta do crédito do regime regular.
             </p>
           </div>
         </div>

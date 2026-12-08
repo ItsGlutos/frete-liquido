@@ -67,7 +67,10 @@ let detach: (() => void) | null = null;
 const reach = (rect: DOMRect, pointer: Point) => {
   const dx = pointer.x - (rect.left + rect.width / 2);
   const dy = pointer.y - (rect.top + rect.height / 2);
-  const outside = Math.hypot(Math.max(0, Math.abs(dx) - rect.width / 2), Math.max(0, Math.abs(dy) - rect.height / 2));
+  const outside = Math.hypot(
+    Math.max(0, Math.abs(dx) - rect.width / 2),
+    Math.max(0, Math.abs(dy) - rect.height / 2)
+  );
   return { dx, dy, outside };
 };
 
@@ -179,7 +182,8 @@ const Magnet = ({
         velocity[key] += (force / s.mass) * dt;
         current[key] += velocity[key] * dt;
         const epsilon = key === 'scale' ? 0.001 : 0.05;
-        if (Math.abs(target[key] - current[key]) > epsilon || Math.abs(velocity[key]) > epsilon) resting = false;
+        if (Math.abs(target[key] - current[key]) > epsilon || Math.abs(velocity[key]) > epsilon)
+          resting = false;
       });
       return resting;
     };
@@ -216,7 +220,9 @@ const Magnet = ({
       const { x, y, tiltX, tiltY, scale } = current;
       const turned = Math.abs(tiltX) > 0.01 || Math.abs(tiltY) > 0.01;
       inner.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)${
-        turned ? ` perspective(800px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)` : ''
+        turned
+          ? ` perspective(800px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`
+          : ''
       }${Math.abs(scale - 1) > 0.0005 ? ` scale(${scale.toFixed(4)})` : ''}`;
     };
 

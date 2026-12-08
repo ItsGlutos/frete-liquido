@@ -1,30 +1,35 @@
-import Header from './components/Header';
-import Hero from './components/Hero';
+import DownloadProvider from './lib/DownloadProvider';
+import SiteHeader from './components/SiteHeader';
+import EditorialHero from './components/EditorialHero';
+import Manifesto from './components/Manifesto';
+import UseCases from './components/UseCases';
 import Mechanism from './sections/Mechanism';
+import Demo from './components/Demo';
 import Horizon from './sections/Horizon';
 import Proof from './sections/Proof';
-import Ready from './sections/Ready';
-import Run from './sections/Run';
-import Closing from './sections/Closing';
-import Footer from './components/Footer';
+import DownloadBand from './components/DownloadBand';
+import ContactBand from './components/ContactBand';
+import SiteFooter from './components/SiteFooter';
 
 export default function App() {
   return (
-    <>
+    <DownloadProvider>
       <a className="skip" href="#conteudo">
         Ir para o conteúdo
       </a>
-      <Header />
-      <main id="conteudo">
-        <Hero />
+      <SiteHeader />
+      <main id="conteudo" tabIndex={-1}>
+        <EditorialHero />
+        <Manifesto />
+        <UseCases />
         <Mechanism />
+        <Demo />
         <Horizon />
         <Proof />
-        <Ready />
-        <Run />
-        <Closing />
+        <DownloadBand />
+        <ContactBand />
       </main>
-      <Footer />
-    </>
+      <SiteFooter />
+    </DownloadProvider>
   );
 }

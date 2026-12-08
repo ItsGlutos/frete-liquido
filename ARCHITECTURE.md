@@ -10,7 +10,7 @@ O projeto tem três partes executáveis e uma vitrine estática:
 | Motor do regime regular | Java 25 / Spring Boot | `8080` | apura CBS/IBS do regime regular e devolve a memória |
 | Motor do Simples Nacional | Java 25 / Spring Boot | `8082` | apura CBS/IBS do Simples (CT-e, NF-e, NFS-e) |
 | Aplicação | Node 20+ (sem dependências) | `5180` | valida a entrada, escolhe o motor, aplica a regra do regime e serve a SPA de quatro views |
-| Vitrine | HTML + CSS estáticos | — | site do projeto no GitHub Pages |
+| Vitrine | React 19 + Vite | — | site do projeto na Vercel |
 
 Os motores são forks locais de
 [`calculadora-rtc-regime-regular`](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular) e
@@ -237,12 +237,12 @@ Simples resolve o anexo e a vigência.
 │   ├── public/              # index.html, estilo-base.css, styles.css, app.js e legado/
 │   └── docs/                # capturas usadas na documentação
 ├── simples-nacional/        # subtree do motor do Simples (Java/Spring)
-├── site/                    # vitrine React/Vite publicada no GitHub Pages
+├── site/                    # vitrine React/Vite publicada na Vercel
 ├── src/                     # motor do regime regular (Java/Spring)
 ├── docs/                    # documentação do motor e do simulador de frete
 ├── scripts/                 # utilitários de teste dos motores e da interface
 ├── run.ps1                  # sobe os dois motores + aplicação
-└── .github/workflows/       # deploy do site no Pages
+└── .github/workflows/       # CI do site e deploy via Vercel
 ```
 
 ## Rodar, testar e publicar
@@ -276,9 +276,6 @@ endpoint `POST /api/comparar` com duas transportadoras de R$ 1.000,00 (Simples/D
 devolve o híbrido em primeiro, com R$ 915,00 contra R$ 976,15. Em 2033, sem PGDAS, o Simples/DAS cai na
 estimativa de 2% (R$ 980,00) e o híbrido fica em R$ 730,00.
 
-Publicação: o workflow `.github/workflows/pages.yml` instala `site/`, roda `npm run build` e publica
-`site/dist` no GitHub Pages a cada push em `main` que altere o site. A base do Vite é derivada do nome do
-repositório (`VITE_BASE`) e a URL canônica de `VITE_SITE_URL`; renomear o repositório não quebra os
-assets. A página é uma vitrine: o cálculo real depende dos motores e do Node rodando localmente. Os
-números da folha de conferência vêm da tabela de aceite de 2027 e são calculados no cliente apenas para
-demonstrar a proporção entre crédito e líquido.
+Publicação: o deploy é feito na Vercel a partir do `vercel.json` da raiz, que instala e builda `site/` e publica `site/dist`.
+O workflow `.github/workflows/site.yml` apenas verifica lint, testes e build em cada push; não há deploy no GitHub Pages.
+A página é uma vitrine: o cálculo real depende dos motores e do Node rodando localmente. Os números da folha de conferência vêm da tabela de aceite de 2027 e são calculados no cliente apenas para demonstrar a proporção entre crédito e líquido.

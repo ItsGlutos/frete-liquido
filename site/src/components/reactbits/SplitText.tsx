@@ -100,14 +100,22 @@ const SplitText = ({
       const marginValue = marginMatch ? parseFloat(marginMatch[1]) : 0;
       const marginUnit = marginMatch ? marginMatch[2] || 'px' : 'px';
       const sign =
-        marginValue === 0 ? '' : marginValue < 0 ? `-=${Math.abs(marginValue)}${marginUnit}` : `+=${marginValue}${marginUnit}`;
+        marginValue === 0
+          ? ''
+          : marginValue < 0
+            ? `-=${Math.abs(marginValue)}${marginUnit}`
+            : `+=${marginValue}${marginUnit}`;
       const start = `top ${startPct}%${sign}`;
 
       const look =
         effect === 'fade'
           ? { from: { opacity: 0 }, to: { opacity: 1 }, ease: 'power2.out' }
           : effect === 'blur'
-            ? { from: { opacity: 0, filter: 'blur(10px)' }, to: { opacity: 1, filter: 'blur(0px)' }, ease: 'power2.out' }
+            ? {
+                from: { opacity: 0, filter: 'blur(10px)' },
+                to: { opacity: 1, filter: 'blur(0px)' },
+                ease: 'power2.out'
+              }
             : { from: { opacity: 0, yPercent: 110 }, to: { opacity: 1, yPercent: 0 }, ease };
 
       let pieces: Element[] = [];
@@ -148,7 +156,20 @@ const SplitText = ({
       setReady(true);
     },
     {
-      dependencies: [text, delay, duration, ease, splitType, threshold, rootMargin, staggerFrom, mask, effect, trigger, fontsLoaded],
+      dependencies: [
+        text,
+        delay,
+        duration,
+        ease,
+        splitType,
+        threshold,
+        rootMargin,
+        staggerFrom,
+        mask,
+        effect,
+        trigger,
+        fontsLoaded
+      ],
       scope: ref as React.RefObject<HTMLElement>,
       revertOnUpdate: true
     }

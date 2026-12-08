@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { COMPOSITION_ROWS, money, percent } from '../data/site';
 import { useInView } from '../lib/useInView';
+import SectionHead from '../components/SectionHead';
 
 const BASE = 1000;
 const SCALE = 0.3;
@@ -48,17 +49,21 @@ export default function Mechanism() {
   });
 
   return (
-    <section className="section" id="mecanismo" ref={ref} data-inview={inView ? 'true' : 'false'}>
+    <section
+      className="edi-section"
+      id="mecanismo"
+      ref={ref}
+      aria-labelledby="mecanismo-title"
+      data-inview={inView ? 'true' : 'false'}
+    >
       <div className="shell">
-        <header className="sec-head">
-          <h2>O destaque não é o crédito.</h2>
-          <p className="sec-note">2027 · R$ 1.000,00 · SP → BA</p>
-        </header>
-
-        <p className="sec-lede">
-          Todo CT-e destaca CBS/IBS. O que muda é quanto desse destaque o seu regime consegue aproveitar — e o que fica
-          no caminho.
-        </p>
+        <SectionHead
+          index="03"
+          id="mecanismo-title"
+          title="O destaque não é o crédito."
+          lede="Todo CT-e destaca CBS/IBS. O que muda é quanto desse destaque o seu regime consegue aproveitar — e o que fica no caminho."
+          note="2027 · R$ 1.000,00 · SP → BA"
+        />
 
         <div className="mech">
           <ol className="steps">
@@ -135,8 +140,9 @@ export default function Mechanism() {
         <div className="mech__note">
           <span className="mech__note-label">A diferença</span>
           <p>
-            No Simples híbrido, <strong>R$ 70,00 de ICMS</strong> por R$ 1.000,00 ficam no DAS do transportador e não
-            voltam como crédito. É o que faz a diária mais barata custar mais depois da conta.
+            No Simples híbrido, <strong>R$ 70,00 de ICMS</strong> por R$ 1.000,00 ficam no DAS do
+            transportador e não voltam como crédito. É o que faz a diária mais barata custar mais
+            depois da conta.
           </p>
         </div>
       </div>

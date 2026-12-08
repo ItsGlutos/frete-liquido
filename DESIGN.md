@@ -270,3 +270,17 @@ O sistema é retangular com cantos de **4 px** em botões, navegação, callouts
 - **Don't** esconder o insight ou a composição no mobile em vez de refluí-los.
 - **Don't** deixar o resultado grande obsoleto depois de uma edição sem sinalizar.
 - **Don't** grafar hex fora dos tokens; componentes usam `var(--…)`.
+
+## Camada editorial do site (2026)
+
+A home do site usa o mesmo sistema de tokens em uma composição de campanha, não em uma grade de cards:
+
+- **Índice na linha do título.** O número da seção (`01`–`06`) fica na coluna esquerda do `h2`, em IBM Plex Mono magma, alinhado ao topo do título — nunca como kicker acima dele.
+- **Fita de conferência.** O exemplo de 2027 aparece como uma tabela estreita em `--shell`, com linhas de 1 px, valores em mono tabular e a nota "Exemplo" visível.
+- **Fotografia documental.** Imagens royalty-free do Unsplash em preto e branco (`filter: grayscale`), recortes retangulares, legenda com autor e licença em 11 px. As imagens são ilustrativas e sempre creditadas.
+- **Texto que se preenche.** O manifesto usa palavras em `--muted` que passam a `--ink` conforme a rolagem. A versão não preenchida mantém contraste AA (6,5:1) e o efeito é desligado em `prefers-reduced-motion`.
+- **Ritmo.** Seções alternam título grande, tabela, prosa e silêncio; o fio de 1 px e o espaço fazem a separação. O magma fica nos índices, no CTA, nos links ativos e no foco.
+- **Download reservado.** O botão magma existe em três pontos; ao ser ativado, rola até a seção `#download`, revela um aviso `role="status"` e move o foco para ele. Não há download real nesta fase.
+- **Piso de texto.** Apoio, legendas e notas usam 12 px; rótulos funcionais (nav, tabela, metadados) seguem em 11 px, conforme o piso existente.
+
+Nenhum token novo de cor ou tipografia foi introduzido; a camada usa apenas `var(--…)` e as famílias já definidas.

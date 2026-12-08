@@ -10,7 +10,10 @@ function clampBase(value: number) {
 }
 
 function parseDraft(value: string) {
-  const normalized = value.replace(/\./g, '').replace(',', '.').replace(/[^\d.]/g, '');
+  const normalized = value
+    .replace(/\./g, '')
+    .replace(',', '.')
+    .replace(/[^\d.]/g, '');
   const number = Number(normalized);
   return Number.isFinite(number) ? number : NaN;
 }
@@ -99,7 +102,7 @@ export default function Ledger() {
                   type="button"
                   className={`preset${base === value ? ' preset--active' : ''}`}
                   aria-pressed={base === value}
-                  aria-label={`Base de ${money(value)}`}
+                  aria-label={`${value === 1000 ? '1 mil' : value === 10000 ? '10 mil' : '66,5 mil'} — base de ${money(value)}`}
                   onClick={() => applyPreset(value)}
                 >
                   {value === 1000 ? '1 mil' : value === 10000 ? '10 mil' : '66,5 mil'}
@@ -136,7 +139,8 @@ export default function Ledger() {
 
       <table className="ledger">
         <caption className="sr-only">
-          Mesmo preço nominal, regimes diferentes: crédito e custo líquido de 2027 para cada transportadora.
+          Mesmo preço nominal, regimes diferentes: crédito e custo líquido de 2027 para cada
+          transportadora.
         </caption>
         <thead>
           <tr>
@@ -150,7 +154,10 @@ export default function Ledger() {
         </thead>
         <tbody>
           {rows.map(row => (
-            <tr key={row.id} className={row.alert ? 'ledger__row ledger__row--alert' : 'ledger__row'}>
+            <tr
+              key={row.id}
+              className={row.alert ? 'ledger__row ledger__row--alert' : 'ledger__row'}
+            >
               <th scope="row" className="ledger__who">
                 <span className="ledger__name">
                   {row.name}
@@ -167,9 +174,14 @@ export default function Ledger() {
                   <span className="ledger__pct">{row.rateLabel}</span>
                 </span>
                 <span className="credit-bar" aria-hidden="true">
-                  <span className="credit-bar__fill" style={{ width: `${(row.rate / 0.27) * 100}%` }} />
+                  <span
+                    className="credit-bar__fill"
+                    style={{ width: `${(row.rate / 0.27) * 100}%` }}
+                  />
                 </span>
-                {row.alert ? <span className="ledger__alert">crédito efetivo abaixo de 4%</span> : null}
+                {row.alert ? (
+                  <span className="ledger__alert">crédito efetivo abaixo de 4%</span>
+                ) : null}
               </td>
               <td data-label="Custo líquido" className="ledger__net">
                 <Counter
@@ -192,14 +204,16 @@ export default function Ledger() {
         <p className="spread">
           <span className="spread__value num">{money(spread)}</span>
           <span>
-            separam <strong>{best.name.replace(' Logística', '').replace(' Transportes', '')}</strong> de{' '}
-            <strong>{worst.name.replace(' Logística', '').replace(' Transportes', '')}</strong> — no mesmo preço
-            nominal.
+            separam{' '}
+            <strong>{best.name.replace(' Logística', '').replace(' Transportes', '')}</strong> de{' '}
+            <strong>{worst.name.replace(' Logística', '').replace(' Transportes', '')}</strong> — no
+            mesmo preço nominal.
           </span>
         </p>
         <p className="fine">
-          Exemplo do aceite do projeto · {money(base).replace(/\s/g, ' ')} · SP → BA · 2027 · B2B · Simples/DAS com as
-          alíquotas efetivas do PGDAS (CBS 2,3591% + IBS 0,0260%) · simulação, não apuração fiscal.
+          Exemplo do aceite do projeto · {money(base).replace(/\s/g, ' ')} · SP → BA · 2027 · B2B ·
+          Simples/DAS com as alíquotas efetivas do PGDAS (CBS 2,3591% + IBS 0,0260%) · simulação,
+          não apuração fiscal.
         </p>
       </div>
     </section>
