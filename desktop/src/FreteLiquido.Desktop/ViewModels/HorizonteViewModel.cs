@@ -1,264 +1,274 @@
-using System.Collections.ObjectModel;
-using FreteLiquido.Core.Modelos;
 using FreteLiquido.Core.Servicos;
+using FreteLiquido.Desktop.Api;
 using FreteLiquido.Desktop.Infrastructure;
 
 namespace FreteLiquido.Desktop.ViewModels;
 
 /// <summary>
-/// Aba secundária: o mesmo frete ano a ano, com três leituras — custo líquido,
-/// crédito e carga — e dois cenários de preço (contrato congelado ou repasse).
+/// Horizonte: a trajetória do crédito na reforma e a diferença de custo ano a
+/// ano no preço travado. A tela combina /api/reforma (marcos e caixa) com
+/// /api/norte (ΔCusto, ΔCaixa, ΔCrédito, preço-teto e certeza) em paralelo.
+/// Cada novo cenário cancela a consulta anterior; só a última resposta entra.
 /// </summary>
 public sealed class HorizonteViewModel : ObservableObject
 {
+    private readonly ReformaApi? _reforma;
+    private readonly NorteApi? _norte;
     private readonly ISimuladorFrete _simulador;
 
-    private EntradaSimulacao? _entrada;
-    private IReadOnlyList<AnoReforma> _serie = Array.Empty<AnoReforma>();
-    private bool _comRepasse;
-    private string _metrica = MetricaLiquido;
-    private string _nota = string.Empty;
+    private CancellationTokenSource? _cancelamento;
+    private int _versao;
+    private ConsultaNorte? _consulta;
+    private ConsultaNorte? _ultimaConsulta;
+    private ReformaResposta? _ultimaReforma;
+    private HorizonteTela _tela = HorizonteTela.Vazia;
+    private bool _carregando;
+    private bool _temErro;
+    private bool _desatualizado;
+    private string _mensagemErro = string.Empty;
+    private string _detalheErro = string.Empty;
 
-    public const string MetricaLiquido = "liquido";
-    public const string MetricaCredito = "credito";
-    public const string MetricaCarga = "carga";
-
-    public HorizonteViewModel(ISimuladorFrete simulador)
+    public HorizonteViewModel(ReformaApi? reforma, NorteApi? norte, ISimuladorFrete simulador)
     {
+        _reforma = reforma;
+        _norte = norte;
         _simulador = simulador;
+        TentarNovamenteCommand = new AsyncRelayCommand(TentarNovamenteAsync);
     }
 
-    public ObservableCollection<BarraAno> Barras { get; } = new();
+    public AsyncRelayCommand TentarNovamenteCommand { get; }
 
-    public ObservableCollection<ItemKpi> Kpis { get; } = new();
-
-    public ObservableCollection<LinhaAno> Linhas { get; } = new();
-
-    public string Nota
+    public HorizonteTela Tela
     {
-        get => _nota;
-        private set => Definir(ref _nota, value);
-    }
-
-    public string TituloMetrica => _metrica switch
-    {
-        MetricaCredito => "Crédito total",
-        MetricaCarga => "Carga destacada",
-        _ => "Custo líquido",
-    };
-
-    public bool PrecoDeHoje
-    {
-        get => !_comRepasse;
-        set
+        get => _tela;
+        private set
         {
-            if (value)
+            if (Definir(ref _tela, value))
             {
-                DefinirCenario(comRepasse: false);
+                Notificar(nameof(TemDados), nameof(TemDeltas), nameof(StatusTexto));
             }
         }
     }
 
-    public bool ComRepasse
+    public bool TemDados => _tela.TemDados;
+
+    public bool TemDeltas => _tela.TemDeltas;
+
+    public bool Carregando
     {
-        get => _comRepasse;
-        set
+        get => _carregando;
+        private set
         {
-            if (value)
+            if (Definir(ref _carregando, value))
             {
-                DefinirCenario(comRepasse: true);
+                Notificar(nameof(StatusTexto));
             }
         }
     }
 
-    public bool MetricaLiquidoSelecionada
+    public bool TemErro
     {
-        get => _metrica == MetricaLiquido;
-        set
+        get => _temErro;
+        private set
         {
-            if (value)
+            if (Definir(ref _temErro, value))
             {
-                DefinirMetrica(MetricaLiquido);
+                Notificar(nameof(StatusTexto));
             }
         }
     }
 
-    public bool MetricaCreditoSelecionada
+    public string MensagemErro
     {
-        get => _metrica == MetricaCredito;
-        set
+        get => _mensagemErro;
+        private set => Definir(ref _mensagemErro, value);
+    }
+
+    public string DetalheErro
+    {
+        get => _detalheErro;
+        private set
         {
-            if (value)
+            if (Definir(ref _detalheErro, value))
             {
-                DefinirMetrica(MetricaCredito);
+                Notificar(nameof(TemDetalheErro));
             }
         }
     }
 
-    public bool MetricaCargaSelecionada
+    public bool TemDetalheErro => !string.IsNullOrWhiteSpace(_detalheErro);
+
+    public bool Desatualizado
     {
-        get => _metrica == MetricaCarga;
-        set
+        get => _desatualizado;
+        private set
         {
-            if (value)
+            if (Definir(ref _desatualizado, value))
             {
-                DefinirMetrica(MetricaCarga);
+                Notificar(nameof(StatusTexto));
             }
         }
     }
 
-    public string RotuloCenario => _comRepasse
-        ? "Preço com repasse integral da carga"
-        : "Preço de contrato congelado";
-
-    public void Atualizar(EntradaSimulacao entrada)
+    public string StatusTexto
     {
-        _entrada = entrada;
-        _serie = _simulador.Serie(entrada);
-        Recalcular();
+        get
+        {
+            if (_carregando)
+            {
+                return "calculando…";
+            }
+
+            if (_temErro)
+            {
+                return _tela.TemDados ? "falha ao atualizar · último resultado mantido" : "sem resultado";
+            }
+
+            if (!_tela.TemDados)
+            {
+                return "aguardando o cenário";
+            }
+
+            return _desatualizado ? "resultado anterior" : "resultado atualizado";
+        }
     }
 
-    private void DefinirCenario(bool comRepasse)
+    /// <summary>Novo cenário veio da Norte; agenda uma consulta com debounce.</summary>
+    public void Atualizar(ConsultaNorte consulta)
     {
-        if (_comRepasse == comRepasse)
+        _consulta = consulta;
+        _ = Agendar(imediato: false);
+    }
+
+    /// <summary>Resposta da reforma somente se ainda corresponder ao cenário atual.</summary>
+    public ReformaResposta? ReformaPara(ConsultaNorte consulta) =>
+        _ultimaConsulta == consulta ? _ultimaReforma : null;
+
+    private Task TentarNovamenteAsync() => Agendar(imediato: true);
+
+    private Task Agendar(bool imediato)
+    {
+        if (_consulta is null)
+        {
+            return Task.CompletedTask;
+        }
+
+        _cancelamento?.Cancel();
+        _cancelamento = new CancellationTokenSource();
+        var token = _cancelamento.Token;
+        return ExecutarAsync(imediato, token);
+    }
+
+    private async Task ExecutarAsync(bool imediato, CancellationToken token)
+    {
+        var consulta = _consulta;
+        if (consulta is null)
         {
             return;
         }
 
-        _comRepasse = comRepasse;
-        Notificar(nameof(ComRepasse), nameof(PrecoDeHoje), nameof(RotuloCenario));
-        Recalcular();
-    }
+        var versao = ++_versao;
+        MarcarDesatualizado();
+        TemErro = false;
+        MensagemErro = string.Empty;
+        DetalheErro = string.Empty;
+        Carregando = true;
 
-    private void DefinirMetrica(string metrica)
-    {
-        if (_metrica == metrica)
+        try
         {
-            return;
-        }
-
-        _metrica = metrica;
-        Notificar(
-            nameof(MetricaLiquidoSelecionada),
-            nameof(MetricaCreditoSelecionada),
-            nameof(MetricaCargaSelecionada),
-            nameof(TituloMetrica));
-        Recalcular();
-    }
-
-    private decimal ValorDe(AnoReforma ano) => _metrica switch
-    {
-        MetricaCredito => ano.Credito,
-        MetricaCarga => ano.Carga,
-        _ => _comRepasse ? ano.LiquidoComRepasse : ano.CustoLiquido,
-    };
-
-    private void Recalcular()
-    {
-        if (_entrada is null || _serie.Count == 0)
-        {
-            return;
-        }
-
-        var anoSelecionado = _entrada.Ano;
-        var valores = _serie.Select(ValorDe).ToArray();
-        var maximo = valores.Length > 0 ? valores.Max() : 0m;
-
-        Barras.Clear();
-        foreach (var ano in _serie)
-        {
-            var valor = ValorDe(ano);
-            var altura = maximo <= 0m ? 24d : 26d + (double)(valor / maximo) * 150d;
-            var percentual = _metrica switch
+            if (!imediato)
             {
-                MetricaCredito => Formatador.Percentual(ano.PercentualCredito),
-                MetricaCarga => Formatador.Percentual(ano.PercentualCarga),
-                _ => Formatador.Percentual(100m - ano.PercentualCredito),
-            };
+                await Task.Delay(280, token);
+            }
 
-            var fundo = ano.Ano <= 2026
-                ? Paleta.GradienteBarraAntes
-                : ano.Ano == anoSelecionado
-                    ? Paleta.GradienteBarraDestaque
-                    : Paleta.GradienteBarra;
+            token.ThrowIfCancellationRequested();
 
-            Barras.Add(new BarraAno(
-                ano.Ano.ToString(Formatador.Brasil),
-                FaseCurta(ano.Ano),
-                Formatador.Moeda(valor),
-                percentual,
-                altura,
-                fundo,
-                ano.Ano == anoSelecionado,
-                ano.Ano <= 2026));
+            if (_reforma is null)
+            {
+                AplicarDemonstracao(consulta);
+                return;
+            }
+
+            var consultaReforma = ConsultaReforma.De(consulta, 100_000m);
+            var tarefaReforma = _reforma.ConsultarAsync(consultaReforma, token);
+            var tarefaNorte = ConsultarNorteSeguroAsync(consulta, token);
+
+            var reforma = await tarefaReforma;
+            var norte = await tarefaNorte;
+            token.ThrowIfCancellationRequested();
+
+            if (versao != _versao)
+            {
+                return;
+            }
+
+            Tela = HorizonteTela.Criar(reforma, norte, consulta);
+            _ultimaConsulta = consulta;
+            _ultimaReforma = reforma;
+            Desatualizado = false;
         }
-
-        MontarKpis();
-        MontarLinhas();
-        Nota = _comRepasse
-            ? "Com repasse integral: o transportador reajusta o preço pela carga do ano. O caixa sobe; com crédito integral, o custo líquido não muda."
-            : "Preço de hoje: o contrato não muda e a variação aparece toda no custo líquido do pagador.";
-    }
-
-    private void MontarKpis()
-    {
-        var hoje = _serie.FirstOrDefault(a => a.Ano == 2026);
-        var primeiro = _serie.FirstOrDefault(a => a.Ano == 2027);
-        var pleno = _serie.FirstOrDefault(a => a.Ano == 2033);
-
-        Kpis.Clear();
-        Kpis.Add(new ItemKpi("Hoje · 2026", Formatador.Moeda(hoje is null ? 0m : ValorDe(hoje)), RotuloCenario, Paleta.Tinta));
-        Kpis.Add(new ItemKpi("2027 · CBS cheia", Formatador.Moeda(primeiro is null ? 0m : ValorDe(primeiro)), "primeiro ano com CBS no lugar do PIS/COFINS", Paleta.Oliva));
-        Kpis.Add(new ItemKpi("2033 · regime pleno", Formatador.Moeda(pleno is null ? 0m : ValorDe(pleno)), "CBS 8,50% + IBS 18,50%", Paleta.Tinta));
-
-        if (hoje is not null && pleno is not null && ValorDe(hoje) > 0m)
+        catch (OperationCanceledException)
         {
-            var variacao = (ValorDe(pleno) - ValorDe(hoje)) / ValorDe(hoje) * 100m;
-            var cor = variacao < 0m ? Paleta.Verde : variacao > 0m ? Paleta.Ambar : Paleta.Texto;
-            Kpis.Add(new ItemKpi("Variação 2026 → 2033", Formatador.Variacao(variacao), $"em {TituloMetrica.ToLowerInvariant()}", cor));
+            // Uma edição nova cancelou esta consulta; a próxima assume.
         }
-    }
-
-    private void MontarLinhas()
-    {
-        var base2026 = _serie.FirstOrDefault(a => a.Ano == 2026);
-
-        Linhas.Clear();
-        foreach (var ano in _serie)
+        catch (Exception ex)
         {
-            var liquido = _comRepasse ? ano.LiquidoComRepasse : ano.CustoLiquido;
-            var bruto = _comRepasse ? ano.BrutoComRepasse : _entrada!.ValorFrete;
-            var variacao = base2026 is null ? 0m : ano.VariacaoPercentual;
-            var cor = ano.Ano == 2026
-                ? Paleta.TextoFraco
-                : variacao < 0m
-                    ? Paleta.Verde
-                    : variacao > 0m
-                        ? Paleta.Ambar
-                        : Paleta.Texto;
+            if (versao != _versao)
+            {
+                return;
+            }
 
-            Linhas.Add(new LinhaAno(
-                ano.Ano.ToString(Formatador.Brasil),
-                ano.Fase,
-                Formatador.Moeda(bruto),
-                Formatador.Moeda(ano.Credito),
-                Formatador.Moeda(liquido),
-                ano.Ano == 2026 ? "—" : Formatador.Variacao(variacao),
-                cor,
-                ano.Ano <= 2026));
+            TemErro = true;
+            MensagemErro = "Não foi possível atualizar o horizonte.";
+            DetalheErro = ex.Message;
+            Desatualizado = true;
+        }
+        finally
+        {
+            if (versao == _versao)
+            {
+                Carregando = false;
+            }
         }
     }
 
-    private static string FaseCurta(int ano) => ano switch
+    private async Task<NorteResposta?> ConsultarNorteSeguroAsync(ConsultaNorte consulta, CancellationToken token)
     {
-        2025 => "antes",
-        2026 => "teste",
-        2027 => "CBS cheia",
-        2029 => "transição",
-        2030 => "transição",
-        2031 => "transição",
-        2032 => "transição",
-        2033 => "pleno",
-        _ => string.Empty,
-    };
+        if (_norte is null)
+        {
+            return null;
+        }
+
+        try
+        {
+            return await _norte.ConsultarAsync(consulta, token);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception)
+        {
+            // O crédito e o caixa por R$ 100 mil continuam válidos; a série de
+            // diferenças é reconstruída a partir da reforma quando o norte falha.
+            return null;
+        }
+    }
+
+    private void AplicarDemonstracao(ConsultaNorte consulta)
+    {
+        var serie = _simulador.Serie(consulta.ParaEntrada());
+        _ultimaConsulta = null;
+        _ultimaReforma = null;
+        Tela = HorizonteTela.CriarDemo(serie, consulta);
+        Desatualizado = false;
+    }
+
+    private void MarcarDesatualizado()
+    {
+        if (_tela.TemDados)
+        {
+            Desatualizado = true;
+        }
+    }
 }

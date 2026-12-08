@@ -1,0 +1,107 @@
+﻿/* GERADO por scripts/gerar-tokens.ps1 a partir de design/tokens.json. Não edite à mão. */
+/* Camada de tokens do tema escuro com destaque magma (DESIGN.md). */
+
+.fl-root {
+  /* canônicos */
+  --fl-ground: #070B11;
+  --fl-ground-deep: #05090E;
+  --fl-shell: #090F17;
+  --fl-shell-deep: #090E15;
+  --fl-panel: #0C131D;
+  --fl-panel-alto: #101927;
+  --fl-panel-fundo: #131E2E;
+  --fl-track: #151E2B;
+  --fl-ink: #F3F6FB;
+  --fl-ink-soft: #DDE5F0;
+  --fl-silver: #BCC8D8;
+  --fl-muted: #8C9AAD;
+  --fl-muted-forte: #A9B5C6;
+  --fl-hairline: #1B2634;
+  --fl-hairline-soft: #141D29;
+  --fl-regua: #2A3748;
+  --fl-regua-forte: #26303F;
+  --fl-magma: #FF6A2C;
+  --fl-magma-claro: #FF834E;
+  --fl-magma-tinta: #180C06;
+  --fl-magma-suave: rgba(255, 106, 44, 0.1);
+  --fl-magma-lavado: rgba(255, 106, 44, 0.16);
+  --fl-magma-linha: rgba(255, 106, 44, 0.38);
+  --fl-magma-erro: rgba(255, 106, 44, 0.08);
+  --fl-positivo: #79D6B2;
+  --fl-positivo-suave: rgba(121, 214, 178, 0.1);
+  --fl-negativo: #FF9A72;
+  --fl-perigo: #FF7A6B;
+  --fl-perigo-suave: rgba(255, 122, 107, 0.1);
+  --fl-branco: #FFFFFF;
+  --fl-preto: #000000;
+  --fl-realce: rgba(255, 255, 255, 0.05);
+
+  /* aliases legados consumidos por estilo-base.css, styles.css e tema-escuro.css */
+  --bg: var(--fl-ground);
+  --bg-2: var(--fl-shell);
+  --panel: var(--fl-panel);
+  --panel-2: var(--fl-panel-alto);
+  --panel-3: var(--fl-panel-fundo);
+  --line: var(--fl-hairline);
+  --line-soft: var(--fl-hairline-soft);
+  --line-strong: var(--fl-regua);
+  --ink: var(--fl-ink);
+  --ink-soft: var(--fl-ink-soft);
+  --silver: var(--fl-silver);
+  --muted: var(--fl-muted);
+  --brand: var(--fl-magma);
+  --brand-hi: var(--fl-magma-claro);
+  --brand-ink: var(--fl-magma-tinta);
+  --brand-soft: var(--fl-magma-suave);
+  --brand-line: var(--fl-magma-linha);
+  --pos: var(--fl-positivo);
+  --neg: var(--fl-negativo);
+  --ground: var(--fl-ground);
+  --text: var(--fl-ink);
+  --border: var(--fl-regua);
+  --accent: var(--fl-magma);
+  --track: var(--fl-track);
+  --rule-strong: var(--fl-regua);
+  --field-rule: var(--fl-regua);
+  --hairline: var(--fl-hairline);
+  --hairline-soft: var(--fl-hairline-soft);
+  --panel-raised: var(--fl-panel-alto);
+
+  /* tipografia */
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  --fonte-titulo: 'Sora', sans-serif;
+  --fonte-texto: 'IBM Plex Sans', system-ui, sans-serif;
+  --fonte-mono: 'IBM Plex Mono', monospace;
+  --fl-texto-heroi: 66px;
+  --fl-texto-h1: 40px;
+  --fl-texto-h2: 18px;
+  --fl-texto-corpo: 14px;
+  --fl-texto-legenda: 12px;
+  --fl-texto-rotulo: 11px;
+  --fl-texto-campo: 15px;
+  --fl-texto-numero: 14px;
+
+  /* raios, espaços e layout */
+  --fl-raio-xs: 8px;
+  --fl-raio-sm: 10px;
+  --fl-raio-md: 14px;
+  --fl-raio-lg: 18px;
+  --fl-raio-pilula: 999px;
+  --fl-espaco-xs: 4px;
+  --fl-espaco-sm: 8px;
+  --fl-espaco-md: 12px;
+  --fl-espaco-lg: 16px;
+  --fl-espaco-xl: 20px;
+  --fl-espaco-2xl: 25px;
+  --fl-espaco-3xl: 32px;
+  --fl-layout-conteudo: 1240px;
+  --fl-layout-goteira: 40px;
+  --fl-layout-cabecalho: 68px;
+  --fl-layout-formulario: 360px;
+  --r-lg: var(--fl-raio-lg);
+  --r-md: var(--fl-raio-md);
+  --r-sm: var(--fl-raio-sm);
+  --content: var(--fl-layout-conteudo);
+  color-scheme: dark;
+}
+

@@ -1,5 +1,9 @@
 # Sistema visual — Soft UI do Frete Líquido
 
+> **Substituído em 08/12/2026.** O app desktop passou ao tema escuro/magma do
+> [DESIGN.md](../../DESIGN.md), com tokens gerados de `design/tokens.json`. Este arquivo fica
+> como registro do sistema anterior; o estado atual está em [m1-nativo.md](m1-nativo.md).
+
 A paleta parte da mesma base do produto web (`app/public/styles.css`), com o azul
 de crédito trocado por **verde militar**, e é reorganizada para superfícies de
 baixo contraste. A regra central: **nenhuma borda dura**. A separação entre

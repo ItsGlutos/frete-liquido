@@ -116,9 +116,12 @@ de 2027, CBS/IBS. Em B2C o crédito é zero.
 A interface anterior (página única, linha do tempo 2025–2033, horizonte do pagador e edição completa dos
 perfis) está preservada em `/legado/index.html`.
 
-A interface atual recebeu a auditoria do Impeccable em 27/11/2026: piso funcional de 11 px, alvos de toque
-de 44 px, formulário antes do gráfico no celular e Horizonte mobile em quatro linhas de marco. O detector
-fechou aquela rodada em 0 avisos; o histórico e as decisões estão em [DESIGN.md](DESIGN.md) e
+A interface atual está em **tema escuro com destaque magma**. A camada final é
+[`app/public/tema-escuro.css`](app/public/tema-escuro.css), carregada depois de `styles.css`: ela substitui a
+casca antiga (sidebar) por um cabeçalho horizontal, organiza resultado e formulário em duas colunas, põe o
+formulário antes do resultado no celular e mantém o piso funcional de 11 px e os alvos de 44 px. A auditoria em
+320–1440 px não encontrou texto abaixo do piso, alvo menor que 24 px nem scroll horizontal. O sistema visual e os
+tokens estão em [DESIGN.md](DESIGN.md); o histórico da auditoria anterior está em
 [docs/auditoria-design.md](docs/auditoria-design.md).
 
 O fechamento da rodada do norte (30/11/2026), com os achados de produto e as pendências, está em
@@ -138,6 +141,47 @@ o teto do crédito; apenas o Simples/DAS sem PGDAS e o autônomo/MEI usam faixa 
 
 Interface local: `http://127.0.0.1:5180` · site do projeto:
 <https://frete-liquido.vercel.app/>
+
+### Pacote portátil (Windows x64)
+
+Para rodar sem instalar Node, Java ou .NET, gere o pacote executável:
+
+```powershell
+.\scripts\build-portatil.ps1
+```
+
+O resultado fica em `artefatos\FreteLiquido\` (~319 MB): `FreteLiquido.exe` abre a interface em uma
+janela do Edge em modo aplicativo, sobe os dois motores e o servidor Node, e permanece na bandeja do
+sistema para reabrir a janela ou encerrar tudo. Tudo escuta só em `127.0.0.1`.
+
+| Conteúdo | Papel |
+|---|---|
+| `FreteLiquido.exe` | launcher (.NET Framework 4.8, embutido no Windows 10/11) |
+| `app/` | interface web de referência, incluindo `tokens.css` e `tema-escuro.css` |
+| `motores/` | os dois JARs oficiais (regime regular e Simples) |
+| `runtime/` | JRE enxuto gerado por `jlink` (~51 MB) |
+| `node/` | `node.exe` (~80 MB) |
+| `calculadora/db/` | base tributária somente leitura |
+| `LEIA-ME.txt`, `versao.txt`, `logs/` | instruções, versões e diagnóstico |
+
+Para conferir o pacote sem abrir a janela:
+
+```powershell
+.\artefatos\FreteLiquido\FreteLiquido.exe --verificar --porta 5198
+```
+
+O launcher reaproveita motores já saudáveis nas portas pedidas, escolhe a próxima porta livre quando
+há conflito e grava `logs\motor-regular.log`, `logs\motor-simples.log` e `logs\app.log`. Requisitos de
+build: JDK 21+ com `jlink`, Node 20+ e .NET Framework 4.8 (presente no Windows).
+
+O app nativo em Avalonia (marcos M1–M3) já é a interface principal do desktop: tema escuro/magma,
+Norte com `/api/norte`, Horizonte com `/api/reforma` + `/api/norte`, Comparador com
+`/api/comparar` e Memória com o recibo nativo do Norte, todos assíncronos. Cenários salvos/abertos,
+exportação JSON, bandeja, instância única e atalhos completam a operação. Ele ainda não está dentro
+deste pacote — o launcher portátil acima abre a UI web no Edge e o empacotamento nativo com os
+sidecars é o M4. Ver [desktop/docs/m1-nativo.md](desktop/docs/m1-nativo.md),
+[desktop/docs/m2-nativo.md](desktop/docs/m2-nativo.md) e
+[desktop/docs/m3-nativo.md](desktop/docs/m3-nativo.md).
 
 O site é uma página editorial em **React 19 + Vite** (`site/`), publicada na Vercel a partir do
 `vercel.json` da raiz. A narrativa apresenta a ideia, responde **para que, como e quando usar**, explica
@@ -159,54 +203,76 @@ Detalhes e API em [app/README.md](app/README.md) · arquitetura em [ARCHITECTURE
 
 Capturas da interface atual (novembro/2027 no Norte; 1440 px no desktop e 390 px no celular):
 
-![Norte: diferença vs. hoje](app/docs/capturas/norte-desktop.png)
+![Norte: diferença vs. hoje](docs/redesign/depois/norte-desktop.png)
 
 No **Norte**, novembro/2027 contra a baseline de 2026: custo de R$ 55.693,75 para R$ 56.192,50 (+R$ 498,75/mês),
 crédito de 15,50% e recomendação de renegociar até R$ 65.909,76 (R$ 3.468,93/dia) até 31/12/2026.
 
-![Norte no celular](app/docs/capturas/norte-mobile.png)
+![Norte no celular](docs/redesign/depois/norte-mobile.png)
 
-![Horizonte: o crédito muda de patamar](app/docs/capturas/horizonte-desktop.png)
+![Horizonte: o crédito muda de patamar](docs/redesign/depois/horizonte-desktop.png)
 
-![Comparador de transportadoras](app/docs/capturas/comparador-desktop.png)
+![Comparador de transportadoras](docs/redesign/depois/comparador-desktop.png)
 
-![Memória de cálculo](app/docs/capturas/memoria-desktop.png)
+![Memória de cálculo](docs/redesign/depois/memoria-desktop.png)
 
-### App desktop: Frete Líquido (instalável, .NET + Avalonia)
+### App desktop: Frete Líquido (nativo, .NET + Avalonia)
 
-A consolidação em software instalável começou pela interface: a calculadora do
-custo líquido é a tela principal, e o comparador, o horizonte 2025–2033 e a memória
-de cálculo ficam em abas secundárias. O projeto está em [desktop/](desktop/README.md).
+> **Status (08/12/2026): M3 concluído.** A janela é Avalonia nativa, abre com o tema escuro/magma
+> dos tokens, sobe os motores oficiais e cobre Norte, Horizonte, Comparador e Memória. O M3 trouxe
+> cenários salvos/abertos, exportação JSON, recibo nativo do Norte, bandeja, instância única e
+> atalhos. A decisão está na [ADR 002](desktop/docs/adr-002-ui-nativa.md), com os checkpoints
+> [M0](desktop/docs/m0-nativo.md), [M1](desktop/docs/m1-nativo.md),
+> [M2](desktop/docs/m2-nativo.md) e [M3](desktop/docs/m3-nativo.md).
 
-**Baixar**: [Frete Líquido desktop 0.1.0](https://github.com/ItsGlutos/frete-liquido/releases)
-— executável único para Windows x64, autocontido (não exige .NET instalado).
+A consolidação em software instalável começou pela interface: o **Norte** (diferença vs. hoje) é a
+tela principal, e o horizonte 2025–2033, o comparador e a memória de cálculo ficam em abas
+secundárias. O projeto está em [desktop/](desktop/README.md).
 
-- **.NET 8 + Avalonia 11** (XAML/C#): roda no Windows hoje e no Linux na fase
-  seguinte, com o mesmo código e sem Visual Studio;
-- **Soft UI**: superfícies de baixo contraste, sombras difusas, controles
-  rebaixados, tipografia em Calibri (Carlito no Linux) e a paleta já estabelecida,
-  com o azul de crédito trocado por **verde militar**;
-- **dados de demonstração** nesta fase: o cronograma da LC 214/2025 e as regras de
-  crédito são reproduzidos localmente; a troca pelos motores oficiais é uma
-  interface (`ISimuladorFrete`);
-- **compila, roda e tem testes**: build sem avisos no SDK 8, 32 testes do Core
-  (cronograma, formatação pt-BR e comparador) e `dotnet publish` gerando um
-  executável único de ~43 MB, sem exigir .NET na máquina do cliente;
-- build e empacotamento (publish autocontido, MSIX/Inno Setup e roadmap Linux) em
-  [desktop/installer/README.md](desktop/installer/README.md).
+![Norte nativo com toolbar de arquivo](docs/redesign/desktop-nativo/m3-norte.png)
+
+- **.NET 8 + Avalonia 11** (XAML/C#), sem navegador embutido e sem WebView2;
+- **tema escuro/magma** gerado de [`design/tokens.json`](design/tokens.json) para CSS e XAML;
+- **fontes empacotadas** (Sora, IBM Plex Sans e IBM Plex Mono), sem depender de rede ou fontes do sistema;
+- **Norte nativo** com `/api/norte`: delta mensal/anual, composição do crédito, recomendação,
+  preço-teto/piso e série mensal;
+- **Horizonte nativo** com `/api/reforma` + `/api/norte`: crédito por marco, efeito no caixa por
+  R$ 100 mil, ΔCusto/ΔCaixa/ΔCrédito, preço-teto e selo de certeza;
+- **Comparador nativo** com `/api/comparar`: três transportadoras, ranking por custo líquido e
+  trilho bruto/líquido com o crédito como vazio;
+- **Memória nativa** com o recibo do Norte: composição do crédito, diferenças, preço-teto, série
+  anual, avisos, premissas e JSON de auditoria;
+- **arquivos e sessão** — cenário `frete-liquido.cenario` (versão 1), relatório
+  `frete-liquido.relatorio` (versão 1), bandeja, instância única e atalhos;
+- **comandos assíncronos** com debounce de 280 ms, cancelamento da consulta anterior e estado de erro
+  com “Tentar de novo” — o resultado antigo fica marcado como desatualizado;
+- **motores oficiais**: partida fria sobe BFF Node e os dois Java em `127.0.0.1`, com Job Object para
+  não deixar processo órfão;
+- **testes**: 43/43 (32 no Core + 11 de apresentação, arquivo e instância única); build sem avisos no SDK 8.
 
 ```powershell
 cd desktop
 dotnet build FreteLiquido.sln
 dotnet test tests/FreteLiquido.Core.Tests
+
+# com os serviços de desenvolvimento no ar (reaproveita)
 dotnet run --project src/FreteLiquido.Desktop
+
+# partida fria em portas alternativas (sobe os sidecars)
+dotnet run --project src/FreteLiquido.Desktop -- --porta 5198 --motor 18080 --motor-simples 18082
 ```
 
-![Calculadora do Frete Líquido desktop](desktop/docs/preview/app-calculadora.png)
+O tema dos dois apps nasce do mesmo `design/tokens.json`:
 
-![Comparador de transportadoras](desktop/docs/preview/app-comparador.png)
+```powershell
+.\scripts\gerar-tokens.ps1            # regenera tokens.css e Temas/Cores.axaml
+.\scripts\gerar-tokens.ps1 -Conferir  # falha se os gerados estiverem desatualizados
+```
 
-![Horizonte da reforma, ano a ano](desktop/docs/preview/app-horizonte.png)
+O pacote portátil de `artefatos\FreteLiquido\` ainda é o launcher que abre a UI web no Edge; o
+empacotamento do app nativo com os sidecars é o M4.
+
+![Horizonte nativo: crédito por marco e efeito no caixa](docs/redesign/desktop-nativo/m2-horizonte-fim.png)
 
 ---
 

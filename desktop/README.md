@@ -1,216 +1,176 @@
 # Frete Líquido — desktop
 
-Aplicativo desktop do Frete Líquido: a calculadora do custo líquido do frete e a
-comparação dos valores **antes e depois da reforma tributária** em uma janela
-nativa, com as telas secundárias (comparador, horizonte e memória de cálculo)
-separadas da calculadora.
+> **Status (08/12/2026): M3 concluído.** A janela é Avalonia nativa, com o tema escuro/magma
+> gerado de [`design/tokens.json`](../design/tokens.json), fontes empacotadas e as telas **Norte**,
+> **Horizonte**, **Comparador** e **Memória** falando com os endpoints oficiais. O M3 trouxe cenários
+> salvos/abertos, exportação JSON, recibo nativo do Norte, bandeja, instância única e atalhos.
+> Decisão na [ADR 002](docs/adr-002-ui-nativa.md); checkpoints em
+> [M0](docs/m0-nativo.md), [M1](docs/m1-nativo.md), [M2](docs/m2-nativo.md) e
+> [M3](docs/m3-nativo.md).
 
-Este diretório é a **fase 1 da consolidação**: a interface completa, compilando e
-rodando no Windows, com dados de demonstração. A integração com os motores
-oficiais é a fase seguinte.
-
-![Calculadora](docs/preview/app-calculadora.png)
-
-## Stack
-
-| Item | Escolha | Por quê |
-|---|---|---|
-| Runtime | .NET 8 (LTS) | suportado no Windows e no Linux |
-| UI | Avalonia 11.3 | XAML/C#, sem Visual Studio, com Windows e Linux no mesmo código |
-| MVVM | próprio (`ObservableObject` + `RelayCommand`) | zero dependência além do Avalonia |
-| Gráficos | templates com `ItemsControl` + `ProgressBar` | sem pacote de terceiros |
-| Tipografia | Calibri → Carlito → Segoe UI | Calibri no Windows, Carlito (métrica idêntica) no Linux |
-
-> **Sobre ".NET Flutter".** Flutter é Dart, não .NET, e o build para Windows exige
-> Visual Studio com a carga de trabalho C++. Como o requisito era um app .NET
-> instalável **com Linux no horizonte**, a escolha foi Avalonia: mesmo XAML/C# para
-> os dois sistemas, build só com o SDK do .NET. A estrutura MVVM e as telas não
-> dependem de nada específico do Avalonia além dos controles.
+![Norte com toolbar de arquivo](../docs/redesign/desktop-nativo/m3-norte.png)
 
 ## O que está pronto
 
-- **Calculadora** (tela principal, foco absoluto): valor do frete, regime,
-  modalidade, B2B/B2C, regime de crédito da pagadora, rota e ano; o custo líquido
-  aparece em destaque, com barra de crédito, o trio **2026 · hoje → ano escolhido →
-  2033 · regime pleno** e o detalhe do crédito. Tudo recalcula a cada alteração.
-- **Comparador**: três transportadoras (regular, híbrido e Simples/DAS), ranking
-  por custo líquido e diferença em reais para o melhor.
-- **Horizonte**: 2025–2033 em barras, dois cenários de preço (contrato congelado ou
-  repasse integral) e três leituras (custo líquido, crédito, carga), com tabela
-  ano a ano.
-- **Memória**: linhas do cálculo, premissas, avisos e a resposta bruta em JSON
-  (com botão de copiar).
-- **Soft UI**: superfícies de baixo contraste, sombras difusas duplas, controles
-  rebaixados por sombra interna e a paleta do produto com o azul de crédito
-  trocado por **verde militar** (papel frio, tinta naval, oliva, âmbar de alerta).
-- **Acessibilidade**: navegação por teclado com anel de foco visível nos botões e
-  cartões, e nome acessível em todo controle sem texto próprio (as abas, os
-  cartões de regime, os botões de ícone), para leitor de tela e automação.
+- **Norte** — o formulário à direita e o resultado à esquerda: diferença vs. hoje (mensal e
+  anual), bruto, crédito por tributo, custo/caixa/crédito do mês, recomendação do motor,
+  preço-teto, piso e a série mensal em barras. Tudo em cima de `POST /api/norte`.
+- **Tema escuro/magma** — Sora nos títulos, IBM Plex Sans no texto e IBM Plex Mono nos números,
+  todos empacotados em `Assets/Fontes` (sem rede, sem fonte do sistema). Painéis de 14–18 px,
+  fio de 1 px, sem sombra e com o magma reservado para decisão, crédito e foco.
+- **Assíncrono de verdade** — cada alteração espera 280 ms, cancela a consulta anterior e só
+  aplica a última resposta. O resultado antigo fica visível com o selo “resultado anterior”, e a
+  falha mostra a mensagem do BFF com “Tentar de novo”.
+- **Motores oficiais e sidecars** — o supervisor reaproveita serviços saudáveis ou sobe o BFF
+  Node e os dois Java em `127.0.0.1`, com portas alternativas, logs e Job Object para não deixar
+  processo órfão.
+- **Horizonte** — crédito efetivo por marco e efeito no caixa por R$ 100 mil em `/api/reforma`,
+  em paralelo com a diferença ano a ano (ΔCusto, ΔCaixa, ΔCrédito, preço-teto e certeza) de
+  `/api/norte`. Se o norte falhar, a série é reconstruída e sinalizada.
+- **Comparador** — três transportadoras no mesmo trecho, com diárias e regimes diferentes,
+  ranking por custo líquido e trilho bruto/líquido em `/api/comparar`. O vencedor ganha borda,
+  selo magma e cap de 2 px; o link abre a Memória.
+- **Memória** — recibo nativo do Norte: cenário consultado, base 2026, composição do crédito por
+  tributo, ΔCusto/ΔCaixa/ΔCrédito, preço-teto, série anual, avisos, premissas e a resposta JSON.
+  Não usa mais `/api/simular` no caminho nativo.
+- **Arquivos e sessão** — salvar/abrir cenário (`frete-liquido.cenario`, versão 1), exportar um
+  relatório JSON com Norte, Horizonte e Comparador, aviso flutuante de sucesso/erro, bandeja,
+  instância única e atalhos `Ctrl+1…4`, `Ctrl+S`, `Ctrl+O`, `Ctrl+E` e `F5`.
 
-Todas as telas compartilham a mesma simulação: mudar o formulário da calculadora
-atualiza comparador, horizonte e memória.
+## Design system
 
-## O que é demonstração
+Os tokens são a fonte da verdade única para web e desktop:
 
-Nenhuma chamada é feita aos motores da Receita. `SimuladorDemonstracao` reproduz o
-cronograma da LC 214/2025 e as regras de crédito documentadas no `app/README.md`:
-
-- crédito de 16,25% em 2026 e 27,00% em 2033 no regime regular (R$ 1.000,00 →
-  R$ 837,50 em 2026, R$ 845,00 em 2027 e R$ 730,00 em 2033);
-- Simples/DAS com 2,39% a partir de 2027 (R$ 976,15);
-- híbrido com 8,50% em 2027 (R$ 915,00), empatando em 2033.
-
-O ponto de troca é uma interface: `ISimuladorFrete`. Basta implementar
-`Simular`, `Serie` e `Comparar` chamando `POST /api/simular`, `/api/reforma` e
-`/api/comparar` do app Node para o desktop passar a usar os motores oficiais.
-
-## Requisitos
-
-- **.NET SDK 8.0** ou superior ([download](https://dotnet.microsoft.com/download)).
-  Só o SDK — não é necessário Visual Studio.
-- Windows 10/11 para rodar; o mesmo projeto compila para Linux.
-
-Se o SDK não estiver na máquina, dá para instalá-lo sem admin, no próprio perfil:
-
-```powershell
-$dir = "$env:LOCALAPPDATA\Microsoft\dotnet"
-Invoke-WebRequest https://dot.net/v1/dotnet-install.ps1 -OutFile "$env:TEMP\dotnet-install.ps1"
-& "$env:TEMP\dotnet-install.ps1" -Channel 8.0 -InstallDir $dir -NoPath
+```
+design/tokens.json
+   ├─ app/public/tokens.css                         (variáveis CSS)
+   └─ desktop/src/FreteLiquido.Desktop/Temas/Cores.axaml  (pincéis e famílias XAML)
 ```
 
+```powershell
+# na raiz do repositório
+.\scripts\gerar-tokens.ps1
+.\scripts\gerar-tokens.ps1 -Conferir
+```
+
+`Cores.axaml` é gerado; não edite à mão. A tipografia, os componentes e o layout ficam em
+`Temas/Tipografia.axaml` e `Temas/Controles.axaml`, que consomem os pincéis e as famílias geradas.
+
+## Como fala com os motores
+
+| Tela | Endpoint | Estado |
+|---|---|---|
+| Norte | `POST /api/norte` | nativo, assíncrono, com recomendação e preço-teto |
+| Horizonte | `POST /api/reforma` + `POST /api/norte` | nativo, assíncrono, duas leituras em paralelo |
+| Comparador | `POST /api/comparar` | nativo, assíncrono, com trilho bruto/líquido |
+| Memória | `POST /api/norte` | recibo nativo da mesma resposta da Norte |
+| Saúde | `GET /api/saude` | usado pelo supervisor antes de abrir a janela |
+
+O BFF Node e os motores Java continuam sendo processos separados; o desktop fala HTTP com eles em
+`127.0.0.1`. Eliminar os sidecars exigiria reescrever as regras fiscais oficiais (4–6 meses), fora
+do escopo desta migração.
+
+## Arquivos, bandeja e atalhos
+
+- **Salvar/abrir cenário** — o toolbar do painel “Cenário” grava e lê `*.json` com o envelope
+  `frete-liquido.cenario` (versão 1). O leitor valida valor, modalidade, operação, UF, ano, regime
+  da pagadora, mês e dias antes de aplicar.
+- **Exportar relatório** — `frete-liquido.relatorio` (versão 1) com metadados, cenário, resposta do
+  Norte e, se ainda corresponderem ao cenário atual, Horizonte e Comparador.
+- **Bandeja** — fechar a janela a esconde; o ícone reabre e o menu tem “Abrir Frete Líquido” e
+  “Sair”. Com o app já aberto, uma segunda execução só ativa a primeira janela e sai.
+- **Atalhos** — `Ctrl+1` Norte, `Ctrl+2` Horizonte, `Ctrl+3` Comparador, `Ctrl+4` Memória,
+  `Ctrl+S` salvar, `Ctrl+O` abrir, `Ctrl+E` exportar, `F5` recalcular.
+
+O caminho nativo não chama mais `POST /api/simular`; a Memória usa a resposta de `/api/norte` que
+já alimenta a Norte.
+
 ## Rodar
+
+Requisitos: **.NET SDK 8.0+**, .NET Framework 4.8 (Windows) e, para subir os sidecars, **Node 20+**
+e **JDK 21+**.
 
 ```powershell
 cd desktop
 
-# restaura e compila
 dotnet build FreteLiquido.sln
-
-# testes do Core (cronograma, formatação pt-BR, comparador)
 dotnet test tests/FreteLiquido.Core.Tests
-
-# executa
+dotnet test tests/FreteLiquido.Desktop.Tests
 dotnet run --project src/FreteLiquido.Desktop
 ```
 
-Ou com o script (verifica o SDK, compila e roda):
+Com os serviços de desenvolvimento no ar, o app reaproveita as portas 5180/8080/8082. Para uma
+partida fria em portas alternativas:
 
 ```powershell
-.\scripts\build.ps1 -Run
+dotnet run --project src/FreteLiquido.Desktop -- `
+  --porta 5198 --motor 18080 --motor-simples 18082
 ```
+
+Opções: `--porta`, `--motor`, `--motor-simples` e `--sem-servicos` (exige os serviços já no ar).
+Logs em `logs/app.log`, `logs/motor-regular.log` e `logs/motor-simples.log`.
 
 ### Verificação visual
 
-`scripts/capturar-janela.ps1` abre o app, enquadra a janela na tela e salva um PNG
-da área cliente — é como as imagens de `docs/preview/` são geradas e como a
-interface é conferida a cada mudança:
+As capturas do M3 são da janela real em 1725 × 953 (monitor a 125%); as capturas `m1-*` e `m2-*`
+são das rodadas anteriores:
 
-```powershell
-& .\scripts\capturar-janela.ps1                                   # calculadora
-& .\scripts\capturar-janela.ps1 -Aba Comparador -Saida ..\app.png  # outra aba
-```
-
-O script trata dois detalhes de Windows que fazem a captura sair errada:
-`SetForegroundWindow` é recusado quando quem chama não está em primeiro plano
-(por isso a janela sobe para TOPMOST) e um `powershell.exe` sem consciência de DPI
-enxerga a tela a 80% em monitor a 125%.
-
-## Gerar o instalável
-
-```powershell
-.\scripts\publicar.ps1
-```
-
-Gera `artefatos/app/FreteLiquido.exe`: executável único, autocontido (não exige
-.NET na máquina do cliente), ~43 MB comprimido. É o insumo do empacotamento —
-para atalho no menu Iniciar, desinstalador e assinatura, siga
-`installer/README.md` (MSIX ou Inno Setup).
-
-Equivalentemente, na mão:
-
-```powershell
-dotnet publish src/FreteLiquido.Desktop -c Release -r win-x64 --self-contained true `
-  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artefatos\app
-```
-
-Linux (fase 2):
-
-```bash
-dotnet publish src/FreteLiquido.Desktop -c Release -r linux-x64 --self-contained true \
-  -p:PublishSingleFile=true -o artefatos/linux-x64
-```
-
-## Release
-
-A Release do GitHub é gerada pelo workflow `release-desktop` a partir do tag
-`desktop-vX.Y.Z`. O prefixo separa a linha de release do desktop da do app web
-(que já está em 1.7.x), então um `v0.1.0` solto pareceria regressão:
-
-```powershell
-git tag -a desktop-v0.1.0 -m "Frete Líquido desktop 0.1.0"
-git push origin desktop-v0.1.0
-```
-
-O workflow roda verificação de XAML, build, testes e `publicar.ps1` antes de
-publicar; se `<Version>` de `Directory.Build.props` não bater com o tag, ele
-falha antes de gerar o ativo. Saem `FreteLiquido-X.Y.Z-win-x64.exe` e
-`SHA256SUMS.txt`, e as notas vêm de `docs/releases/X.Y.Z.md`. Republicar uma
-release existente é rodar o workflow à mão com o tag: os ativos são
-substituídos (`--clobber`), não duplicados — útil depois de corrigir as notas.
-
-O ativo da release é construído no CI, a partir do commit do tag; o
-`publicar.ps1` local serve para gerar e testar o executável antes de marcar.
+| Arquivo | Tela |
+|---|---|
+| `m1-nativo.png` | Norte, topo |
+| `m1-nativo-rolado2.png` | Norte, gráfico e CTA |
+| `m1-horizonte.png` | Horizonte no M1 (referência da evolução) |
+| `m1-comparador.png` | Comparador no M1 (referência da evolução) |
+| `m1-memoria.png` | Memória |
+| `m1-simples.png` | Norte no Simples Nacional |
+| `m1-erro-validacao.png` | valor inválido, resultado anterior sinalizado |
+| `m1-janela-minima.png` | layout na largura mínima (1240 px) |
+| `m2-horizonte.png` | Horizonte nativo: herói, diferença e tabela |
+| `m2-horizonte-meio.png` | Horizonte: tabela ano a ano e crédito por marco |
+| `m2-horizonte-fim.png` | Horizonte: efeito no caixa, insight e rodapé |
+| `m2-comparador.png` | Comparador nativo com trilho bruto/líquido |
+| `m3-norte.png` | Norte com o toolbar de arquivo |
+| `m3-memoria.png` | recibo nativo do Norte |
+| `m3-memoria-fim.png` | série anual, avisos e premissas |
 
 ## Estrutura
 
 ```
 desktop/
   FreteLiquido.sln
-  Directory.Build.props          versão única do Avalonia e do .NET
-  scripts/
-    build.ps1                    build + execução
-    publicar.ps1                 executável único autocontido (win-x64)
-    capturar-janela.ps1          abre o app e salva um PNG da tela real
-    verificar-xaml.py            checagem estática de XML, recursos e bindings
-    aplicar-nomes-acessiveis.py  nome acessível nos controles sem texto próprio
-    gerar-icone.py               ícone do app (ICO + PNG)
+  Directory.Build.props              versão do Avalonia/.NET e versão 0.5.0
   src/
-    FreteLiquido.Core/           catálogo, regras de demonstração e formatação
-      Modelos/                   opções, entrada, resultado, série anual
-      Servicos/                  ISimuladorFrete, SimuladorDemonstracao, Formatador
-    FreteLiquido.Desktop/        aplicativo Avalonia
-      Temas/                     cores, tipografia e temas de controle (Soft UI)
-      Infrastructure/            MVVM mínimo e paleta em código
-      ViewModels/                calculadora, comparador, horizonte, memória
-      Views/                     MainWindow + 4 telas
-      Assets/                    ícone
-  tests/
-    FreteLiquido.Core.Tests/     32 testes: cronograma, pt-BR, comparador
+    FreteLiquido.Core/               catálogo, contrato do simulador e formatação pt-BR
+    FreteLiquido.Desktop/
+      Api/                           ClienteApi, NorteApi, ReformaApi, ComparadorApi e DTOs
+      Modelos/                       Cenario e AplicativoInfo
+      Servicos/                      supervisor, argumentos, arquivos, instância única e Job Object
+      Infrastructure/                MVVM, comandos assíncronos e paleta em código
+      Controles/                     barra bruto/líquido do Comparador
+      Temas/                         Cores.axaml (gerado), tipografia e controles
+      ViewModels/                    Norte, Horizonte, Comparador, Memória e Principal
+      Views/                         MainWindow, splash e quatro telas
+      Assets/Fontes/                 Sora + IBM Plex (TTF + licenças OFL)
+  tests/FreteLiquido.Core.Tests/     32 testes de regra e formatação
+  tests/FreteLiquido.Desktop.Tests/  11 testes de apresentação, arquivo e instância única
   docs/
-    design-soft-ui.md            sistema visual: tokens, escala, componentes
-    preview/                     PNGs do app rodando + prévia HTML inicial
-    releases/                    notas de cada versão publicada no GitHub
-  installer/
-    README.md                    empacotamento MSIX/Inno e roadmap Linux
+    adr-001-stack-avalonia.md
+    adr-002-ui-nativa.md             decisão: UI nativa sobre os motores locais
+    m0-nativo.md                     janela nativa com dados reais
+    m1-nativo.md                     tokens, tema escuro e Norte nativa
+    m2-nativo.md                     Horizonte e Comparador nativos e assíncronos
+    m3-nativo.md                     cenários, JSON, bandeja e recibo do Norte
+    design-soft-ui.md                sistema anterior (substituído)
+  scripts/                           build, publicação, captura e verificação de XAML
 ```
 
 ## Próximos passos
 
-1. Trocar `SimuladorDemonstracao` por um cliente HTTP dos motores (fase 2).
-2. Empacotar MSIX assinado + auto-update e resolver o aviso de SmartScreen.
-3. Histórico de simulações (SQLite) e exportação PDF/XLSX.
-4. Portar para Linux (mesmo código; trocar Calibri por Carlito e testar o
-   empacotamento AppImage/deb).
+1. **M4** — `publish` autocontido + sidecars, instalador assinado e substituição do launcher Edge.
+2. **Depois do M4** — atualização, diagnóstico de campo e assinatura de código.
 
-## Decisões e escopo
+## Decisões
 
-A escolha de stack e o que ficou de fora estão registrados em
-[`docs/adr-001-stack-avalonia.md`](docs/adr-001-stack-avalonia.md). Em resumo: o estudo
-[`docs/estudo-interface-desktop.md`](../docs/estudo-interface-desktop.md) recomendava Electron
-reaproveitando a UI web; a decisão de produto foi uma GUI própria em .NET, com o custo de reescrita
-assumido.
-
-Ainda **não** fazem parte desta fase: histórico de simulações, exportação (PDF/XLSX/CSV), tema
-escuro, i18n, auto-update e integração com os motores. O desenho de navegação por telas já prepara o
-app para o workspace previsto no estudo.
-
+A escolha de stack está na [ADR 001](docs/adr-001-stack-avalonia.md) e a migração para UI nativa
+na [ADR 002](docs/adr-002-ui-nativa.md). Em resumo: Avalonia sobre os motores oficiais, sem
+WebView2 e sem reescrever as regras fiscais; a UI web continua como referência e fallback.

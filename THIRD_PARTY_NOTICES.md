@@ -52,6 +52,22 @@ SOFTWARE.
 Os scripts `mvnw` e `mvnw.cmd` são derivados do Maven Wrapper, distribuído sob a
 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
+## Fontes empacotadas no app desktop
+
+O app nativo carrega as fontes de `desktop/src/FreteLiquido.Desktop/Assets/Fontes`
+para não depender de rede nem de fontes instaladas. As duas famílias são
+distribuídas sob a **SIL Open Font License 1.1**:
+
+- **Sora** — Copyright 2019 The Sora Project Authors
+  (<https://github.com/sora-xor/sora-font>). Licença completa em
+  [`LICENCA-SORA.txt`](desktop/src/FreteLiquido.Desktop/Assets/Fontes/LICENCA-SORA.txt).
+- **IBM Plex Sans** e **IBM Plex Mono** — Copyright 2017 IBM Corporation
+  (<https://github.com/IBM/plex>). Licença completa em
+  [`LICENCA-IBM-PLEX.txt`](desktop/src/FreteLiquido.Desktop/Assets/Fontes/LICENCA-IBM-PLEX.txt).
+
+As tabelas `name` dos arquivos TTF foram normalizadas (família base + peso) para o
+carregamento no Avalonia; o desenho das letras não foi alterado.
+
 ## Dependências de terceiros
 
 As bibliotecas e ferramentas usadas pelo projeto — incluindo Spring Boot,

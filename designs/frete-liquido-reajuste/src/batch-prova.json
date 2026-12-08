@@ -1,0 +1,10 @@
+[
+  {
+    "op": "set",
+    "path": "modules/scene-prova.js",
+    "data": {
+      "kind": "js",
+      "text": { "$file": "designs/frete-liquido-reajuste/src/scene-prova.js" }
+    }
+  }
+]

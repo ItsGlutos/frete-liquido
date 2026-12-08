@@ -21,81 +21,51 @@
     />
     <link rel="stylesheet" href="/estilo-base.css" />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/tema-escuro.css" />
   </head>
   <body>
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
     <div class="fl-root app">
-      <aside class="side" aria-label="Navegação principal">
-        <a class="brand" href="#calculadora" data-page-link="calculadora"
-          >Frete Líquido<span class="brand-dot">.</span></a
-        >
-        <p class="brand-sub">Custo líquido de frete</p>
+      <header class="app-header">
+        <div class="app-header-in">
+          <a class="brand" href="#calculadora" data-page-link="calculadora"
+            >Frete Líquido<span class="brand-dot">.</span></a
+          >
 
-        <nav class="nav" aria-label="Páginas">
-          <a class="nav-item is-active" href="#calculadora" data-page-link="calculadora" aria-current="page"
-            ><span class="nav-num">01</span><span>Norte</span></a
-          >
-          <a class="nav-item" href="#horizonte" data-page-link="horizonte"
-            ><span class="nav-num">02</span><span>Horizonte</span></a
-          >
-          <a class="nav-item" href="#comparador" data-page-link="comparador"
-            ><span class="nav-num">03</span><span>Comparador</span></a
-          >
-          <a class="nav-item" href="#memoria" data-page-link="memoria"
-            ><span class="nav-num">04</span><span>Memória</span></a
-          >
-        </nav>
+          <nav class="app-nav" aria-label="Páginas">
+            <a class="nav-item is-active" href="#calculadora" data-page-link="calculadora" aria-current="page"
+              ><span class="nav-num">01</span><span>Norte</span></a
+            >
+            <a class="nav-item" href="#horizonte" data-page-link="horizonte"
+              ><span class="nav-num">02</span><span>Horizonte</span></a
+            >
+            <a class="nav-item" href="#comparador" data-page-link="comparador"
+              ><span class="nav-num">03</span><span>Comparador</span></a
+            >
+            <a class="nav-item" href="#memoria" data-page-link="memoria"
+              ><span class="nav-num">04</span><span>Memória</span></a
+            >
+          </nav>
 
-        <div class="side-scenario">
-          <p class="side-label">Cenário</p>
-          <p class="scenario-name" id="sideCenarioNome">Carregando…</p>
-          <p class="scenario-meta" id="sideCenarioMeta">—</p>
-          <a class="scenario-edit" href="#calculadora" data-page-link="calculadora" id="editarCenario">Editar cenário</a>
-        </div>
-
-        <div class="side-engine">
-          <p class="side-label">Motores</p>
-          <div class="engine-row">
-            <span class="dot" id="engineDot"></span>
-            <span id="engineVersion">conectando…</span>
+          <div class="app-tools">
+            <a class="scenario-chip" href="#calculadora" data-page-link="calculadora" id="editarCenario">
+              <span class="scenario-chip__label">Cenário</span>
+              <span class="scenario-chip__name" id="sideCenarioNome">Carregando…</span>
+              <span class="scenario-chip__meta" id="sideCenarioMeta">—</span>
+            </a>
+            <div class="engine-chip" title="Motores oficiais da Receita">
+              <span class="dot" id="engineDot"></span>
+              <span class="engine-chip__text" id="engineVersion">conectando…</span>
+              <span class="engine-chip__base" id="engineBase">Base —</span>
+            </div>
+            <button class="ghost" type="button" id="exportar">Exportar</button>
           </div>
-          <p class="engine-note" id="engineBase">Base —</p>
-          <a class="engine-link" href="/legado/index.html">Versão anterior <span aria-hidden="true">↗</span></a>
         </div>
-      </aside>
+      </header>
 
       <div class="main">
-        <header class="mobile-head">
-          <div class="m-header">
-            <a class="brand m-brand" href="#calculadora" data-page-link="calculadora"
-              >Frete Líquido<span class="brand-dot">.</span></a
-            >
-            <div class="m-head-actions">
-              <button class="m-export" type="button" id="exportarMobile">Exportar</button>
-              <span class="m-date" id="mobileDate">2026</span>
-            </div>
-          </div>
-          <nav class="m-tabs" aria-label="Páginas">
-            <a class="m-tab is-active" href="#calculadora" data-page-link="calculadora" aria-current="page">Norte</a>
-            <a class="m-tab" href="#horizonte" data-page-link="horizonte">Horizonte</a>
-            <a class="m-tab" href="#comparador" data-page-link="comparador">Comparador</a>
-            <a class="m-tab" href="#memoria" data-page-link="memoria">Memória</a>
-          </nav>
-        </header>
-
-        <header class="topbar app-topbar">
-          <div class="topbar-in">
-            <div class="crumb">
-              <a class="crumb-link" href="#calculadora" data-page-link="calculadora">Painel</a>
-              <span class="top-sep">/</span><b id="crumbPage">Calculadora</b>
-            </div>
-            <div class="top-actions">
-              <button class="ghost" type="button" id="exportar">Exportar</button>
-            </div>
-          </div>
-        </header>
-
         <main class="content" id="conteudo">
           <section class="page" data-page="calculadora" id="page-calculadora" aria-labelledby="tituloCalculadora">
             <header class="page-head">
@@ -109,95 +79,7 @@
 
             <div class="callout callout--erro" id="calcErro" role="alert" hidden></div>
 
-            <section class="hero" aria-labelledby="heroLabel">
-              <div>
-                <p class="hero-label" id="heroLabel">Diferença vs. hoje · novembro de 2026</p>
-                <p class="selo-linha" id="heroSelo"></p>
-                <div class="hero-value" id="heroValue" aria-live="polite">
-                  <span class="cur">R$</span><span class="int">—</span>
-                </div>
-                <div class="hero-meta" id="heroMeta"><span>Calculando o cenário…</span></div>
-              </div>
-              <div class="comp">
-                <div class="comp-top"><span id="compBruto">Bruto —</span><span id="compCredito">Crédito —</span></div>
-                <div class="comp-bar" aria-hidden="true">
-                  <div class="comp-net" id="compNet" style="width: 0"></div>
-                  <div class="comp-credit" id="compCredit" style="width: 0"></div>
-                </div>
-                <dl class="breakdown" id="breakdown">
-                  <div><dt>ICMS</dt><dd>—</dd></div>
-                  <div><dt>PIS/COFINS</dt><dd>—</dd></div>
-                  <div><dt>CBS/IBS</dt><dd>—</dd></div>
-                  <div class="total"><dt>Crédito</dt><dd>—</dd></div>
-                </dl>
-              </div>
-            </section>
-
-            <div class="delta-strip" id="deltaStrip" aria-live="polite">
-              <div class="delta-card">
-                <span class="delta-top"><span class="delta-label">Custo</span><span class="selo-slot" id="seloCusto"></span></span>
-                <b class="delta-value" id="deltaCusto">—</b>
-                <small>por mês</small>
-              </div>
-              <div class="delta-card">
-                <span class="delta-top"><span class="delta-label">Caixa</span><span class="selo-slot" id="seloCaixa"></span></span>
-                <b class="delta-value" id="deltaCaixa">—</b>
-                <small>por mês</small>
-              </div>
-              <div class="delta-card">
-                <span class="delta-top"><span class="delta-label">Crédito</span><span class="selo-slot" id="seloCredito"></span></span>
-                <b class="delta-value" id="deltaCredito">—</b>
-                <small>por mês</small>
-              </div>
-            </div>
-
-            <div class="recomendacao" id="recomendacao" aria-live="polite">
-              <span class="recomendacao-label">O que fazer <span class="selo-slot" id="seloRecomendacao"></span></span>
-              <p id="recomendacaoTexto">Calcule o cenário para ver a recomendação.</p>
-            </div>
-
-            <section class="procedencia" id="procedencia" aria-labelledby="procedenciaTitulo" hidden>
-              <h2 class="procedencia-titulo" id="procedenciaTitulo">O que é lei, referência e premissa</h2>
-              <ul class="procedencia-lista" id="procedenciaLista"></ul>
-            </section>
-
-            <p class="hero-insight" id="heroInsight"></p>
-
-            <div class="calc-grid">
-              <section class="chart-block" aria-labelledby="chartTitle">
-                <div class="chart-head">
-                  <div>
-                    <h2 class="chart-title" id="chartTitle">Bruto e líquido, mês a mês</h2>
-                    <p class="chart-note" id="chartNote">Carregando o calendário…</p>
-                  </div>
-                  <div class="legend" aria-hidden="true">
-                    <span><span class="swatch gross"></span>Bruto</span>
-                    <span><span class="swatch net"></span>Líquido</span>
-                  </div>
-                </div>
-                <div class="chart" id="chartMensal" aria-hidden="true">
-                  <div class="axis" id="chartAxis" aria-hidden="true">
-                    <span>—</span><span></span><span></span><span></span><span></span>
-                  </div>
-                  <div class="plot" id="chartPlot" aria-hidden="true"></div>
-                </div>
-                <div class="sr-only">
-                  <table id="chartTable">
-                    <caption id="chartTableCaption">Frete bruto e líquido por mês</caption>
-                    <thead>
-                      <tr><th scope="col">Mês</th><th scope="col">Bruto</th><th scope="col">Crédito</th><th scope="col">Líquido</th></tr>
-                    </thead>
-                    <tbody></tbody>
-                  </table>
-                </div>
-                <div class="chart-insight">
-                  <p id="chartInsight">O crédito aparece quando o cenário é calculado.</p>
-                  <a class="text-link" href="#memoria" data-page-link="memoria"
-                    >Ver memória de cálculo <span aria-hidden="true">→</span></a
-                  >
-                </div>
-              </section>
-
+            <div class="calc-layout">
               <form class="form" id="formSimulacao" novalidate>
                 <div class="form-head">
                   <h2 class="form-title" id="formTitle">Cenário</h2>
@@ -365,6 +247,101 @@
                 <p class="form-note" id="formNote">LC 214/2025 · CBS/IBS pelo motor</p>
                 <p class="form-erro" id="formErro" role="alert" hidden></p>
               </form>
+
+              <div class="calc-main">
+
+              <section class="hero" aria-labelledby="heroLabel">
+              <div>
+                <p class="hero-label" id="heroLabel">Diferença vs. hoje · novembro de 2026</p>
+                <p class="selo-linha" id="heroSelo"></p>
+                <div class="hero-value" id="heroValue" aria-live="polite">
+                  <span class="cur">R$</span><span class="int">—</span>
+                </div>
+                <div class="hero-meta" id="heroMeta"><span>Calculando o cenário…</span></div>
+              </div>
+              <div class="comp">
+                <div class="comp-top"><span id="compBruto">Bruto —</span><span id="compCredito">Crédito —</span></div>
+                <div class="comp-bar" aria-hidden="true">
+                  <div class="comp-net" id="compNet" style="width: 0"></div>
+                  <div class="comp-credit" id="compCredit" style="width: 0"></div>
+                </div>
+                <dl class="breakdown" id="breakdown">
+                  <div><dt>ICMS</dt><dd>—</dd></div>
+                  <div><dt>PIS/COFINS</dt><dd>—</dd></div>
+                  <div><dt>CBS/IBS</dt><dd>—</dd></div>
+                  <div class="total"><dt>Crédito</dt><dd>—</dd></div>
+                </dl>
+              </div>
+            </section>
+
+            <div class="delta-strip" id="deltaStrip" aria-live="polite">
+              <div class="delta-card">
+                <span class="delta-top"><span class="delta-label">Custo</span><span class="selo-slot" id="seloCusto"></span></span>
+                <b class="delta-value" id="deltaCusto">—</b>
+                <small>por mês</small>
+              </div>
+              <div class="delta-card">
+                <span class="delta-top"><span class="delta-label">Caixa</span><span class="selo-slot" id="seloCaixa"></span></span>
+                <b class="delta-value" id="deltaCaixa">—</b>
+                <small>por mês</small>
+              </div>
+              <div class="delta-card">
+                <span class="delta-top"><span class="delta-label">Crédito</span><span class="selo-slot" id="seloCredito"></span></span>
+                <b class="delta-value" id="deltaCredito">—</b>
+                <small>por mês</small>
+              </div>
+            </div>
+
+            <div class="recomendacao" id="recomendacao" aria-live="polite">
+              <span class="recomendacao-label">O que fazer <span class="selo-slot" id="seloRecomendacao"></span></span>
+              <p id="recomendacaoTexto">Calcule o cenário para ver a recomendação.</p>
+            </div>
+
+            <details class="procedencia" id="procedencia" hidden>
+              <summary class="procedencia-summary">
+                <span class="procedencia-titulo" id="procedenciaTitulo">O que é lei, referência e premissa</span>
+                <span class="procedencia-plus" aria-hidden="true">+</span>
+              </summary>
+              <ul class="procedencia-lista" id="procedenciaLista"></ul>
+            </details>
+
+            <p class="hero-insight" id="heroInsight"></p>
+
+            <section class="chart-block" aria-labelledby="chartTitle">
+                <div class="chart-head">
+                  <div>
+                    <h2 class="chart-title" id="chartTitle">Bruto e líquido, mês a mês</h2>
+                    <p class="chart-note" id="chartNote">Carregando o calendário…</p>
+                  </div>
+                  <div class="legend" aria-hidden="true">
+                    <span><span class="swatch gross"></span>Bruto</span>
+                    <span><span class="swatch net"></span>Líquido</span>
+                  </div>
+                </div>
+                <div class="chart" id="chartMensal" aria-hidden="true">
+                  <div class="axis" id="chartAxis" aria-hidden="true">
+                    <span>—</span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="plot" id="chartPlot" aria-hidden="true"></div>
+                </div>
+                <div class="sr-only">
+                  <table id="chartTable">
+                    <caption id="chartTableCaption">Frete bruto e líquido por mês</caption>
+                    <thead>
+                      <tr><th scope="col">Mês</th><th scope="col">Bruto</th><th scope="col">Crédito</th><th scope="col">Líquido</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="chart-insight">
+                  <p id="chartInsight">O crédito aparece quando o cenário é calculado.</p>
+                  <a class="text-link" href="#memoria" data-page-link="memoria"
+                    >Ver memória de cálculo <span aria-hidden="true">→</span></a
+                  >
+                </div>
+              </section>
+              </div>
+
             </div>
 
             <footer class="footer">

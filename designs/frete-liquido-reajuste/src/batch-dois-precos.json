@@ -1,0 +1,10 @@
+[
+  {
+    "op": "set",
+    "path": "modules/scene-dois-precos.js",
+    "data": {
+      "kind": "js",
+      "text": { "$file": "designs/frete-liquido-reajuste/src/scene-dois-precos.js" }
+    }
+  }
+]

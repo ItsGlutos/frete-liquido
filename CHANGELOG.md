@@ -9,6 +9,27 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ### Adicionado
 
+- **Desktop nativo 0.5.0 (M3): cenários, exportação, bandeja e recibo do Norte.** O formulário salva
+  e abre cenários `frete-liquido.cenario` (versão 1) com validação de todos os campos; o botão de
+  exportar grava `frete-liquido.relatorio` (versão 1) com o cenário, a resposta do Norte e, quando
+  coerentes, Horizonte e Comparador. A Memória deixa de chamar `/api/simular` e passa a montar o
+  recibo da própria resposta de `/api/norte` (composição do crédito, diferenças, preço-teto, série,
+  avisos e premissas). Fechar a janela esconde na bandeja; uma segunda execução ativa a primeira em
+  vez de abrir outra; atalhos `Ctrl+1…4`, `Ctrl+S`, `Ctrl+O`, `Ctrl+E` e `F5`. Ver
+  [desktop/docs/m3-nativo.md](desktop/docs/m3-nativo.md).
+- **Desktop nativo 0.4.0 (M2): Horizonte e Comparador nativos e assíncronos.** O Horizonte combina
+  `POST /api/reforma` (crédito efetivo por marco e efeito no caixa por R$ 100 mil) com
+  `POST /api/norte` (ΔCusto, ΔCaixa, ΔCrédito, preço-teto e selo de certeza) em paralelo; o
+  Comparador usa `POST /api/comparar` com três transportadoras, ranking por custo líquido e trilho
+  bruto/líquido com cap magma no vencedor. As duas telas usam debounce de 280 ms, cancelamento,
+  estado de carregamento/erro e mantêm o último resultado. Ver
+  [desktop/docs/m2-nativo.md](desktop/docs/m2-nativo.md).
+- **Desktop nativo 0.3.0 (M1): tema escuro/magma, tokens e Norte com `/api/norte`.** Os tokens de
+  `design/tokens.json` geram `app/public/tokens.css` e `Temas/Cores.axaml`; Sora, IBM Plex Sans e
+  IBM Plex Mono passam a ser empacotadas em `Assets/Fontes`. A janela Avalonia abre no tema escuro,
+  calcula a diferença vs. hoje com `/api/norte`, mostra recomendação, preço-teto/piso e a série
+  mensal; as chamadas usam debounce de 280 ms, cancelamento e estado de erro com “Tentar de novo”.
+  Ver [desktop/docs/m1-nativo.md](desktop/docs/m1-nativo.md).
 - **Perfis de transportadores (diária → mês)**: nova seção e API (`/api/perfis`, `/api/perfis/:id`,
   `/api/perfis/calcular`, `/api/perfis/comparar`) para cadastrar transportadores por **diária** (R$/dia),
   com nome, tipo de veículo, UFs, regime e forma de contagem de dias. O app converte a diária em

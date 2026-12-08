@@ -7,6 +7,12 @@
 
 > **Status (27/11/2026):** as correções foram aplicadas no app. O placar e os achados abaixo descrevem o **estado anterior**; o resumo do estado atual está em [Depois das correções](#depois-das-correções). As capturas deste documento já mostram o estado corrigido; as do estado anterior estão em [`docs/auditoria/antes/`](auditoria/antes/).
 
+> **Atualização (08/12/2026):** a interface recebeu uma nova camada de tema e de casca em
+> [`app/public/tema-escuro.css`](../app/public/tema-escuro.css), carregada depois de `styles.css`. O cabeçalho
+> horizontal substitui a sidebar, o resultado e o formulário ficam em duas colunas e o formulário passa a vir
+> primeiro no celular. Este documento continua sendo o registro da auditoria de 27/11; o sistema visual atual
+> está em [DESIGN.md](../DESIGN.md) e as capturas em [`docs/redesign/depois/`](redesign/depois/).
+
 ![Calculadora em 1440 px](auditoria/calculadora-desktop.png)
 
 ---

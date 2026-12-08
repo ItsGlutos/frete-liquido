@@ -6,18 +6,26 @@
              x:DataType="vm:MemoriaViewModel">
 
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-    <StackPanel Margin="34,26,34,44" Spacing="20">
+    <StackPanel MaxWidth="1240"
+                HorizontalAlignment="Center"
+                Margin="40,34,40,44"
+                Spacing="20">
 
       <!-- Cabeçalho -->
-      <Grid ColumnDefinitions="*,Auto">
-        <StackPanel Spacing="10" MaxWidth="640" HorizontalAlignment="Left">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="20">
+        <StackPanel Spacing="10" MaxWidth="760" HorizontalAlignment="Left">
           <StackPanel Orientation="Horizontal" Spacing="10">
             <Border Width="26" Height="2" CornerRadius="1"
-                    Background="{StaticResource PincelOliva}" VerticalAlignment="Center" />
-            <TextBlock Classes="eyebrow" Text="AUDITORIA DO CÁLCULO" />
+                    Background="{StaticResource PincelMagma}" VerticalAlignment="Center" />
+            <TextBlock Classes="eyebrow" Text="RECIBO DO NORTE" />
           </StackPanel>
-          <TextBlock Classes="h1" Text="Como o número foi montado." />
+          <TextBlock Classes="h1" Text="O que sustenta o número." />
           <TextBlock Classes="legenda" Text="{Binding Resumo}" />
+          <TextBlock Classes="micro"
+                     Text="{Binding Proveniencia}"
+                     IsVisible="{Binding TemDados}"
+                     TextWrapping="Wrap"
+                     MaxWidth="760" />
         </StackPanel>
 
         <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Bottom" HorizontalAlignment="Right">
@@ -26,16 +34,33 @@
           </Border>
           <Border Classes="chipOliva">
             <StackPanel Orientation="Horizontal" Spacing="5">
-              <TextBlock Classes="fina forte oliva" Text="Ano de referência" />
+              <TextBlock Classes="fina forte oliva" Text="Certeza" />
+              <TextBlock Classes="fina forte" Text="{Binding Certeza}" />
+            </StackPanel>
+          </Border>
+          <Border Classes="chip">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <TextBlock Classes="fina forte apagado" Text="Ano" />
               <TextBlock Classes="fina forte" Text="{Binding Ano}" />
+              <TextBlock Classes="fina" Text="·" />
+              <TextBlock Classes="fina" Text="{Binding AtualizadoEm}" />
             </StackPanel>
           </Border>
         </StackPanel>
       </Grid>
 
-      <Grid ColumnDefinitions="*,18,0.92*">
+      <!-- Estado vazio -->
+      <Border Classes="cartao" IsVisible="{Binding !TemDados}" Padding="32">
+        <StackPanel Spacing="8" HorizontalAlignment="Center">
+          <TextBlock Classes="h2" Text="Aguardando o primeiro cálculo" HorizontalAlignment="Center" />
+          <TextBlock Classes="legenda" MaxWidth="480" TextAlignment="Center"
+                     Text="Assim que a Norte responder, o recibo aparece aqui com a composição do crédito, as premissas e a resposta do motor." />
+        </StackPanel>
+      </Border>
 
-        <!-- Memória -->
+      <Grid ColumnDefinitions="*,18,0.92*" IsVisible="{Binding TemDados}">
+
+        <!-- Recibo -->
         <StackPanel Grid.Column="0">
           <ItemsControl ItemsSource="{Binding Grupos}">
             <ItemsControl.ItemTemplate>
@@ -49,7 +74,7 @@
                           <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
                             <StackPanel Spacing="1">
                               <TextBlock Classes="legenda forte suave" Text="{Binding Titulo}" />
-                              <TextBlock Classes="fina" Text="{Binding Detalhe}" />
+                              <TextBlock Classes="fina" Text="{Binding Detalhe}" TextWrapping="Wrap" />
                             </StackPanel>
                             <TextBlock Grid.Column="1" Classes="numero" Text="{Binding Valor}"
                                        VerticalAlignment="Center" Margin="18,0,0,0" />
@@ -77,7 +102,7 @@
                     </Border>
                     <StackPanel Spacing="2" MaxWidth="560">
                       <TextBlock Classes="legenda forte suave" Text="{Binding Titulo}" />
-                      <TextBlock Classes="fina" Text="{Binding Texto}" />
+                      <TextBlock Classes="fina" Text="{Binding Texto}" TextWrapping="Wrap" />
                     </StackPanel>
                   </StackPanel>
                 </Border>
@@ -92,35 +117,35 @@
           <StackPanel Spacing="14">
             <Grid ColumnDefinitions="*,Auto">
               <StackPanel Spacing="2">
-                <TextBlock Classes="rotulo" Foreground="{StaticResource PincelOliva300}"
-                           Text="RESPOSTA BRUTA" />
-                <TextBlock Classes="fina" Foreground="{StaticResource PincelOliva100}"
-                           Text="O que o motor devolveria em produção." />
+                <TextBlock Classes="rotulo" Foreground="{StaticResource PincelMagma}"
+                           Text="JSON DO RECIBO" />
+                <TextBlock Classes="fina" Text="{Binding JsonNota}" TextWrapping="Wrap" MaxWidth="250" />
               </StackPanel>
               <Button Grid.Column="1" Theme="{StaticResource BotaoIcone}"
                       Click="CopiarJson"
-                      AutomationProperties.Name="Copiar a resposta JSON" ToolTip.Tip="Copiar JSON"
-                      Background="#1C2942" VerticalAlignment="Top">
+                      AutomationProperties.Name="Copiar o recibo JSON" ToolTip.Tip="Copiar JSON"
+                      Background="{StaticResource PincelPanelFundo}" VerticalAlignment="Top">
                 <Path Data="M8 8H19V21H8Z M5 16H4V3H15V4"
-                      Stroke="{StaticResource PincelOliva300}"
+                      Stroke="{StaticResource PincelMagma}"
                       StrokeThickness="1.6"
                       StrokeJoin="Round"
                       Stretch="Uniform" Width="15" Height="15" />
               </Button>
             </Grid>
 
-            <Border Background="#0B1220" CornerRadius="14" Padding="16">
+            <Border Background="{StaticResource PincelShellDeep}" CornerRadius="14" Padding="16">
               <ScrollViewer Height="430" VerticalScrollBarVisibility="Auto">
                 <SelectableTextBlock Text="{Binding Json}"
-                                     FontFamily="Cascadia Mono, Consolas, monospace"
+                                     FontFamily="{StaticResource FonteMono}"
                                      FontSize="11.5"
                                      LineHeight="18"
-                                     Foreground="#CBD9EC" />
+                                     TextWrapping="Wrap"
+                                     Foreground="{StaticResource PincelInkSoft}" />
               </ScrollViewer>
             </Border>
 
-            <TextBlock Classes="fina" Foreground="{StaticResource PincelOliva200}"
-                       Text="Em produção, este bloco é a resposta HTTP do motor oficial, preservada para auditoria." />
+            <TextBlock Classes="fina"
+                       Text="O JSON preserva a consulta e a resposta do Norte; o recibo acima é a leitura auditável do mesmo payload." />
           </StackPanel>
         </Border>
       </Grid>
@@ -128,7 +153,11 @@
       <!-- Premissas -->
       <Border Classes="cartao" Padding="26,22">
         <StackPanel Spacing="12">
-          <TextBlock Classes="h2" Text="Premissas e limites da simulação" />
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="h2" Text="Premissas e limites da simulação" />
+            <TextBlock Grid.Column="1" Classes="micro" Text="{Binding Fonte}"
+                       VerticalAlignment="Center" />
+          </Grid>
           <ItemsControl ItemsSource="{Binding Premissas}">
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="vm:Premissa">
@@ -136,7 +165,7 @@
                   <Border Width="5" Height="5" CornerRadius="3"
                           Background="{StaticResource PincelOliva300}"
                           VerticalAlignment="Top" Margin="2,7,12,0" />
-                  <TextBlock Grid.Column="1" Classes="legenda" Text="{Binding Texto}" />
+                  <TextBlock Grid.Column="1" Classes="legenda" Text="{Binding Texto}" TextWrapping="Wrap" />
                 </Grid>
               </DataTemplate>
             </ItemsControl.ItemTemplate>

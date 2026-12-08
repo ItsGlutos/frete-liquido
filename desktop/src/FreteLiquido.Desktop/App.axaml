@@ -3,7 +3,7 @@
              xmlns:vm="using:FreteLiquido.Desktop.ViewModels"
              xmlns:views="using:FreteLiquido.Desktop.Views"
              x:Class="FreteLiquido.Desktop.App"
-             RequestedThemeVariant="Light">
+             RequestedThemeVariant="Dark">
 
   <Application.Resources>
     <ResourceDictionary>

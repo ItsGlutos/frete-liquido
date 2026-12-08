@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "stage": "final",
+  "look": "Ficha de conferência — uma folha escura de conferência enche o quadro: fios de 1 px, colunas alinhadas e valores em mono tabular; as linhas caem uma a uma e a tela do app entra emoldurada na mesma folha; o veredito é um traço magma na linha vencedora.",
+  "palettes": [["#070B11", "#FF6A2C", "#F2F5FA", "#C3CDDB"]],
+  "theirs": 1,
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "background": "#070B11",
+  "fonts": {
+    "display": { "family": "Sora", "or": "space-grotesk" },
+    "sans": { "family": "IBM Plex Sans", "or": "instrument-sans" },
+    "mono": { "family": "IBM Plex Mono", "or": "dm-mono" }
+  },
+  "scenes": [
+    {
+      "id": "pedido",
+      "name": "O pedido",
+      "dur": 3.6,
+      "desc": "O contrato de R$ 66.500,00 por mês e o pedido de +8% a partir de janeiro de 2027."
+    },
+    {
+      "id": "dois-precos",
+      "name": "Dois preços",
+      "dur": 4.2,
+      "desc": "O nominal de R$ 66.500,00 ao lado do líquido de R$ 55.693,75; a barra mostra os 16,25% de crédito."
+    },
+    {
+      "id": "compromissos",
+      "name": "O compromisso",
+      "dur": 4.2,
+      "desc": "Quatro linhas: o que o Frete Líquido garante, e os dois motores oficiais."
+    },
+    {
+      "id": "conta",
+      "name": "A conta aberta",
+      "dur": 6,
+      "desc": "A tela de Memória do app em quadro cheio: o recibo de novembro de 2026 entra linha a linha."
+    },
+    {
+      "id": "resposta",
+      "name": "A resposta",
+      "dur": 6,
+      "desc": "Pedido, preço travado e repasse neutro de R$ 65.909,76; o veredito em −0,89%."
+    },
+    {
+      "id": "prova",
+      "name": "A prova",
+      "dur": 6,
+      "desc": "App e conferência independente batem no centavo; a marca fecha o filme."
+    }
+  ]
+}

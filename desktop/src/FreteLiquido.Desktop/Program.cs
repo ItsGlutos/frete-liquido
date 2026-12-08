@@ -1,10 +1,13 @@
 using System.Globalization;
 using Avalonia;
+using FreteLiquido.Desktop.Servicos;
 
 namespace FreteLiquido.Desktop;
 
 internal static class Program
 {
+    internal static InstanciaUnica? InstanciaAtual { get; private set; }
+
     [STAThread]
     public static void Main(string[] args)
     {
@@ -12,7 +15,26 @@ internal static class Program
         CultureInfo.DefaultThreadCurrentCulture = cultura;
         CultureInfo.DefaultThreadCurrentUICulture = cultura;
 
-        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        Argumentos.Atual = Argumentos.Ler(args);
+
+        var instancia = new InstanciaUnica();
+        if (!instancia.EhPrincipal)
+        {
+            instancia.SinalizarExistente();
+            instancia.Dispose();
+            return;
+        }
+
+        InstanciaAtual = instancia;
+        try
+        {
+            BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        }
+        finally
+        {
+            InstanciaAtual = null;
+            instancia.Dispose();
+        }
     }
 
     // Referenciado pelo previewer do Avalonia — não remover.

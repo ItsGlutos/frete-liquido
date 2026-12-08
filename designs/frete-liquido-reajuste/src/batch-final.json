@@ -1,0 +1,18 @@
+[
+  {
+    "op": "set",
+    "path": "modules/score.js",
+    "data": {
+      "kind": "js",
+      "text": { "$file": "designs/frete-liquido-reajuste/src/score.js" }
+    }
+  },
+  {
+    "op": "set",
+    "path": "modules/scenes.json",
+    "data": {
+      "kind": "json",
+      "text": { "$file": "designs/frete-liquido-reajuste/src/scenes.json" }
+    }
+  }
+]

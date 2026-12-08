@@ -10,6 +10,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{CC9CEC72
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FreteLiquido.Core.Tests", "tests\FreteLiquido.Core.Tests\FreteLiquido.Core.Tests.csproj", "{70A23D82-648F-4E91-973B-532BC3BE6DC9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FreteLiquido.Desktop.Tests", "tests\FreteLiquido.Desktop.Tests\FreteLiquido.Desktop.Tests.csproj", "{9CAF1C28-1D46-4AE3-AC75-926087E71497}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -28,6 +30,10 @@ Global
 		{70A23D82-648F-4E91-973B-532BC3BE6DC9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{70A23D82-648F-4E91-973B-532BC3BE6DC9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{70A23D82-648F-4E91-973B-532BC3BE6DC9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9CAF1C28-1D46-4AE3-AC75-926087E71497}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9CAF1C28-1D46-4AE3-AC75-926087E71497}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9CAF1C28-1D46-4AE3-AC75-926087E71497}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9CAF1C28-1D46-4AE3-AC75-926087E71497}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -37,5 +43,6 @@ Global
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{70A23D82-648F-4E91-973B-532BC3BE6DC9} = {CC9CEC72-380C-4168-AD45-E14BD50A2148}
+		{9CAF1C28-1D46-4AE3-AC75-926087E71497} = {CC9CEC72-380C-4168-AD45-E14BD50A2148}
 	EndGlobalSection
 EndGlobal

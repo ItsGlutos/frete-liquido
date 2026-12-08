@@ -4,37 +4,37 @@ description: Calculadora de custo líquido de frete sob a reforma tributária.
 colors:
   ground: "#070B11"
   shell: "#090E15"
-  panel: "#0D141E"
-  panel-raised: "#101925"
-  ink: "#F2F5FA"
-  ink-soft: "#E4EAF3"
-  silver: "#C3CDDB"
-  muted: "#8A97A9"
-  hairline: "#1A2330"
-  hairline-soft: "#161F2B"
-  field-rule: "#52627A"
-  rule-strong: "#26303F"
-  track: "#1B2432"
+  panel: "#0C131D"
+  panel-raised: "#101927"
+  ink: "#F3F6FB"
+  ink-soft: "#DDE5F0"
+  silver: "#BCC8D8"
+  muted: "#8C9AAD"
+  hairline: "#1B2634"
+  hairline-soft: "#141D29"
+  field-rule: "#2A3748"
+  rule-strong: "#2A3748"
+  track: "#151E2B"
   magma: "#FF6A2C"
 typography:
   display:
-    fontFamily: "Sora, sans-serif"
-    fontSize: "68px"
-    fontWeight: 600
+    fontFamily: "IBM Plex Mono, monospace"
+    fontSize: "66px"
+    fontWeight: 400
     lineHeight: 0.95
-    letterSpacing: "-0.04em"
+    letterSpacing: "-0.05em"
   headline:
     fontFamily: "Sora, sans-serif"
-    fontSize: "32px"
+    fontSize: "40px"
     fontWeight: 600
-    lineHeight: 1.15
-    letterSpacing: "-0.035em"
+    lineHeight: 1.04
+    letterSpacing: "-0.045em"
   title:
     fontFamily: "Sora, sans-serif"
-    fontSize: "16px"
+    fontSize: "18px"
     fontWeight: 600
     lineHeight: 1.25
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.025em"
   body:
     fontFamily: "IBM Plex Sans, system-ui, sans-serif"
     fontSize: "14px"
@@ -64,75 +64,93 @@ typography:
     letterSpacing: "-0.02em"
     fontFeature: "tnum"
 rounded:
-  xs: "2px"
-  sm: "4px"
+  xs: "8px"
+  sm: "10px"
+  md: "14px"
+  lg: "18px"
   pill: "999px"
 spacing:
   xs: "4px"
   sm: "8px"
   md: "12px"
   lg: "16px"
-  xl: "24px"
-  2xl: "32px"
-  3xl: "48px"
+  xl: "20px"
+  2xl: "25px"
+  3xl: "32px"
 components:
-  cta:
-    backgroundColor: "{colors.magma}"
-    textColor: "#170D07"
-    typography: "{typography.body}"
-    rounded: "{rounded.sm}"
-    height: "48px"
-    padding: "0 16px"
-  ghost:
+  app-header:
+    backgroundColor: "{colors.ground}"
+    textColor: "{colors.ink}"
+    height: "68px"
+    padding: "0 40px"
+  nav-active:
     backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    height: "44px"
+    padding: "0 13px"
+  scenario-chip:
+    backgroundColor: "{colors.shell}"
     textColor: "{colors.ink-soft}"
     rounded: "{rounded.sm}"
+    padding: "5px 10px"
+  cta:
+    backgroundColor: "{colors.magma}"
+    textColor: "#180C06"
+    typography: "{typography.body}"
+    rounded: "{rounded.xs}"
+    height: "50px"
+    padding: "0 16px"
+  ghost:
+    backgroundColor: "{colors.shell}"
+    textColor: "{colors.ink-soft}"
+    rounded: "{rounded.xs}"
     height: "40px"
     padding: "0 14px"
-  nav-active:
-    backgroundColor: "{colors.panel-raised}"
+  panel:
+    backgroundColor: "{colors.panel}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    height: "46px"
-    padding: "0 12px"
+    rounded: "{rounded.md}"
+    padding: "24px"
   field:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
     rounded: "0"
-    height: "44px"
+    height: "46px"
     padding: "0"
   best-chip:
     backgroundColor: "transparent"
     textColor: "{colors.magma}"
     rounded: "{rounded.pill}"
-    padding: "4px 8px"
+    padding: "3px 7px"
   receipt-line:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
     height: "43px"
-    padding: "12px 0"
+    padding: "11px 0"
 ---
 
 # Design System: Frete Líquido
 
-> **Nota de estado (27/11/2026).** Este documento fixa o sistema visual e o piso de 11 px implementado na auditoria. A interface usa o piso em todas as telas e o detector do Impeccable está em 0; o histórico e as medições estão em [docs/auditoria-design.md](docs/auditoria-design.md). Os tokens do frontmatter são a referência para telas novas.
+> **Nota de estado (08/12/2026).** A interface foi reimplementada em tema escuro com destaque magma. A camada final é [app/public/tema-escuro.css](app/public/tema-escuro.css), carregada depois de `styles.css`; ela substitui a casca antiga, os cards e a tipografia sem tocar no motor de cálculo. Os tokens vêm de [design/tokens.json](design/tokens.json) e também geram o XAML do app desktop nativo (M1), de modo que web e Avalonia compartilham a mesma paleta e tipografia. O piso funcional é 11 px, o alvo mínimo é 44 px e a auditoria em 320–1440 px não encontrou texto abaixo do piso, alvo menor que 24 px nem scroll horizontal.
 
 ## Overview
 
 **Creative North Star: "O livro-caixa do frete"**
 
-Frete Líquido é um instrumento de conferência, não um dashboard. A tela se organiza como um livro-caixa: um número grande que responde à pergunta do mês, uma barra que separa bruto de líquido, e uma memória que abre cada tributo até o valor final. O fundo grafite segura a leitura; a prata desenha a estrutura; o magma aparece só onde há decisão ou crédito. Nada flutua, nada brilha, nada decora.
+Frete Líquido é um instrumento de conferência, não um dashboard de vaidade. A tela se organiza como uma folha de conferência: um número grande que responde à pergunta do mês, uma barra que separa bruto de líquido, e uma memória que abre cada tributo até o valor final. O grafite segura a leitura; a prata desenha a estrutura; o magma aparece só onde há decisão ou crédito.
 
-A densidade é alta, mas a hierarquia é curta: resultado, composição, cenário. O usuário deve conseguir ler o líquido em um segundo, o crédito em três, e a conta inteira quando quiser. Por isso o sistema evita cards, sombras e contornos: usa **tom, fio de 1 px e tipografia** para separar planos. A única forma suave é a pílula do selo “Melhor líquido”; o resto é retângulo, barra e linha.
+A densidade é alta, mas a hierarquia é curta: **resultado, composição, cenário**. O usuário deve ler o líquido em um segundo, o crédito em três, e a conta inteira quando quiser. O sistema usa **tom, fio de 1 px e tipografia** para separar planos; os painéis são folhas do livro-caixa, não cards decorativos. A única forma suave é a pílula do selo "Melhor líquido"; o resto é retângulo, barra e linha.
 
-O tom é editorial e operacional ao mesmo tempo — Sora dá voz aos títulos, IBM Plex Sans carrega o texto, IBM Plex Mono mede o dinheiro. A interface fala português do Brasil, com “competência”, “crédito”, “líquido” e “regime” no centro, sem jargão decorativo.
+O tom é editorial e operacional ao mesmo tempo — Sora dá voz aos títulos, IBM Plex Sans carrega o texto, IBM Plex Mono mede o dinheiro. A interface fala português do Brasil, com "competência", "crédito", "líquido" e "regime" no centro, sem jargão decorativo.
 
 **Key Characteristics:**
 - Duotone de 60% grafite, 30% prata e 10% magma; um único acento.
-- Fundo escuro em quatro tons; separação por fios de 1 px, nunca por sombra.
+- Casca horizontal: marca, quatro páginas, cenário e motores no mesmo cabeçalho.
+- Painéis de 14 px de raio separados por fio de 1 px, sem sombra e sem gradiente.
 - Números em mono tabular, sempre com o mesmo número de casas.
-- Navegação em quatro páginas: Calculadora, Horizonte, Comparador, Memória.
-- Resultado grande, composição fina, premissas sob demanda.
+- Navegação em quatro páginas: Norte, Horizonte, Comparador, Memória.
+- No celular, o formulário vem primeiro e o CTA cabe na primeira tela.
 - Alvos de 44 px e piso funcional de 11 px.
 
 ## Colors
@@ -141,27 +159,28 @@ A paleta é um duotone frio com um acento quente. O grafite é o papel; a prata 
 
 ### Primary
 - **Magma** (`#FF6A2C`): crédito, CTA primário, estado ativo, foco e a variação final do Horizonte. É a única cor saturada da interface.
+- **Magma Soft** (`rgba(255,106,44,.10)`): fundo de foco, hover e estados de erro; nunca preenche um painel inteiro.
 
 ### Neutral
-- **Ground** (`#070B11`): fundo da página e dos campos de dados.
-- **Shell** (`#090E15`): fundo da navegação lateral.
-- **Panel** (`#0D141E`): superfícies elevadas por tom, como callouts e opções de select.
-- **Panel Raised** (`#101925`): item de navegação ativo, passo total da memória.
-- **Ink** (`#F2F5FA`): texto primário e valores.
-- **Ink Soft** (`#E4EAF3`): texto secundário de alta ênfase e valores de tabela.
-- **Silver** (`#C3CDDB`): corpo de apoio, barras de líquido, texto de insight.
-- **Muted** (`#8A97A9`): rótulos, metadados, eixos e notas. Contraste de 6,65:1 sobre o ground.
-- **Hairline** (`#1A2330`): divisória padrão entre seções.
-- **Hairline Soft** (`#161F2B`): divisória interna de listas e tabelas.
-- **Field Rule** (`#52627A`): sublinhado de input/select em repouso.
-- **Rule Strong** (`#26303F`): cabeçalho de tabela e base do gráfico.
-- **Track** (`#1B2432`): trilho vazio de barras e segmentos.
+- **Ground** (`#070B11`): fundo da página e do cabeçalho.
+- **Shell** (`#090F17`): fundo de chips, barras e painéis rebaixados.
+- **Panel** (`#0C131D`): superfície padrão de cards, formulário, gráfico e recibo.
+- **Panel Raised** (`#101927`): linha vencedora do Comparador e passo total da memória.
+- **Ink** (`#F3F6FB`): texto primário e valores.
+- **Ink Soft** (`#DDE5F0`): texto secundário de alta ênfase e valores de tabela.
+- **Silver** (`#BCC8D8`): corpo de apoio, barras de líquido, texto de insight.
+- **Muted** (`#8C9AAD`): rótulos, metadados, eixos e notas. Contraste de 6,5:1 sobre o ground.
+- **Hairline** (`#1B2634`): divisória padrão entre seções e borda de painel.
+- **Hairline Soft** (`#141D29`): divisória interna de listas e tabelas.
+- **Field Rule** (`#2A3748`): sublinhado de input/select em repouso.
+- **Rule Strong** (`#2A3748`): cabeçalho de tabela e base do gráfico.
+- **Track** (`#151E2B`): trilho vazio de barras e segmentos.
 
 ### Named Rules
 
 **The 10% Magma Rule.** O magma ocupa no máximo 10% de qualquer tela. Ele marca o que o usuário deve decidir ou ler primeiro; quando aparece em tudo, deixa de significar.
 
-**The Hairline Rule.** Separe planos com um fio de 1 px (`#1A2330` ou `#161F2B`). Não use sombra, gradiente ou card para criar hierarquia.
+**The Hairline Rule.** Separe planos com um fio de 1 px (`#1B2634` ou `#141D29`). Não use sombra, gradiente ou glow para criar hierarquia.
 
 **The No-Second-Accent Rule.** Não existe azul, verde ou violeta de estado. Sucesso, atenção e crédito usam magma; erro usa magma com opacidade reduzida. A leitura de estado vem do texto, não de uma nova cor.
 
@@ -174,102 +193,117 @@ A paleta é um duotone frio com um acento quente. O grafite é o papel; a prata 
 **Character:** Sora é geométrica e um pouco editorial; Plex Sans é neutra e legível; Plex Mono mede. A combinação parece uma ficha de tesouraria, não uma landing page.
 
 ### Hierarchy
-- **Display** (600, 68 px / 0.95, tracking −0.04em): valor do custo líquido. No Horizonte, 72 px.
-- **Headline** (600, 32 px / 1.15, tracking −0.035em): título da página, um por tela.
-- **Title** (600, 16 px / 1.25, tracking −0.02em): título de bloco (gráfico, formulário, tabela, recibo).
+- **Display** (400, 66 px / 0.95, tracking −0.05em, mono): valor do custo líquido. No Horizonte, 68 px.
+- **Headline** (600, 40 px / 1.04, tracking −0.045em): título da página, um por tela. No celular, 30 px.
+- **Title** (600, 18 px / 1.25, tracking −0.025em): título de bloco (gráfico, formulário, tabela, recibo).
 - **Body** (400, 14 px / 1.55): introdução da página e texto de apoio; máximo de 54–65ch.
 - **Body Small** (400, 12 px / 1.5): metadados, notas e linhas de tabela.
 - **Field label** (500, 12 px / 1.3, sentence case, sans): rótulos de formulário; não são uppercase.
 - **Label** (500, 11 px, tracking 0.12em, uppercase, mono): navegação numérica, metadados de seção, status e eixos.
-- **Numeric** (400, 12–28 px, tabular): todos os valores monetários e percentuais.
+- **Numeric** (400, 11–28 px, tabular): todos os valores monetários e percentuais.
 
 ### Named Rules
 
 **The Tabular Rule.** Todo valor em reais ou percentual usa IBM Plex Mono com `font-variant-numeric: tabular-nums`. Números não dançam entre linhas; a vírgula alinha.
 
-**The 11px Floor Rule.** Texto funcional — rótulo, navegação, status, eixo, célula — nunca desce de 11 px. 9–10 px fica reservado a legal smallprint não interativo. O piso está implementado e o detector está em 0.
+**The 11px Floor Rule.** Texto funcional — rótulo, navegação, status, eixo, célula, chip — nunca desce de 11 px. O piso está implementado e foi verificado em 320, 390, 768, 1024 e 1440 px.
 
-**The One Display Rule.** Sora só aparece em display, headline e title. Texto corrido, labels e números nunca usam Sora.
+**The One Display Rule.** Sora só aparece em headline e title. Texto corrido, labels e números nunca usam Sora.
 
 ## Layout
 
-A casca é fixa em duas colunas: navegação de **272 px** e conteúdo fluido com largura máxima de **1168 px**, gutter de **48 px** e topbar de **64 px**. O conteúdo respira em blocos de 32–48 px; dentro de um bloco, 8–16 px.
+A casca é horizontal: cabeçalho fixo de **68 px**, com marca, navegação de quatro páginas, chip de cenário, status dos motores e "Exportar". O conteúdo tem largura máxima de **1240 px**, gutter de **40 px** e ritmo de 20–25 px entre blocos; dentro de um painel, 14–24 px.
 
-A Calculadora usa uma grade de duas colunas: gráfico flexível + formulário de **340 px**, com 48 px de intervalo. O Horizonte usa herói + gráfico + tabela em largura cheia. O Comparador usa três colunas (300 px / flex / 200 px). A Memória usa recibo + premissas em 1,25fr / 1fr.
+A Calculadora usa uma grade de duas colunas: resultado flexível + formulário de **320–360 px**, com 20 px de intervalo. O formulário é sticky a 90 px no desktop e rola internamente se passar da altura da janela. O Horizonte usa herói + série + gráfico de marcos + tabela. O Comparador usa três colunas (220 px / flex / 160 px). A Memória usa recibo + premissas em 1,15fr / 0,85fr.
 
-Breakpoints: **1180 px** (sidebar 232 px, gutters 32 px), **980 px** (sidebar vira cabeçalho móvel com quatro abas; formulário e gráfico empilham), **640 px** (gutters 20 px, display 44 px, gráfico 184 px). No celular, o formulário vem antes do gráfico e a rota fica em Premissas. A página nunca deve produzir scroll horizontal; tabelas largas são a exceção e precisam de uma versão empilhada no celular.
+Breakpoints: **1280 px** (chip de cenário sai), **1180 px** (base do motor sai), **1000 px** (cabeçalho em duas linhas; calculadora em uma coluna; formulário primeiro), **640 px** (gutters 18 px, display 46 px, gráfico 224 px) e **360 px** (barras de 12 px). A página nunca deve produzir scroll horizontal; tabelas largas são a exceção e precisam de uma versão empilhada no celular.
+
+No celular, o formulário vem antes do resultado: o usuário escolhe o cenário, calcula e só então lê o número. O CTA fica dentro da primeira tela em 390 × 844.
 
 Cada página tem um `h1` e recebe foco ao navegar. A URL guarda a página (`#calculadora`, `#horizonte`, `#comparador`, `#memoria`).
 
 ## Elevation & Depth
 
-**Não há sombras.** A profundidade vem de quatro tons de grafite (ground → shell → panel → panel-raised) e de fios de 1 px. O único `box-shadow` do sistema é `inset 0 0 0 1px` nos trilhos de barra, que funciona como borda, não como elevação.
+**Não há sombras projetadas.** A profundidade vem de quatro tons de grafite (ground → shell → panel → panel-raised), de fios de 1 px e de um realce interno de 1 px no topo dos painéis (`inset 0 1px 0 rgba(255,255,255,.035)`). O único `box-shadow` é esse realce; ele funciona como luz rasante, não como elevação.
 
-**The Flat-Ledger Rule.** Superfícies são planas em repouso. Estado se comunica por tom, fio, peso ou posição — nunca por elevação. Se um elemento precisa “saltar”, ele ganha contraste, não sombra.
+**The Flat-Ledger Rule.** Superfícies são planas em repouso. Estado se comunica por tom, fio, peso ou posição — nunca por elevação. Se um elemento precisa "saltar", ele ganha contraste, não sombra.
 
 ## Shapes
 
-O sistema é retangular com cantos de **4 px** em botões, navegação, callouts e selects. Barras, trilhos e células são retos (1–2 px). A pílula (`999px`) é reservada ao selo “Melhor líquido”. Inputs não têm caixa: são uma linha de 1 px sob o valor. O gráfico usa barras de 1 px de raio; o recibo usa linhas pontilhadas apenas no total.
+O sistema usa cantos de **18 px** no herói, **14 px** nos painéis, **10 px** em chips e **8 px** em botões, inputs e segmentados. Barras, trilhos e células são retos (2–3 px). A pílula (`999px`) é reservada ao selo "Melhor líquido" e ao status "salvo". Inputs não têm caixa: são uma linha de 1 px sob o valor. O gráfico usa barras de 3 px de raio; o recibo usa linhas pontilhadas apenas no total.
 
 **The Square-Data Rule.** Dados são retangulares. Barras, trilhos e tabelas não ganham cantos arredondados; o arredondamento é uma assinatura de controle, não de conteúdo.
 
 ## Components
 
-### Buttons
-- **Shape:** retângulo de 4 px; CTA com 48 px de altura e largura total do formulário.
-- **Primary:** fundo magma, texto `#170D07`, 13 px/600, padding 0 16 px. É a única ação sólida da tela.
-- **Hover / Focus:** `filter: brightness(1.06)` no hover; foco com anel de 2 px em `#F2F5FA` e offset 2 px.
-- **Ghost:** fundo transparente, borda de 1 px `#52627A`, 40 px de altura, 12 px/500. Usado em “Exportar” e “Copiar JSON”.
-- **Text action:** sublinhado de 1 px, 11 px, área de toque de 44 px. “Salvar”, “Novo”, “Excluir”, “Editar cenário”.
+### Header
+- **Shape:** faixa de 68 px, fundo ground, fio inferior `#1B2634`, sticky no topo.
+- **Brand:** Sora 22 px/600, ponto magma.
+- **Navigation:** item de 44 px, 13,5 px/500, número mono 11 px. Ativo com texto branco, número magma e fio inferior de 2 px; sem pílula e sem faixa lateral.
+- **Scenario chip:** nome do cenário em 11,5 px e rota/competência em 9,5→11 px mono; é um link para editar o cenário.
+- **Engine chip:** ponto verde de 6 px, versões em mono 10→11 px e base; o texto nomeia o estado mesmo sem cor.
+- **Exportar:** ghost de 40 px, borda `#2A3748`.
 
-### Navigation
-- **Desktop:** coluna de 272 px; item de 46 px, 14 px/500; ativo com fundo `#101925`, texto `#F2F5FA` e número magma. Sem faixa lateral.
-- **Mobile:** quatro abas de 44 px, 11 px/500; ativa com texto branco e borda inferior de 2 px magma.
-- **State:** `aria-current="page"` no item ativo; o número 01–04 é a sequência do fluxo (calcular → projetar → comparar → conferir).
+### Buttons
+- **Shape:** retângulo de 8 px; CTA com 50 px de altura e largura total do formulário.
+- **Primary:** fundo magma, texto `#180C06`, 14 px/600, padding 0 16 px. É a única ação sólida da tela.
+- **Hover / Focus:** `background: #FF834E` no hover; foco com anel de 2 px em `#F3F6FB` e offset 2 px.
+- **Ghost:** fundo shell, borda de 1 px `#2A3748`, 40 px de altura, 12 px/500. Usado em "Exportar" e "Copiar JSON".
+- **Text action:** sublinhado de 1 px, 11 px, área de toque de 44 px. "Salvar", "Novo", "Excluir", "Editar cenário".
 
 ### Inputs / Fields
-- **Style:** sem caixa; label em IBM Plex Sans 12 px/500, sentence case; valor mono de 15 px; linha inferior de 1 px `#52627A`; 44 px de altura. Metadados do formulário usam o label mono de 11 px.
+- **Style:** sem caixa; label em IBM Plex Sans 12 px/500, sentence case; valor mono de 15 px; linha inferior de 1 px `#2A3748`; 46 px de altura. Metadados do formulário usam 11 px.
 - **Focus:** a linha vira magma; o anel de foco global permanece.
 - **Error:** texto magma de 12 px, `aria-invalid` e `aria-describedby` no campo.
-- **Select:** mesma linha, seta desenhada em SVG com `currentColor`; opções em `#0D141E`.
+- **Select:** mesma linha, seta desenhada em SVG com `currentColor`; opções em `#101927`.
 
 ### Segmented Control
-- **Style:** trilho `#0B1119`, borda `#2A3646`, 4 px; cada opção 40 px; selecionada com fundo `#E9EEF5` e texto `#0A0F16`.
+- **Style:** trilho `#080D13`, borda `#2A3748`, 8 px; cada opção 36 px; selecionada com fundo magma e texto `#180C06`.
 - **State:** o radio real fica visualmente oculto, mas focável; `:has(input:checked)` desenha a seleção.
 
+### Panel
+- **Style:** fundo `#0C131D`, borda `#1B2634`, raio 14 px, padding 24 px, realce interno de 1 px.
+- **Use:** gráfico, formulário, série, tabela, comparador, recibo e premissas. Um painel não contém outro painel decorativo; dentro dele, a separação é fio.
+
 ### Data Bar
-- **Style:** trilho de 8–12 px em `#1B2432` com borda interna de 1 px `#3A4757`; preenchimento prata para o líquido e magma para o crédito; 1 px de raio.
-- **Behavior:** a largura do trilho representa o bruto; o preenchimento representa o líquido. O vazio entre os dois é o crédito.
+- **Style:** trilho de 10 px em `#151E2B` com borda de 1 px `#2A3748`; preenchimento prata para o líquido e magma para o crédito; 2 px de raio.
+- **Behavior:** a largura do trilho representa o bruto; o preenchimento representa o líquido. O vazio entre os dois é o crédito. No Comparador, a linha vencedora ganha um cap de 2 px magma.
 
 ### Receipt
-- **Style:** linhas de 12 px de padding, fio `#161F2B`; total separado por linha pontilhada `#3A4757`; valor total em mono 28 px.
+- **Style:** linhas de 11 px de padding, fio `#141D29`; total separado por linha `#2A3748`; valor total em mono 30 px.
 - **Behavior:** o recibo muda por regime — ICMS/PIS no regular, CBS/IBS no Simples, crédito estimado no MEI — e sempre nomeia a fase de teste de 2026.
 
 ### Best Chip
-- **Style:** pílula de 999 px, borda magma a 40%, texto magma 11 px/500, uppercase, tracking 0.1em.
+- **Style:** pílula de 999 px, borda magma a 38%, texto magma 10→11 px/500, uppercase, tracking 0.09em.
 - **Use:** apenas no primeiro colocado do Comparador; nunca como decoração de seção.
+
+### Provenance
+- **Style:** `details` fechado por padrão, summary de 48 px, fio superior, título mono 11 px e sinal "+" magma que gira 45° ao abrir.
+- **Behavior:** mantém a transparência de lei/referência/premissa sem empurrar o gráfico para baixo; o conteúdo usa três colunas (rótulo, selo, nota) e vira duas no celular.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** manter a proporção 60/30/10: grafite domina, prata estrutura, magma decide.
 - **Do** usar mono tabular para todo valor e alinhar a vírgula.
-- **Do** separar blocos com fio de 1 px e espaço, não com card ou sombra.
+- **Do** separar blocos com fio de 1 px e espaço; painel é folha de conferência, não decoração.
 - **Do** garantir 44 px de área de toque em qualquer ação, inclusive links de texto.
-- **Do** manter o piso de 11 px em texto funcional e testar a 390 px.
+- **Do** manter o piso de 11 px em texto funcional e testar a 390 px e 320 px.
 - **Do** mostrar o crédito como partes (ICMS, PIS/COFINS, CBS/IBS) e nomear quando é estimativa.
-- **Do** manter o formulário antes do gráfico no celular, para que a primeira tela permita editar.
+- **Do** manter o formulário antes do resultado no celular, para que a primeira tela permita calcular.
 - **Do** usar `aria-current`, `aria-invalid`, `aria-describedby` e foco visível.
+- **Do** deixar o painel de proveniência fechado por padrão; abrir é uma decisão, não uma parede de texto.
 
 ### Don't:
 - **Don't** usar kicker/eyebrow acima de um `h1`; o título carrega o contexto.
 - **Don't** usar faixa lateral colorida em item ativo, card ou callout.
-- **Don't** introduzir uma segunda cor de acento, gradiente ou glow.
-- **Don't** arredondar dados (barras, tabelas, trilhos) nem usar cards para conteúdo.
+- **Don't** introduzir uma segunda cor de acento, gradiente, glow ou blur.
+- **Don't** arredondar dados (barras, tabelas, trilhos) nem aninhar cards.
 - **Don't** usar Sora em corpo, label ou número; mono não é texto corrido.
 - **Don't** esconder o insight ou a composição no mobile em vez de refluí-los.
 - **Don't** deixar o resultado grande obsoleto depois de uma edição sem sinalizar.
 - **Don't** grafar hex fora dos tokens; componentes usam `var(--…)`.
+- **Don't** deixar o formulário depois do gráfico no celular: o CTA precisa estar na primeira tela.
 
 ## Camada editorial do site (2026)
 

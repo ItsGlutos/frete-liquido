@@ -875,9 +875,16 @@ function renderizarCalculadora() {
   $('#premResumo').textContent = `${regime} · ${operacao} · ${rota}`
   $('#formNote').textContent = `LC 214/2025 · CBS/IBS pelo motor ${estado.opcoes?.motor?.versao || 'oficial'} · base ${base}`
 
-  $('#sideCenarioNome').textContent = dados.perfil.nome || 'Cenário atual'
-  $('#sideCenarioMeta').innerHTML = `${esc(rota)} · ${mes.curto} ${ano}<br>${esc(regime)} · ${esc(operacao)}`
-  $('#mobileDate').textContent = `${mes.curto} ${ano}`
+  const nomeCenario = dados.perfil.nome || 'Cenário atual'
+  $('#sideCenarioNome').textContent = nomeCenario.split(' · ')[0]
+  $('#sideCenarioMeta').textContent = `${rota} · ${mes.curto} ${ano} · ${operacao}`
+  $('#editarCenario').title = `${nomeCenario} · ${rota} · ${regime} · ${operacao}`
+  $('#editarCenario').setAttribute(
+    'aria-label',
+    `Editar cenário: ${nomeCenario}, ${rota}, ${mes.curto} ${ano}, ${operacao}`,
+  )
+  const dataMobile = $('#mobileDate')
+  if (dataMobile) dataMobile.textContent = `${mes.curto} ${ano}`
 
   $('#footerCalc').textContent = 'CBS/IBS apurados pelo motor oficial; ICMS/PIS/COFINS, crédito, retenções e split conforme premissas; não substitui a apuração fiscal'
   $('#footerData').textContent = `Atualizado em ${dataDeHoje()}`
@@ -1555,7 +1562,8 @@ function navegar(pagina, { inicial = false, push = true } = {}) {
     else link.removeAttribute('aria-current')
   })
 
-  $('#crumbPage').textContent = PAGINAS[alvo].titulo
+  const crumb = $('#crumbPage')
+  if (crumb) crumb.textContent = PAGINAS[alvo].titulo
   document.title = `Frete Líquido — ${PAGINAS[alvo].titulo}`
   gravarPreferencia('pagina', alvo)
 

@@ -1,0 +1,18 @@
+[
+  {
+    "op": "set",
+    "path": "modules/base.css",
+    "data": {
+      "kind": "css",
+      "text": { "$file": "designs/frete-liquido-reajuste/src/base.css" }
+    }
+  },
+  {
+    "op": "set",
+    "path": "modules/shared.js",
+    "data": {
+      "kind": "js",
+      "text": { "$file": "designs/frete-liquido-reajuste/src/shared.js" }
+    }
+  }
+]

@@ -2,129 +2,179 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
   <!--
-    Tipografia: Calibri e suas semelhantes (Carlito no Linux, Segoe UI como
-    último recurso). A escala é editorial: eyebrow em caixa alta espaçada,
-    títulos com entreletra negativa e o valor principal como herói da tela.
+    Tipografia do tema escuro/magma (DESIGN.md): Sora só em título, IBM Plex
+    Sans no texto e IBM Plex Mono em rótulo e número. As famílias vêm de
+    Temas/Cores.axaml e estão empacotadas em Assets/Fontes — nenhuma fonte do
+    sistema ou da rede é necessária.
   -->
 
   <Style Selector="TextBlock">
-    <Setter Property="FontFamily" Value="Calibri, Carlito, Segoe UI" />
-    <Setter Property="Foreground" Value="{DynamicResource PincelTinta}" />
+    <Setter Property="FontFamily" Value="{StaticResource FonteTexto}" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelInk}" />
   </Style>
 
-  <!-- Eyebrow / rótulos -->
+  <!-- Eyebrow / rótulos mono em caixa alta -->
   <Style Selector="TextBlock.eyebrow">
+    <Setter Property="FontFamily" Value="{StaticResource FonteMono}" />
     <Setter Property="FontSize" Value="10.5" />
-    <Setter Property="FontWeight" Value="SemiBold" />
-    <Setter Property="LetterSpacing" Value="1.6" />
-    <Setter Property="Foreground" Value="{DynamicResource PincelOliva}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="LetterSpacing" Value="1.4" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelMuted}" />
   </Style>
 
   <Style Selector="TextBlock.rotulo">
+    <Setter Property="FontFamily" Value="{StaticResource FonteMono}" />
     <Setter Property="FontSize" Value="11" />
-    <Setter Property="FontWeight" Value="SemiBold" />
-    <Setter Property="LetterSpacing" Value="1.1" />
-    <Setter Property="Foreground" Value="{DynamicResource PincelTextoFraco}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="LetterSpacing" Value="1.2" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelMuted}" />
+  </Style>
+
+  <!-- Rótulo de campo: sans, sentence case, como no formulário do DESIGN.md. -->
+  <Style Selector="TextBlock.campoRotulo">
+    <Setter Property="FontFamily" Value="{StaticResource FonteTexto}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="LetterSpacing" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelSilver}" />
   </Style>
 
   <!-- Escala de títulos -->
   <Style Selector="TextBlock.h1">
-    <Setter Property="FontSize" Value="31" />
+    <Setter Property="FontFamily" Value="{StaticResource FonteTitulo}" />
+    <Setter Property="FontSize" Value="40" />
     <Setter Property="FontWeight" Value="SemiBold" />
-    <Setter Property="LetterSpacing" Value="-0.7" />
-    <Setter Property="LineHeight" Value="37" />
+    <Setter Property="LetterSpacing" Value="-1.8" />
+    <Setter Property="LineHeight" Value="42" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelInk}" />
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
 
   <Style Selector="TextBlock.h2">
-    <Setter Property="FontSize" Value="20" />
+    <Setter Property="FontFamily" Value="{StaticResource FonteTitulo}" />
+    <Setter Property="FontSize" Value="18" />
     <Setter Property="FontWeight" Value="SemiBold" />
-    <Setter Property="LetterSpacing" Value="-0.25" />
-    <Setter Property="LineHeight" Value="26" />
+    <Setter Property="LetterSpacing" Value="-0.45" />
+    <Setter Property="LineHeight" Value="23" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelInk}" />
   </Style>
 
   <Style Selector="TextBlock.h3">
-    <Setter Property="FontSize" Value="15.5" />
+    <Setter Property="FontFamily" Value="{StaticResource FonteTitulo}" />
+    <Setter Property="FontSize" Value="14" />
     <Setter Property="FontWeight" Value="SemiBold" />
-    <Setter Property="LineHeight" Value="21" />
+    <Setter Property="LetterSpacing" Value="-0.2" />
+    <Setter Property="LineHeight" Value="19" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelInk}" />
   </Style>
 
   <!-- Corpo -->
   <Style Selector="TextBlock.corpo">
-    <Setter Property="FontSize" Value="14.5" />
-    <Setter Property="LineHeight" Value="21" />
-    <Setter Property="Foreground" Value="{DynamicResource PincelTintaSuave}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="LineHeight" Value="22" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelSilver}" />
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
 
   <Style Selector="TextBlock.legenda">
-    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="FontSize" Value="12" />
     <Setter Property="LineHeight" Value="18" />
-    <Setter Property="Foreground" Value="{DynamicResource PincelTexto}" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelMuted}" />
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
 
   <Style Selector="TextBlock.fina">
-    <Setter Property="FontSize" Value="11.5" />
-    <Setter Property="LineHeight" Value="17" />
-    <Setter Property="Foreground" Value="{DynamicResource PincelTextoFraco}" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="LineHeight" Value="16" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelMuted}" />
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
 
   <!-- Números -->
   <Style Selector="TextBlock.heroi">
-    <Setter Property="FontSize" Value="54" />
-    <Setter Property="FontWeight" Value="SemiBold" />
-    <Setter Property="LetterSpacing" Value="-1.8" />
-    <Setter Property="LineHeight" Value="58" />
+    <Setter Property="FontFamily" Value="{StaticResource FonteMono}" />
+    <Setter Property="FontSize" Value="66" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="LetterSpacing" Value="-3.3" />
+    <Setter Property="LineHeight" Value="63" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelInk}" />
+  </Style>
+
+  <Style Selector="TextBlock.heroiSinal">
+    <Setter Property="FontFamily" Value="{StaticResource FonteMono}" />
+    <Setter Property="FontSize" Value="34" />
+    <Setter Property="LetterSpacing" Value="-1" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelMuted}" />
+  </Style>
+
+  <Style Selector="TextBlock.heroiCentavos">
+    <Setter Property="FontFamily" Value="{StaticResource FonteMono}" />
+    <Setter Property="FontSize" Value="32" />
+    <Setter Property="LetterSpacing" Value="-1.5" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelSilver}" />
   </Style>
 
   <Style Selector="TextBlock.valor">
+    <Setter Property="FontFamily" Value="{StaticResource FonteMono}" />
     <Setter Property="FontSize" Value="24" />
-    <Setter Property="FontWeight" Value="SemiBold" />
-    <Setter Property="LetterSpacing" Value="-0.5" />
+    <Setter Property="LetterSpacing" Value="-0.6" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelInk}" />
   </Style>
 
   <Style Selector="TextBlock.valorMedio">
+    <Setter Property="FontFamily" Value="{StaticResource FonteMono}" />
     <Setter Property="FontSize" Value="18" />
-    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="LetterSpacing" Value="-0.4" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelInk}" />
   </Style>
 
   <Style Selector="TextBlock.numero">
-    <Setter Property="FontSize" Value="14.5" />
-    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontFamily" Value="{StaticResource FonteMono}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelInkSoft}" />
   </Style>
 
   <Style Selector="TextBlock.mono">
-    <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, JetBrains Mono, monospace" />
+    <Setter Property="FontFamily" Value="{StaticResource FonteMono}" />
     <Setter Property="FontSize" Value="12" />
-    <Setter Property="LineHeight" Value="19" />
+    <Setter Property="LineHeight" Value="18" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelSilver}" />
+  </Style>
+
+  <Style Selector="TextBlock.micro">
+    <Setter Property="FontFamily" Value="{StaticResource FonteMono}" />
+    <Setter Property="FontSize" Value="10" />
+    <Setter Property="LetterSpacing" Value="0.4" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelMuted}" />
   </Style>
 
   <!-- Cores semânticas -->
   <Style Selector="TextBlock.tinta">
-    <Setter Property="Foreground" Value="{DynamicResource PincelTinta}" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelInk}" />
   </Style>
   <Style Selector="TextBlock.suave">
-    <Setter Property="Foreground" Value="{DynamicResource PincelTintaSuave}" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelInkSoft}" />
   </Style>
   <Style Selector="TextBlock.apagado">
-    <Setter Property="Foreground" Value="{DynamicResource PincelTexto}" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelSilver}" />
   </Style>
   <Style Selector="TextBlock.fraco">
-    <Setter Property="Foreground" Value="{DynamicResource PincelTextoFraco}" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelMuted}" />
   </Style>
   <Style Selector="TextBlock.oliva">
-    <Setter Property="Foreground" Value="{DynamicResource PincelOliva}" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelMagma}" />
+  </Style>
+  <Style Selector="TextBlock.magma">
+    <Setter Property="Foreground" Value="{DynamicResource PincelMagma}" />
   </Style>
   <Style Selector="TextBlock.verde">
-    <Setter Property="Foreground" Value="{DynamicResource PincelVerde}" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelPositivo}" />
   </Style>
   <Style Selector="TextBlock.ambar">
-    <Setter Property="Foreground" Value="{DynamicResource PincelAmbar}" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelMagma}" />
   </Style>
   <Style Selector="TextBlock.vermelho">
-    <Setter Property="Foreground" Value="{DynamicResource PincelVermelho}" />
+    <Setter Property="Foreground" Value="{DynamicResource PincelPerigo}" />
   </Style>
   <Style Selector="TextBlock.branco">
     <Setter Property="Foreground" Value="{DynamicResource PincelBranco}" />
@@ -136,6 +186,9 @@
   </Style>
   <Style Selector="TextBlock.medio">
     <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="TextBlock.tabular">
+    <Setter Property="FontFamily" Value="{StaticResource FonteMono}" />
   </Style>
 
 </Styles>

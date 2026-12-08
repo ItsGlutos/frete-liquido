@@ -67,6 +67,15 @@ public sealed record CartaoTransportadora(
     IBrush Borda,
     IBrush CorDestino);
 
+/// <summary>Coluna do gráfico mensal do Norte.</summary>
+public sealed record BarraMes(
+    string Nome,
+    string Curto,
+    double AlturaTrilho,
+    double AlturaLiquido,
+    bool Atual,
+    string Dica);
+
 /// <summary>Grupo da memória de cálculo.</summary>
 public sealed record GrupoMemoria(string Titulo, IReadOnlyList<LinhaMemoria> Itens);
 

@@ -1,0 +1,34 @@
+[
+  {
+    "op": "set",
+    "path": "film/meta",
+    "data": {
+      "v": 1,
+      "title": "Reajuste de contrato",
+      "updatedAt": "2026-12-08T00:42:00.000Z"
+    }
+  },
+  {
+    "op": "set",
+    "path": "modules/scenes.json",
+    "data": {
+      "kind": "json",
+      "text": { "$file": "designs/frete-liquido-reajuste/src/scenes.json" }
+    }
+  },
+  {
+    "op": "set",
+    "path": "modules/base.css",
+    "data": {
+      "kind": "css",
+      "text": { "$file": "designs/frete-liquido-reajuste/src/base.css" }
+    }
+  },
+  {
+    "op": "set",
+    "path": "film/script",
+    "data": {
+      "code": "window.CUT = kit.scenes();"
+    }
+  }
+]

@@ -1,4 +1,4 @@
-﻿using Avalonia.Media;
+using Avalonia.Media;
 
 namespace FreteLiquido.Desktop.Infrastructure;
 
@@ -8,39 +8,39 @@ namespace FreteLiquido.Desktop.Infrastructure;
 /// </summary>
 public static class Paleta
 {
-    public static readonly IBrush Tinta = new SolidColorBrush(Color.Parse("#0B1220"));
-    public static readonly IBrush TintaSuave = new SolidColorBrush(Color.Parse("#33405A"));
-    public static readonly IBrush Texto = new SolidColorBrush(Color.Parse("#556274"));
-    public static readonly IBrush TextoFraco = new SolidColorBrush(Color.Parse("#7E8A9C"));
-    public static readonly IBrush Superficie = new SolidColorBrush(Color.Parse("#FFFFFF"));
-    public static readonly IBrush SuperficieSuave = new SolidColorBrush(Color.Parse("#F7F9FC"));
-    public static readonly IBrush Linha = new SolidColorBrush(Color.Parse("#E4E9F0"));
-    public static readonly IBrush Oliva = new SolidColorBrush(Color.Parse("#4D5C36"));
-    public static readonly IBrush Oliva050 = new SolidColorBrush(Color.Parse("#F3F5EA"));
-    public static readonly IBrush Oliva200 = new SolidColorBrush(Color.Parse("#CDD7AE"));
-    public static readonly IBrush Verde = new SolidColorBrush(Color.Parse("#0F7A55"));
-    public static readonly IBrush Verde050 = new SolidColorBrush(Color.Parse("#EDF9F3"));
-    public static readonly IBrush VerdeLinha = new SolidColorBrush(Color.Parse("#C9EADB"));
-    public static readonly IBrush Ambar = new SolidColorBrush(Color.Parse("#9A5B06"));
-    public static readonly IBrush Ambar050 = new SolidColorBrush(Color.Parse("#FFF8EA"));
-    public static readonly IBrush AmbarLinha = new SolidColorBrush(Color.Parse("#F0D6A4"));
-    public static readonly IBrush Vermelho = new SolidColorBrush(Color.Parse("#B42318"));
-    public static readonly IBrush Vermelho050 = new SolidColorBrush(Color.Parse("#FDECEA"));
-    public static readonly IBrush CinzaBarra = new SolidColorBrush(Color.Parse("#AFBED2"));
+    public static readonly IBrush Tinta = new SolidColorBrush(Color.Parse("#F3F6FB"));
+    public static readonly IBrush TintaSuave = new SolidColorBrush(Color.Parse("#DDE5F0"));
+    public static readonly IBrush Texto = new SolidColorBrush(Color.Parse("#BCC8D8"));
+    public static readonly IBrush TextoFraco = new SolidColorBrush(Color.Parse("#8C9AAD"));
+    public static readonly IBrush Superficie = new SolidColorBrush(Color.Parse("#0C131D"));
+    public static readonly IBrush SuperficieSuave = new SolidColorBrush(Color.Parse("#101927"));
+    public static readonly IBrush Linha = new SolidColorBrush(Color.Parse("#1B2634"));
+    public static readonly IBrush Magma = new SolidColorBrush(Color.Parse("#FF6A2C"));
+    public static readonly IBrush MagmaSuave = new SolidColorBrush(Color.Parse("#1AFF6A2C"));
+    public static readonly IBrush MagmaLinha = new SolidColorBrush(Color.Parse("#61FF6A2C"));
+    public static readonly IBrush MagmaTinta = new SolidColorBrush(Color.Parse("#180C06"));
+    public static readonly IBrush Positivo = new SolidColorBrush(Color.Parse("#79D6B2"));
+    public static readonly IBrush PositivoSuave = new SolidColorBrush(Color.Parse("#1A79D6B2"));
+    public static readonly IBrush Perigo = new SolidColorBrush(Color.Parse("#FF7A6B"));
+    public static readonly IBrush PerigoSuave = new SolidColorBrush(Color.Parse("#1AFF7A6B"));
+    public static readonly IBrush Track = new SolidColorBrush(Color.Parse("#151E2B"));
+    public static readonly IBrush Branco = new SolidColorBrush(Color.Parse("#FFFFFF"));
+    public static readonly IBrush CinzaBarra = new SolidColorBrush(Color.Parse("#BCC8D8"));
 
-    public static readonly IBrush GradienteBarra = CriarGradiente("#5E7240", "#45542F");
-    public static readonly IBrush GradienteBarraAntes = CriarGradiente("#C9D5E4", "#A9B9CE");
-    public static readonly IBrush GradienteBarraDestaque = CriarGradiente("#6E8247", "#3D4A29");
+    // Aliases usados pelas telas ainda não migradas.
+    public static readonly IBrush Oliva = Magma;
+    public static readonly IBrush Oliva050 = MagmaSuave;
+    public static readonly IBrush Oliva200 = MagmaLinha;
+    public static readonly IBrush Verde = Positivo;
+    public static readonly IBrush Verde050 = PositivoSuave;
+    public static readonly IBrush VerdeLinha = PositivoSuave;
+    public static readonly IBrush Ambar = Magma;
+    public static readonly IBrush Ambar050 = MagmaSuave;
+    public static readonly IBrush AmbarLinha = MagmaLinha;
+    public static readonly IBrush Vermelho = Perigo;
+    public static readonly IBrush Vermelho050 = PerigoSuave;
 
-    private static IBrush CriarGradiente(string inicio, string fim) =>
-        new LinearGradientBrush
-        {
-            StartPoint = new Avalonia.RelativePoint(0, 1, Avalonia.RelativeUnit.Relative),
-            EndPoint = new Avalonia.RelativePoint(0, 0, Avalonia.RelativeUnit.Relative),
-            GradientStops =
-            {
-                new GradientStop(Color.Parse(inicio), 0),
-                new GradientStop(Color.Parse(fim), 1),
-            },
-        };
+    public static readonly IBrush GradienteBarra = new SolidColorBrush(Color.Parse("#BCC8D8"));
+    public static readonly IBrush GradienteBarraAntes = new SolidColorBrush(Color.Parse("#2A3748"));
+    public static readonly IBrush GradienteBarraDestaque = Branco;
 }
