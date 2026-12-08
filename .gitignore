@@ -54,6 +54,7 @@ Thumbs.db
 .env
 site/dist/
 site/coverage/
+site/.impeccable/
 .preview/
 
 # estado local das ferramentas de design (Impeccable)

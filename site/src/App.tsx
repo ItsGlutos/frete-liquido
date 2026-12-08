@@ -7,6 +7,7 @@ import Mechanism from './sections/Mechanism';
 import Demo from './components/Demo';
 import Horizon from './sections/Horizon';
 import Proof from './sections/Proof';
+import DesktopApp from './components/DesktopApp';
 import DownloadBand from './components/DownloadBand';
 import ContactBand from './components/ContactBand';
 import SiteFooter from './components/SiteFooter';
@@ -26,6 +27,7 @@ export default function App() {
         <Demo />
         <Horizon />
         <Proof />
+        <DesktopApp />
         <DownloadBand />
         <ContactBand />
       </main>

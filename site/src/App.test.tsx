@@ -15,6 +15,10 @@ describe('página editorial', () => {
     expect(
       screen.getByRole('heading', { name: /Para que, como e quando usar/ })
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /O desktop inteiro, tela por tela/ })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Cada centavo com origem/ })).toBeInTheDocument();
   });
 
   it('explica o aviso de download em vez de entregar um botão morto', async () => {

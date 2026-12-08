@@ -29,6 +29,13 @@ rodapé e no README do site.
 - **Uso:** `og:image` e cartão de compartilhamento.
 - **Data:** 7 de dezembro de 2026.
 
+## `src/assets/desktop/calculadora.png`
+
+- **Origem:** `desktop/docs/preview/app-calculadora.png` (captura real da interface do app desktop).
+- **Transformação:** nenhuma; o arquivo é servido como está.
+- **Uso:** prova visual na seção `#desktop` da home.
+- **Legenda na página:** “Captura real da prévia 0.1 · dados de demonstração”.
+
 ## `src/assets/norte.png`
 
 - **Origem:** `app/docs/capturas/norte-desktop.png` (captura real da interface, 1440 × 1661 px).

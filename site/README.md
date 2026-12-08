@@ -2,8 +2,8 @@
 
 Página editorial estática em **React 19 + Vite + TypeScript**, publicada em
 <https://frete-liquido.vercel.app/>. A narrativa apresenta a ideia do produto, responde **para que,
-como e quando usar**, explica o mecanismo de crédito e demonstra os números do aceite (R$ 1.000,00,
-SP → BA, 2027).
+como e quando usar**, explica o mecanismo de crédito, demonstra os números do aceite (R$ 1.000,00,
+SP → BA, 2027) e detalha as quatro telas do app desktop.
 
 O download do desktop está **reservado**: o botão existe em destaque, mas o instalador ainda não é
 distribuído. Ao clicar, a página revela um aviso acessível com o caminho para falar com o time.
@@ -30,6 +30,7 @@ npm run build    # gera dist/
 | `#conta`         | Demonstração editável do aceite, com os líquidos rolando como registrador  |
 | `#horizonte`     | Custo líquido de 2026 a 2033, com Δ contra 2026                            |
 | `#prova`         | Dois motores oficiais, contrato da API e memória de cálculo                |
+| `#desktop`       | O que há no app desktop: captura real, quatro telas, limites e roadmap     |
 | `#download`      | Download reservado, aviso de indisponibilidade e contato                   |
 | `#contato`       | Caminho para falar com o time                                              |
 
