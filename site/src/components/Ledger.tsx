@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from 'react';
 import Counter from './reactbits/Counter';
 import { PRESETS, TRANSPORTERS, decimals, money } from '../data/site';
+import { parseDraft } from '../lib/money-input';
 
 const MAX = 10_000_000;
 
@@ -9,19 +10,18 @@ function clampBase(value: number) {
   return Math.min(MAX, Math.max(1, Math.round(value * 100) / 100));
 }
 
-function parseDraft(value: string) {
-  const normalized = value
-    .replace(/\./g, '')
-    .replace(',', '.')
-    .replace(/[^\d.]/g, '');
-  const number = Number(normalized);
-  return Number.isFinite(number) ? number : NaN;
-}
+const netsFor = (base: number) =>
+  TRANSPORTERS.map(transporter => {
+    const credit = Math.round(base * transporter.rate * 100) / 100;
+    return Math.round((base - credit) * 100) / 100;
+  });
 
 export default function Ledger() {
   const [base, setBase] = useState(1000);
   const [draft, setDraft] = useState(() => decimals(1000));
   const [editing, setEditing] = useState(false);
+  const [invalid, setInvalid] = useState(false);
+  const [announcement, setAnnouncement] = useState('');
   const hintId = useId();
 
   const rows = useMemo(
@@ -42,11 +42,16 @@ export default function Ledger() {
     const next = clampBase(value);
     setBase(next);
     setDraft(decimals(next));
+    const nets = netsFor(next);
+    setAnnouncement(
+      `Base de ${money(next)}. Custo líquido entre ${money(Math.min(...nets))} e ${money(Math.max(...nets))} em 2027.`
+    );
     return next;
   };
 
   const applyPreset = (value: number) => {
     setEditing(false);
+    setInvalid(false);
     commit(value);
   };
 
@@ -57,12 +62,14 @@ export default function Ledger() {
       </h2>
 
       <div className="sheet__top">
-        <div className="sheet__base">
+        <div>
           <label className="field-label" htmlFor="base-frete">
             Base do frete
           </label>
           <div className="sheet__base-row">
-            <div className={`field${editing ? ' field--editing' : ''}`}>
+            <div
+              className={`field${editing ? ' field--editing' : ''}${invalid ? ' field--invalid' : ''}`}
+            >
               <span className="field__unit" aria-hidden="true">
                 R$
               </span>
@@ -74,19 +81,31 @@ export default function Ledger() {
                 spellCheck={false}
                 value={draft}
                 aria-describedby={hintId}
+                aria-invalid={invalid}
                 onFocus={event => {
                   setEditing(true);
+                  setInvalid(false);
                   setDraft(decimals(base));
                   requestAnimationFrame(() => event.target.select());
                 }}
                 onChange={event => {
                   setDraft(event.target.value);
                   const parsed = parseDraft(event.target.value);
-                  if (Number.isFinite(parsed) && parsed > 0) setBase(clampBase(parsed));
+                  if (Number.isFinite(parsed) && parsed > 0) {
+                    setInvalid(false);
+                    setBase(clampBase(parsed));
+                  }
                 }}
                 onBlur={() => {
                   setEditing(false);
-                  commit(parseDraft(draft) || base);
+                  const parsed = parseDraft(draft);
+                  if (!Number.isFinite(parsed) || parsed <= 0) {
+                    setInvalid(true);
+                    commit(base);
+                  } else {
+                    setInvalid(false);
+                    commit(parsed);
+                  }
                 }}
                 onKeyDown={event => {
                   if (event.key === 'Enter') {
@@ -110,8 +129,10 @@ export default function Ledger() {
               ))}
             </div>
           </div>
-          <p className="field-hint" id={hintId}>
-            Digite outro valor: os líquidos rolam como um registrador.
+          <p className={`field-hint${invalid ? ' field-hint--error' : ''}`} id={hintId} aria-live="polite">
+            {invalid
+              ? 'Formato não reconhecido. Use 1.000,00 ou 1000,50.'
+              : 'Digite outro valor: os líquidos rolam como um registrador.'}
           </p>
         </div>
 
@@ -199,6 +220,10 @@ export default function Ledger() {
           ))}
         </tbody>
       </table>
+
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {announcement}
+      </p>
 
       <div className="sheet__foot">
         <p className="spread">

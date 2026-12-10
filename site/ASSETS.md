@@ -19,6 +19,9 @@ rodapé e no README do site.
 - **Transformação:** redimensionamento para 1280 px de largura (JPEG, qualidade 72–75) e recorte via
   `object-fit` no CSS. O tratamento em preto e branco é aplicado no CSS (`filter: grayscale`), não no
   arquivo original.
+- **Variantes responsivas:** cada fotografia ganhou `-640.jpg` e `-960.jpg`, redimensionadas com
+  interpolação bicúbica (qualidade 78) e servidas por `srcset`/`sizes` para evitar baixar 1280 px em
+  telas pequenas.
 - **Proveniência:** os identificadores das imagens estão preservados nas URLs acima; não há imagem
   gerada por IA nesta página.
 
@@ -26,8 +29,9 @@ rodapé e no README do site.
 
 - **Origem:** captura da home em 1440 × 900 px, recorte superior de 1440 × 756 px, redimensionado para
   1200 × 630 px.
+- **Marca:** o símbolo genérico do cabeçalho foi substituído pelo logo oficial em 9 de dezembro de 2026.
 - **Uso:** `og:image` e cartão de compartilhamento.
-- **Data:** 7 de dezembro de 2026.
+- **Data:** 7 de dezembro de 2026 (marca atualizada em 9 de dezembro de 2026).
 
 ## `src/assets/desktop/`
 
@@ -53,6 +57,24 @@ conectados (regime regular, base V0073). Foram geradas em 8 de dezembro de 2026 
 - **Transformação:** recorte `(270, 60) → (1440, 960)`, sem retoque, sem troca de cor.
 - **Uso:** acervo da captura usada na versão anterior da home; não é carregada na página atual.
 
-## `favicon.svg`
+## Marca oficial
 
-- **Origem:** desenhado neste repositório (colchetes e ponto magma), sem dependência externa.
+A marca do Frete Líquido (chama entre colchetes) passou a ser a única identidade visual do site:
+
+| Arquivo                    | Uso                                              |
+| -------------------------- | ------------------------------------------------ |
+| `public/logo.svg`          | Arquivo oficial, com as cores originais da marca |
+| `public/favicon.svg`       | Favicon adaptado aos tokens do site              |
+| `public/favicon.ico`       | Fallback de 16 a 256 px para navegadores antigos |
+| `public/apple-touch-icon.png` | Ícone de 180 px para iOS                      |
+| `public/icon-192.png`      | Ícone do manifest (Android/PWA)                  |
+| `public/icon-512.png`      | Ícone do manifest em alta resolução              |
+| `public/site.webmanifest`  | Nome, cores e ícones instaláveis                 |
+
+- **Origem:** arquivos oficiais fornecidos pela marca (`FreteLíquido.svg`, `FreteLíquido.ico` e
+  `FreteLíquido.jpeg`, 2048 × 2048 px).
+- **No site:** o símbolo é renderizado inline por `src/components/BrandMark.tsx` no cabeçalho e no
+  rodapé; o branco usa `currentColor` e a chama usa `var(--magma)`.
+- **Favicon:** mantém o desenho oficial, com fundo `#070B11`, tinta `#F3F6FB` e chama `#FF6A2C` para
+  coincidir com os tokens da página.
+- **OG:** a marca genérica anterior foi substituída pelo símbolo oficial em `public/og.png`.

@@ -44,6 +44,8 @@ export default function EditorialHero() {
           <figure className="edi-photo edi-photo--wide">
             <img
               src={PHOTOS.containers.src}
+              srcSet={PHOTOS.containers.srcSet}
+              sizes={PHOTOS.containers.sizes}
               alt={PHOTOS.containers.alt}
               width="1280"
               height="853"
@@ -59,6 +61,8 @@ export default function EditorialHero() {
           <figure className="edi-photo edi-photo--portrait">
             <img
               src={PHOTOS.dashboard.src}
+              srcSet={PHOTOS.dashboard.srcSet}
+              sizes={PHOTOS.dashboard.sizes}
               alt={PHOTOS.dashboard.alt}
               width="1280"
               height="853"

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#070B11" />
+
+  <g id="frete-liquido-icon">
+    <path d="M 92 165 H 42 V 353 H 92 V 329 H 68 V 189 H 92 Z" fill="#F3F6FB" />
+
+    <path d="M 212 97 C 238 147, 284 223, 284 281 A 72 72 0 0 1 140 281 C 140 223, 186 147, 212 97 Z" fill="#FF6A2C" />
+
+    <path d="M 332 165 H 382 V 353 H 332 V 329 H 356 V 189 H 332 Z" fill="#F3F6FB" />
+
+    <path d="M 382 201 H 422 L 434 261 H 460 V 344 H 440" fill="none" stroke="#F3F6FB" stroke-width="18" stroke-linecap="square" stroke-linejoin="miter" />
+
+    <path d="M 52 377 A 28 28 0 0 0 108 377" fill="none" stroke="#F3F6FB" stroke-width="20" stroke-linecap="butt" />
+
+    <path d="M 316 377 A 28 28 0 0 0 372 377" fill="none" stroke="#F3F6FB" stroke-width="20" stroke-linecap="butt" />
+  </g>
+</svg>

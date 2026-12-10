@@ -13,7 +13,8 @@ colors:
   hairline: "#1B2634"
   hairline-soft: "#141D29"
   field-rule: "#2A3748"
-  rule-strong: "#2A3748"
+  control-rule: "#5B6B80"
+  rule-strong: "#26303F"
   track: "#151E2B"
   magma: "#FF6A2C"
 typography:
@@ -172,8 +173,9 @@ A paleta é um duotone frio com um acento quente. O grafite é o papel; a prata 
 - **Muted** (`#8C9AAD`): rótulos, metadados, eixos e notas. Contraste de 6,5:1 sobre o ground.
 - **Hairline** (`#1B2634`): divisória padrão entre seções e borda de painel.
 - **Hairline Soft** (`#141D29`): divisória interna de listas e tabelas.
-- **Field Rule** (`#2A3748`): sublinhado de input/select em repouso.
-- **Rule Strong** (`#2A3748`): cabeçalho de tabela e base do gráfico.
+- **Field Rule** (`#2A3748`): sublinhado decorativo de input/select em repouso.
+- **Control Rule** (`#5B6B80`): contorno de botões, links, presets e campos interativos; mantém 3,56:1 sobre shell e 3,62:1 sobre ground.
+- **Rule Strong** (`#26303F`): cabeçalho de tabela e base do gráfico.
 - **Track** (`#151E2B`): trilho vazio de barras e segmentos.
 
 ### Named Rules
@@ -309,6 +311,7 @@ O sistema usa cantos de **18 px** no herói, **14 px** nos painéis, **10 px** e
 
 A home do site usa o mesmo sistema de tokens em uma composição de campanha, não em uma grade de cards:
 
+- **Marca oficial.** O símbolo do Frete Líquido — a chama em magma entre os dois colchetes — é o único ícone de marca. Ele aparece no cabeçalho e no rodapé e é a base do favicon, do ícone de toque e do manifest. Não existe segundo símbolo genérico.
 - **Índice na linha do título.** O número da seção (`01`–`06`) fica na coluna esquerda do `h2`, em IBM Plex Mono magma, alinhado ao topo do título — nunca como kicker acima dele.
 - **Fita de conferência.** O exemplo de 2027 aparece como uma tabela estreita em `--shell`, com linhas de 1 px, valores em mono tabular e a nota "Exemplo" visível.
 - **Fotografia documental.** Imagens royalty-free do Unsplash em preto e branco (`filter: grayscale`), recortes retangulares, legenda com autor e licença em 11 px. As imagens são ilustrativas e sempre creditadas.

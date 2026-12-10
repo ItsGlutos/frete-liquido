@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import BrandMark from './BrandMark';
 import DownloadButton from './DownloadButton';
 
 const NAV = [
@@ -28,28 +29,22 @@ export default function SiteHeader() {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
+  useEffect(() => {
+    const closeOnDesktop = () => {
+      if (window.innerWidth >= 981) setOpen(false);
+    };
+
+    window.addEventListener('resize', closeOnDesktop);
+    return () => window.removeEventListener('resize', closeOnDesktop);
+  }, []);
+
   const close = () => setOpen(false);
 
   return (
     <header className="site-head">
       <div className="shell site-head__inner">
         <a className="brand" href="#top" aria-label="Frete Líquido, início">
-          <svg
-            className="brand__mark"
-            viewBox="0 0 32 32"
-            width="22"
-            height="22"
-            aria-hidden="true"
-          >
-            <path
-              d="M13 7H8v18h5M19 7h5v18h-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="square"
-            />
-            <circle cx="16" cy="16" r="2.3" className="brand__mark-dot" />
-          </svg>
+          <BrandMark />
           <span className="brand__name">
             Frete Líquido<span className="brand__dot">.</span>
           </span>

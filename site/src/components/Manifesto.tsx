@@ -26,6 +26,8 @@ export default function Manifesto() {
         <figure className="edi-photo manifesto__figure">
           <img
             src={PHOTOS.warehouse.src}
+            srcSet={PHOTOS.warehouse.srcSet}
+            sizes={PHOTOS.warehouse.sizes}
             alt={PHOTOS.warehouse.alt}
             width="1280"
             height="853"

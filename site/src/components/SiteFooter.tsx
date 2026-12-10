@@ -1,3 +1,4 @@
+import BrandMark from './BrandMark';
 import PhotoCredits from './PhotoCredits';
 import { LINKS } from '../data/site';
 
@@ -16,9 +17,12 @@ export default function SiteFooter() {
       <div className="shell">
         <div className="site-foot__grid">
           <div className="site-foot__brand">
-            <p className="site-foot__name">
-              Frete Líquido<span className="brand__dot">.</span>
-            </p>
+            <div className="site-foot__lockup">
+              <BrandMark className="site-foot__mark" />
+              <p className="site-foot__name">
+                Frete Líquido<span className="brand__dot">.</span>
+              </p>
+            </div>
             <p className="site-foot__desc">
               O custo do frete depois do crédito de CBS/IBS. CBS/IBS apurados pelos dois motores
               oficiais da Receita Federal.

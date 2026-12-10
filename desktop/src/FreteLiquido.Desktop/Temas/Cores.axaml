@@ -29,6 +29,7 @@
   <SolidColorBrush x:Key="PincelHairlineSoft" Color="#141D29" />
   <SolidColorBrush x:Key="PincelRegua" Color="#2A3748" />
   <SolidColorBrush x:Key="PincelReguaForte" Color="#26303F" />
+  <SolidColorBrush x:Key="PincelControle" Color="#5B6B80" />
   <SolidColorBrush x:Key="PincelMagma" Color="#FF6A2C" />
   <SolidColorBrush x:Key="PincelMagmaClaro" Color="#FF834E" />
   <SolidColorBrush x:Key="PincelMagmaTinta" Color="#180C06" />

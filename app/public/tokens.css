@@ -20,6 +20,7 @@
   --fl-hairline-soft: #141D29;
   --fl-regua: #2A3748;
   --fl-regua-forte: #26303F;
+  --fl-controle: #5B6B80;
   --fl-magma: #FF6A2C;
   --fl-magma-claro: #FF834E;
   --fl-magma-tinta: #180C06;
@@ -61,8 +62,9 @@
   --border: var(--fl-regua);
   --accent: var(--fl-magma);
   --track: var(--fl-track);
-  --rule-strong: var(--fl-regua);
+  --rule-strong: var(--fl-regua-forte);
   --field-rule: var(--fl-regua);
+  --control-rule: var(--fl-controle);
   --hairline: var(--fl-hairline);
   --hairline-soft: var(--fl-hairline-soft);
   --panel-raised: var(--fl-panel-alto);
