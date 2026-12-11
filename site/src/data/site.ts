@@ -3,10 +3,40 @@ export const LINKS = {
   repo: 'https://github.com/ItsGlutos/frete-liquido',
   releases: 'https://github.com/ItsGlutos/frete-liquido/releases',
   docs: 'https://github.com/ItsGlutos/frete-liquido/blob/main/app/README.md',
+  transparency: 'https://github.com/ItsGlutos/frete-liquido/blob/main/TRANSPARENCY.md',
+  notices: 'https://github.com/ItsGlutos/frete-liquido/blob/main/THIRD_PARTY_NOTICES.md',
   engineRegular: 'https://github.com/ReceitaFederal/calculadora-rtc-regime-regular',
   engineSimples: 'https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional',
+  engineRegularLicense:
+    'https://github.com/ReceitaFederal/calculadora-rtc-regime-regular/blob/main/LICENSE',
+  engineSimplesLicense:
+    'https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional/blob/main/LICENSE',
   license: 'https://github.com/ItsGlutos/frete-liquido/blob/main/LICENSE'
 } as const;
+
+/**
+ * Fonte única da verdade para os motores exibidos na vitrine.
+ * A versão é a incorporada ao produto, não necessariamente a última do upstream.
+ * Ver TRANSPARENCY.md antes de alterar.
+ */
+export const ENGINES = [
+  {
+    id: 'regime-regular',
+    name: 'Calculadora RTC — Regime Regular',
+    role: 'CBS/IBS do regime regular e do Simples híbrido',
+    version: '1.7.2',
+    href: LINKS.engineRegular,
+    licenseHref: LINKS.engineRegularLicense
+  },
+  {
+    id: 'simples-nacional',
+    name: 'Calculadora RTC — Simples Nacional',
+    role: 'CBS/IBS do Simples em CT-e, NF-e e NFS-e',
+    version: '1.0.2',
+    href: LINKS.engineSimples,
+    licenseHref: LINKS.engineSimplesLicense
+  }
+] as const;
 
 export type Transporter = {
   id: string;

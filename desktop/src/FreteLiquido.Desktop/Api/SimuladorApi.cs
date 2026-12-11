@@ -51,7 +51,7 @@ public sealed class SimuladorApi : ISimuladorFrete
             variacaoPercentual,
             MapearMemoria(resposta),
             MapearAvisos(resposta.Avisos),
-            resposta.Motor?.Nome ?? "Motor oficial",
+            resposta.Motor?.Nome ?? "Motor publicado pela Receita",
             resposta.Motor?.TextoBruto ?? string.Empty);
     }
 

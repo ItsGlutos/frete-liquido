@@ -38,7 +38,7 @@
                        FontWeight="SemiBold"
                        Foreground="{StaticResource PincelMagma}" />
           </StackPanel>
-          <TextBlock Text="Custo líquido do frete · motores oficiais"
+          <TextBlock Text="Custo líquido do frete · motores da Receita (MIT) · produto independente"
                      FontFamily="{StaticResource FonteTexto}"
                      FontSize="11"
                      Foreground="{StaticResource PincelMuted}" />

@@ -46,7 +46,7 @@ public sealed class CalculadoraViewModel : ObservableObject
         NorteApi? norte,
         Action<string> navegar,
         Action<ConsultaNorte, NorteResposta?>? aoCalcular = null,
-        string fonte = "Motores oficiais")
+        string fonte = "Motores publicados pela Receita")
     {
         _norte = norte;
         _navegar = navegar;

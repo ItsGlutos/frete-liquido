@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Transparência e origem — Frete Líquido</title>
+    <meta
+      name="description"
+      content="Origem dos motores de CBS/IBS do Frete Líquido: repositórios oficiais da Receita Federal, licença MIT e aviso de independência."
+    />
+    <meta name="theme-color" content="#070B11" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #070b11;
+        --panel: #0c131d;
+        --line: #1b2634;
+        --ink: #f3f6fb;
+        --soft: #dde5f0;
+        --muted: #8c9aad;
+        --brand: #ff6a2c;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.65 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      main {
+        width: min(880px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 56px 0 80px;
+      }
+      a {
+        color: var(--ink);
+        text-decoration-color: #5b6b80;
+        text-underline-offset: 3px;
+      }
+      a:hover {
+        color: var(--brand);
+        text-decoration-color: var(--brand);
+      }
+      .voltar {
+        display: inline-block;
+        margin-bottom: 28px;
+        color: var(--muted);
+        font-size: 13px;
+        text-decoration: none;
+      }
+      h1 {
+        margin: 0 0 18px;
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        line-height: 1.02;
+        letter-spacing: -0.04em;
+      }
+      h2 {
+        margin: 40px 0 14px;
+        font-size: 1.15rem;
+        letter-spacing: -0.01em;
+      }
+      p,
+      li {
+        color: var(--soft);
+      }
+      .lede {
+        max-width: 62ch;
+        color: var(--muted);
+      }
+      .motores {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+        margin: 20px 0 8px;
+        padding: 0;
+        list-style: none;
+      }
+      .motor {
+        padding: 20px 22px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+      }
+      .motor .meta {
+        margin: 0 0 8px;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--brand);
+      }
+      .motor h3 {
+        margin: 0 0 8px;
+        font-size: 1.05rem;
+        line-height: 1.25;
+      }
+      .motor p {
+        margin: 0 0 12px;
+        font-size: 13px;
+      }
+      .motor a {
+        display: inline-block;
+        margin-right: 18px;
+        font-size: 13px;
+      }
+      .aviso {
+        margin: 28px 0 0;
+        padding: 20px 22px;
+        border-left: 2px solid var(--brand);
+        background: var(--panel);
+        color: var(--soft);
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        margin-top: 18px;
+      }
+      .rodape {
+        margin-top: 48px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="voltar" href="/">← Voltar ao Frete Líquido</a>
+
+      <h1>Transparência e origem</h1>
+      <p class="lede">
+        A CBS/IBS do Frete Líquido não é recalculada pelo produto: ela vem de dois motores publicados
+        pela Receita Federal do Brasil, sob licença MIT. Esta página registra a origem, a versão
+        incorporada e o que pertence a cada licença.
+      </p>
+
+      <h2>Motores incorporados</h2>
+      <ul class="motores">
+        <li class="motor">
+          <p class="meta">MIT · versão incorporada 1.7.2</p>
+          <h3>Calculadora RTC — Regime Regular</h3>
+          <p>CBS/IBS das operações do regime regular e do Simples híbrido.</p>
+          <a
+            href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular"
+            target="_blank"
+            rel="noreferrer"
+            >Repositório oficial ↗</a
+          >
+          <a
+            href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular/blob/main/LICENSE"
+            target="_blank"
+            rel="noreferrer"
+            >Licença MIT ↗</a
+          >
+        </li>
+        <li class="motor">
+          <p class="meta">MIT · versão incorporada 1.0.2</p>
+          <h3>Calculadora RTC — Simples Nacional</h3>
+          <p>CBS/IBS do Simples em CT-e, NF-e e NFS-e.</p>
+          <a
+            href="https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional"
+            target="_blank"
+            rel="noreferrer"
+            >Repositório oficial ↗</a
+          >
+          <a
+            href="https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional/blob/main/LICENSE"
+            target="_blank"
+            rel="noreferrer"
+            >Licença MIT ↗</a
+          >
+        </li>
+      </ul>
+
+      <p class="aviso">
+        <strong>Produto independente.</strong> O Frete Líquido não é afiliado, mantido, patrocinado
+        ou endossado pela Receita Federal do Brasil ou pelo SERPRO. A menção aos motores é
+        nominativa e serve para identificar a origem técnica do cálculo.
+      </p>
+
+      <h2>O que é proprietário e o que é MIT</h2>
+      <ul>
+        <li>
+          <strong>Proprietário:</strong> a aplicação Frete Líquido, o app desktop, a API de frete, o
+          site, o design e a documentação do produto (ver <code>LICENSE</code>).
+        </li>
+        <li>
+          <strong>MIT:</strong> os dois motores herdados, inclusive o subtree
+          <code>simples-nacional/</code> e o texto em <code>simples-nacional/LICENSE</code>.
+        </li>
+        <li>
+          <strong>Terceiros:</strong> bibliotecas, fontes e ferramentas listadas em
+          <code>THIRD_PARTY_NOTICES.md</code> e na pasta <code>licencas/</code> da instalação.
+        </li>
+      </ul>
+      <p>
+        A licença proprietária não revoga os direitos da MIT sobre o código herdado. Os avisos de
+        copyright e a permissão MIT acompanham o software, inclusive os binários distribuídos.
+      </p>
+
+      <h2>Verificação e atualização</h2>
+      <p>
+        A versão incorporada é registrada no <code>CHANGELOG.md</code> e no
+        <code>TRANSPARENCY.md</code> do repositório. Ao importar uma nova versão de um motor, a
+        tabela de versões, os avisos e os testes de atribuição são atualizados juntos.
+      </p>
+
+      <div class="links">
+        <a
+          href="https://github.com/ItsGlutos/frete-liquido/blob/main/TRANSPARENCY.md"
+          target="_blank"
+          rel="noreferrer"
+          >Transparência e origem ↗</a
+        >
+        <a
+          href="https://github.com/ItsGlutos/frete-liquido/blob/main/THIRD_PARTY_NOTICES.md"
+          target="_blank"
+          rel="noreferrer"
+          >Avisos de terceiros ↗</a
+        >
+        <a
+          href="https://github.com/ItsGlutos/frete-liquido/blob/main/LICENSE"
+          target="_blank"
+          rel="noreferrer"
+          >Licença do produto ↗</a
+        >
+      </div>
+
+      <p class="rodape">
+        Frete Líquido · página local de transparência · os links abrem os repositórios públicos.
+      </p>
+    </main>
+  </body>
+</html>

@@ -7,6 +7,7 @@ const SITE_LINKS = [
   { href: '#para-que-usar', label: 'Para que usar' },
   { href: '#mecanismo', label: 'Como funciona' },
   { href: '#prova', label: 'Prova' },
+  { href: '#transparencia', label: 'Transparência' },
   { href: '#download', label: 'Download' },
   { href: '#contato', label: 'Contato' }
 ];
@@ -24,8 +25,11 @@ export default function SiteFooter() {
               </p>
             </div>
             <p className="site-foot__desc">
-              O custo do frete depois do crédito de CBS/IBS. CBS/IBS apurados pelos dois motores
-              oficiais da Receita Federal.
+              O custo do frete depois do crédito de CBS/IBS. CBS/IBS apurados pelos{' '}
+              <a href={LINKS.engineRegular} target="_blank" rel="noreferrer">
+                motores publicados pela Receita Federal
+              </a>{' '}
+              (MIT). Produto independente, sem vínculo ou endosso da Receita.
             </p>
             <a className="site-foot__contact" href="#contato">
               Falar com o time <span aria-hidden="true">→</span>
@@ -54,6 +58,9 @@ export default function SiteFooter() {
             </a>
             <a href={LINKS.engineSimples} target="_blank" rel="noreferrer">
               Motor do Simples <span aria-hidden="true">↗</span>
+            </a>
+            <a href={LINKS.transparency} target="_blank" rel="noreferrer">
+              Transparência e origem <span aria-hidden="true">↗</span>
             </a>
             <a href={LINKS.license} target="_blank" rel="noreferrer">
               Licença proprietária <span aria-hidden="true">↗</span>

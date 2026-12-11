@@ -29,7 +29,7 @@ npm run build    # gera dist/
 | `#mecanismo`     | Do destaque no CT-e ao crédito por regime, com barras comparativas         |
 | `#conta`         | Demonstração editável do aceite, com os líquidos rolando como registrador  |
 | `#horizonte`     | Custo líquido de 2026 a 2033, com Δ contra 2026                            |
-| `#prova`         | Dois motores oficiais, contrato da API e memória de cálculo                |
+| `#prova`         | Motores publicados pela Receita, contrato da API e memória de cálculo      |
 | `#desktop`       | O que há no app desktop: captura real, quatro telas, limites e roadmap     |
 | `#download`      | Download reservado, aviso de indisponibilidade e contato                   |
 | `#contato`       | Caminho para falar com o time                                              |

@@ -1,28 +1,20 @@
-# Mantenedores do Projeto
+# Mantenedores
 
-Este documento identifica os mantenedores responsáveis pela revisão de código, gestão de issues
-e garantia da qualidade da **Calculadora de Tributos**.
+## Frete Líquido
 
-## Mantenedores Ativos
+| Papel | Responsável |
+|---|---|
+| Titular, mantenedor e contato de segurança | Gustavo Pinheiro ([@ItsGlutos](https://github.com/ItsGlutos)) — <gustavinpinhero123@gmail.com> |
 
-| Segmento | Responsabilidade |
-|----------|------------------|
-| **Área de negócio RFB — Gestão do projeto** | Decisões estratégicas, aprovação de mudanças e alinhamento institucional |
-| **Equipe SERPRO — Manutenção e Desenvolvimento** | Desenvolvimento de funcionalidades, correção de bugs, revisão de código e gestão de issues |
+O mantenedor responde por produto, arquitetura, licenciamento, releases e pela manutenção da
+transparência de origem descrita em [TRANSPARENCY.md](TRANSPARENCY.md).
 
+## Motores herdados
 
-> **Nota:** A manutenção deste projeto é de responsabilidade da RFB. Não são indicados
-> nomes de desenvolvedores individuais. O atendimento a demandas externas ocorre por Issues e Discussions do repositório.
+Os dois motores de cálculo não são mantidos neste repositório. A manutenção é da Receita Federal do
+Brasil (RFB) e do SERPRO, nos repositórios oficiais:
 
-## Responsabilidades dos Mantenedores
+- [calculadora-rtc-regime-regular](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular)
+- [calculadora-rtc-simples-nacional](https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional)
 
-- Revisar e aprovar Pull Requests
-- Gerenciar Issues e Discussions
-- Garantir a qualidade, segurança e conformidade do código com as diretrizes institucionais
-- Publicar novas versões (releases) seguindo o processo descrito no [GOVERNANCE.md](GOVERNANCE.md)
-- Manter o [CHANGELOG.md](CHANGELOG.md) e o [ROADMAP.md](ROADMAP.md) atualizados
-
-## Como Entrar em Contato
-
-Para dúvidas técnicas ou relatos de bugs, utilize Issues ou Discussions no repositório.
-
+O Frete Líquido é um produto independente e não fala em nome desses órgãos.

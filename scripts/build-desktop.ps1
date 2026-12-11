@@ -241,6 +241,7 @@ Copy-Item $banco (Join-Path $destino 'calculadora\db\calculadora-pro.db')
 Copy-Item $nodeExe (Join-Path $destino 'node\node.exe')
 Copy-Item (Join-Path $raiz 'LICENSE') $destino
 Copy-Item (Join-Path $raiz 'THIRD_PARTY_NOTICES.md') $destino
+Copy-Item (Join-Path $raiz 'TRANSPARENCY.md') $destino
 Copy-Item (Join-Path $raiz 'desktop\src\FreteLiquido.Desktop\Assets\Fontes\LICENCA-SORA.txt') (Join-Path $destino 'licencas\SORA.txt')
 Copy-Item (Join-Path $raiz 'desktop\src\FreteLiquido.Desktop\Assets\Fontes\LICENCA-IBM-PLEX.txt') (Join-Path $destino 'licencas\IBM-PLEX.txt')
 
@@ -309,10 +310,21 @@ REMOÇÃO
   Apague esta pasta. Nada é gravado no registro. Se você instalou pelo
   instalador, use Configurações > Aplicativos > Frete Líquido.
 
-LICENÇAS
+LICENÇAS E ORIGEM
   O aplicativo é proprietário (ver LICENSE). Node.js (MIT), Eclipse Temurin
-  (GPLv2+CE), Spring Boot e as bibliotecas dos motores mantêm suas licenças;
-  os avisos estão em THIRD_PARTY_NOTICES.md e em licencas/.
+  (GPLv2+CE), Spring Boot e as bibliotecas mantêm suas licenças; os avisos estão
+  em THIRD_PARTY_NOTICES.md e em licencas/.
+
+  CBS/IBS são apurados por dois motores publicados pela Receita Federal do Brasil,
+  sob licença MIT:
+    - Calculadora RTC - Regime Regular (versão incorporada 1.7.2)
+      https://github.com/ReceitaFederal/calculadora-rtc-regime-regular
+    - Calculadora RTC - Simples Nacional (versão incorporada 1.0.2)
+      https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional
+
+  O Frete Líquido é um produto independente e não é afiliado, mantido,
+  patrocinado ou endossado pela Receita Federal do Brasil ou pelo SERPRO.
+  Origem e escopo da licença: TRANSPARENCY.md.
 "@
 Set-Content -Path (Join-Path $destino 'LEIA-ME.txt') -Value $leiaMe -Encoding UTF8
 
@@ -323,7 +335,10 @@ Commit: $commit
 Java: $versaoJava (jlink)
 Node: $versaoNode
 App: Avalonia .NET 8, autocontido win-x64
-Motores: api-regime-geral.jar / api-simples-nacional.jar
+Motores: api-regime-geral.jar (Receita Federal, MIT, 1.7.2) / api-simples-nacional.jar (Receita Federal, MIT, 1.0.2)
+Motor regular: https://github.com/ReceitaFederal/calculadora-rtc-regime-regular
+Motor Simples: https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional
+Transparência: TRANSPARENCY.md
 Base: calculadora-pro.db
 Assinatura: $(if ($Certificado) { 'assinado' } else { 'não assinado' })
 "@

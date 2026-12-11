@@ -411,7 +411,7 @@
               <StackPanel Spacing="8" HorizontalAlignment="Center">
                 <TextBlock Classes="h2" Text="Calculando o norte…" HorizontalAlignment="Center" />
                 <TextBlock Classes="legenda" MaxWidth="420" TextAlignment="Center"
-                           Text="O motor oficial está apurando CBS/IBS e crédito por ano. O formulário ao lado já aceita alterações." />
+                           Text="O motor publicado pela Receita está apurando CBS/IBS e crédito por ano. O formulário ao lado já aceita alterações." />
               </StackPanel>
             </Border>
 
@@ -642,7 +642,7 @@
                            Foreground="{StaticResource PincelMagmaTinta}" />
               </Button>
               <TextBlock Classes="fina" Margin="0,10,0,0"
-                         Text="Recalcula a cada alteração. CBS/IBS apurado pelo motor oficial." />
+                         Text="Recalcula a cada alteração. CBS/IBS apurado pelo motor publicado pela Receita." />
 
               <Border Classes="divisor" Margin="0,14,0,10" />
 

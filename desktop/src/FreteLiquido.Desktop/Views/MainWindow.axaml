@@ -148,6 +148,14 @@
             </StackPanel>
           </StackPanel>
 
+          <Button Theme="{StaticResource BotaoFantasma}"
+                  Content="Sobre"
+                  Padding="10,5"
+                  VerticalAlignment="Center"
+                  Click="AbrirSobre_Click"
+                  AutomationProperties.Name="Sobre e licenças"
+                  ToolTip.Tip="Origem dos motores, versões e licenças" />
+
         </StackPanel>
 
       </Grid>

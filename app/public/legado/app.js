@@ -337,7 +337,7 @@ function atualizarMotor() {
     }
     alerta.innerHTML = `${ICONE.motor.replace('width="18" height="18"', 'width="18" height="18" style="flex:none;margin-top:1px"')}
       <div>
-        <strong>Um dos motores oficiais não está respondendo.</strong>
+        <strong>Um dos motores da Receita não está respondendo.</strong>
         <ul style="margin:8px 0 0;padding-left:18px">${linhas.join('')}</ul>
         Suba os dois serviços com <code>.\\run.ps1</code> e recarregue.
       </div>`

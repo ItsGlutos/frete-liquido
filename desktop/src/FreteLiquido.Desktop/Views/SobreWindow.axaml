@@ -1,0 +1,145 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="FreteLiquido.Desktop.Views.SobreWindow"
+        Title="Sobre e licenças — Frete Líquido"
+        Width="660"
+        Height="720"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource PincelGround}">
+
+  <Border BorderBrush="{StaticResource PincelHairline}" BorderThickness="1">
+    <Grid Margin="32,28" RowDefinitions="Auto,Auto,*,Auto">
+
+      <StackPanel Grid.Row="0" Spacing="6">
+        <TextBlock Text="Sobre e licenças"
+                   FontFamily="{StaticResource FonteTitulo}"
+                   FontSize="26"
+                   FontWeight="SemiBold"
+                   LetterSpacing="-0.6"
+                   Foreground="{StaticResource PincelInk}" />
+        <TextBlock x:Name="TextoVersao"
+                   FontFamily="{StaticResource FonteMono}"
+                   FontSize="11"
+                   Foreground="{StaticResource PincelMuted}" />
+      </StackPanel>
+
+      <Border Grid.Row="1" Height="1" Background="{StaticResource PincelHairline}"
+              Margin="0,20,0,18" />
+
+      <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="18">
+
+          <TextBlock Classes="legenda"
+                     Text="A CBS/IBS não é recalculada pelo Frete Líquido: ela vem de dois motores publicados pela Receita Federal do Brasil, sob licença MIT. Esta janela registra a origem, a versão incorporada e o que pertence a cada licença."
+                     TextWrapping="Wrap" />
+
+          <Border Background="{StaticResource PincelPanel}"
+                  BorderBrush="{StaticResource PincelHairline}"
+                  BorderThickness="1"
+                  CornerRadius="12"
+                  Padding="18,15">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="micro"
+                         Text="MIT · VERSÃO INCORPORADA 1.7.2"
+                         Foreground="{StaticResource PincelMagma}" />
+              <TextBlock Text="Calculadora RTC — Regime Regular"
+                         FontFamily="{StaticResource FonteTitulo}"
+                         FontSize="17"
+                         Foreground="{StaticResource PincelInk}" />
+              <TextBlock Classes="legenda"
+                         Text="CBS/IBS do regime regular e do Simples híbrido." />
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Theme="{StaticResource BotaoFantasma}"
+                        Content="Repositório oficial"
+                        Tag="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular"
+                        Click="AbrirLink_Click" />
+                <Button Theme="{StaticResource BotaoFantasma}"
+                        Content="Licença MIT"
+                        Tag="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular/blob/main/LICENSE"
+                        Click="AbrirLink_Click" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <Border Background="{StaticResource PincelPanel}"
+                  BorderBrush="{StaticResource PincelHairline}"
+                  BorderThickness="1"
+                  CornerRadius="12"
+                  Padding="18,15">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="micro"
+                         Text="MIT · VERSÃO INCORPORADA 1.0.2"
+                         Foreground="{StaticResource PincelMagma}" />
+              <TextBlock Text="Calculadora RTC — Simples Nacional"
+                         FontFamily="{StaticResource FonteTitulo}"
+                         FontSize="17"
+                         Foreground="{StaticResource PincelInk}" />
+              <TextBlock Classes="legenda"
+                         Text="CBS/IBS do Simples em CT-e, NF-e e NFS-e." />
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Theme="{StaticResource BotaoFantasma}"
+                        Content="Repositório oficial"
+                        Tag="https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional"
+                        Click="AbrirLink_Click" />
+                <Button Theme="{StaticResource BotaoFantasma}"
+                        Content="Licença MIT"
+                        Tag="https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional/blob/main/LICENSE"
+                        Click="AbrirLink_Click" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <Border Background="{StaticResource PincelPanelAlto}"
+                  BorderBrush="{StaticResource PincelMagma}"
+                  BorderThickness="0,0,0,0"
+                  CornerRadius="12"
+                  Padding="18,15">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="micro"
+                         Text="PRODUTO INDEPENDENTE"
+                         Foreground="{StaticResource PincelMagma}" />
+              <TextBlock Classes="legenda"
+                         Text="O Frete Líquido não é afiliado, mantido, patrocinado ou endossado pela Receita Federal do Brasil ou pelo SERPRO. A menção aos motores é nominativa e serve para identificar a origem técnica do cálculo."
+                         TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+
+          <StackPanel Spacing="6">
+            <TextBlock Classes="micro" Text="O QUE É PROPRIETÁRIO E O QUE É MIT" />
+            <TextBlock Classes="legenda"
+                       Text="Proprietário: a aplicação Frete Líquido, o app desktop, a API de frete, o site, o design e a documentação do produto. MIT: os dois motores herdados, inclusive o subtree simples-nacional/ e o texto em simples-nacional/LICENSE. A licença proprietária não revoga os direitos da MIT sobre o código herdado."
+                       TextWrapping="Wrap" />
+            <TextBlock Classes="legenda"
+                       Text="Os avisos completos acompanham o software: LICENSE, THIRD_PARTY_NOTICES.md e a pasta licencas/ na instalação."
+                       TextWrapping="Wrap" />
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Theme="{StaticResource BotaoFantasma}"
+                    Content="Transparência e origem"
+                    Tag="https://github.com/ItsGlutos/frete-liquido/blob/main/TRANSPARENCY.md"
+                    Click="AbrirLink_Click" />
+            <Button Theme="{StaticResource BotaoFantasma}"
+                    Content="Avisos de terceiros"
+                    Tag="https://github.com/ItsGlutos/frete-liquido/blob/main/THIRD_PARTY_NOTICES.md"
+                    Click="AbrirLink_Click" />
+          </StackPanel>
+
+        </StackPanel>
+      </ScrollViewer>
+
+      <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="0,20,0,0">
+        <TextBlock Classes="fina"
+                   Text="Links abrem os repositórios públicos no navegador."
+                   VerticalAlignment="Center" />
+        <Button Grid.Column="1"
+                Theme="{StaticResource BotaoPrimario}"
+                Content="Fechar"
+                Click="Fechar_Click" />
+      </Grid>
+
+    </Grid>
+  </Border>
+</Window>

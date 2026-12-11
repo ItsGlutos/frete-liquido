@@ -7,6 +7,7 @@ const NAV = [
   { href: '#para-que-usar', label: 'Para que usar' },
   { href: '#mecanismo', label: 'Como funciona' },
   { href: '#prova', label: 'Prova' },
+  { href: '#transparencia', label: 'Transparência' },
   { href: '#desktop', label: 'Desktop' },
   { href: '#contato', label: 'Contato' }
 ];

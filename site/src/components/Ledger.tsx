@@ -154,7 +154,7 @@ export default function Ledger() {
         <p className="sheet__source">
           CBS/IBS apurados
           <br />
-          pelos motores oficiais
+          pelos motores publicados pela Receita (MIT)
         </p>
       </div>
 

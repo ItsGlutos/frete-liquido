@@ -17,6 +17,31 @@ export const MOTOR_SIMPLES_URL = String(process.env.MOTOR_SIMPLES_URL ?? 'http:/
 
 export const TIMEOUT_PADRAO = Number(process.env.MOTOR_TIMEOUT_MS ?? 20000)
 
+/**
+ * Proveniência dos motores. A versão é a incorporada ao produto, não
+ * necessariamente a última do upstream. Mantenha em sincronia com
+ * TRANSPARENCY.md, THIRD_PARTY_NOTICES.md e com o rodapé do app.
+ */
+export const MOTORES = Object.freeze({
+  regimeRegular: Object.freeze({
+    nome: 'Motor do regime regular',
+    repositorio: 'https://github.com/ReceitaFederal/calculadora-rtc-regime-regular',
+    licenca: 'MIT',
+    versaoIncorporada: '1.7.2',
+  }),
+  simplesNacional: Object.freeze({
+    nome: 'Motor do Simples Nacional',
+    repositorio: 'https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional',
+    licenca: 'MIT',
+    versaoIncorporada: '1.0.2',
+  }),
+})
+
+export const TRANSPARENCIA_URL =
+  'https://github.com/ItsGlutos/frete-liquido/blob/main/TRANSPARENCY.md'
+export const AVISOS_URL =
+  'https://github.com/ItsGlutos/frete-liquido/blob/main/THIRD_PARTY_NOTICES.md'
+
 export class MotorError extends Error {
   constructor(mensagem, { status = null, corpo = null, causa = null, fonte = null } = {}) {
     super(mensagem)
@@ -30,7 +55,7 @@ export class MotorError extends Error {
 
 async function requisitar(
   caminho,
-  { metodo = 'GET', corpo, timeout = TIMEOUT_PADRAO, baseUrl = MOTOR_URL, nome = 'Motor oficial' } = {},
+  { metodo = 'GET', corpo, timeout = TIMEOUT_PADRAO, baseUrl = MOTOR_URL, nome = 'Motor publicado pela Receita' } = {},
 ) {
   const controlador = new AbortController()
   const timer = setTimeout(() => controlador.abort(), timeout)

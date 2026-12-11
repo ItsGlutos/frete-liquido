@@ -873,7 +873,9 @@ function renderizarCalculadora() {
           : 'Sem diferença contra hoje neste ano.') + avisoCalendario
 
   $('#premResumo').textContent = `${regime} · ${operacao} · ${rota}`
-  $('#formNote').textContent = `LC 214/2025 · CBS/IBS pelo motor ${estado.opcoes?.motor?.versao || 'oficial'} · base ${base}`
+  const versaoMotor = estado.opcoes?.motor?.versao
+  const motorRotulo = versaoMotor ? `motor da Receita ${versaoMotor}` : 'motor da Receita'
+  $('#formNote').textContent = `LC 214/2025 · CBS/IBS pelo ${motorRotulo} · base ${base}`
 
   const nomeCenario = dados.perfil.nome || 'Cenário atual'
   $('#sideCenarioNome').textContent = nomeCenario.split(' · ')[0]
@@ -886,11 +888,11 @@ function renderizarCalculadora() {
   const dataMobile = $('#mobileDate')
   if (dataMobile) dataMobile.textContent = `${mes.curto} ${ano}`
 
-  $('#footerCalc').textContent = 'CBS/IBS apurados pelo motor oficial; ICMS/PIS/COFINS, crédito, retenções e split conforme premissas; não substitui a apuração fiscal'
+  $('#footerCalc').innerHTML = 'CBS/IBS apurados pelos motores publicados pela Receita Federal (MIT); ICMS/PIS/COFINS, crédito, retenções e split conforme premissas; não substitui a apuração fiscal. <a href="/transparencia.html">Origem e licenças</a>'
   $('#footerData').textContent = `Atualizado em ${dataDeHoje()}`
   $('#hFooterData').textContent = `Atualizado em ${dataDeHoje()}`
   $('#compFooterData').textContent = `Atualizado em ${dataDeHoje()}`
-  $('#memFooterData').textContent = `Base ${base} · CBS/IBS pelo motor ${estado.opcoes?.motor?.versao || 'oficial'}`
+  $('#memFooterData').textContent = `Base ${base} · CBS/IBS pelo ${motorRotulo}`
 
   atualizarStatus()
   atualizarEstadoResultado()
@@ -1297,7 +1299,7 @@ function renderizarMemoria() {
             : 'Autônomo/MEI: o crédito exibido é uma estimativa setorial, não o destaque cheio do regime regular.'
           : ano === 2026
             ? 'CBS e IBS de 2026 estão em fase de teste e não entram no crédito nem no custo líquido.'
-            : 'Cálculo apoiado na LC 214/2025; a apuração de CBS/IBS é do motor oficial e o crédito segue premissas.'
+            : 'Cálculo apoiado na LC 214/2025; a apuração de CBS/IBS é do motor publicado pela Receita e o crédito segue premissas.'
 
   $('#memPremises').innerHTML = `
     <h2 class="prem-title" id="memPremTitle">Premissas</h2>
@@ -1311,10 +1313,10 @@ function renderizarMemoria() {
       <div class="premise-line"><dt>Pagadora</dt><dd>${esc(dados.contexto.regimePagadora.curto)}</dd></div>
     </dl>
     <div class="mem-alert"><span class="dot" aria-hidden="true"></span><p>${esc(alerta)}</p></div>
-    <p class="mem-base">Base ${esc(base)} · CBS/IBS pelo motor ${esc(estado.opcoes?.motor?.versao || 'oficial')} · LC 214/2025</p>`
+    <p class="mem-base">Base ${esc(base)} · CBS/IBS pelo ${esc(estado.opcoes?.motor?.versao ? `motor da Receita ${estado.opcoes.motor.versao}` : 'motor da Receita')} · LC 214/2025</p>`
 
   $('#memFooter').textContent = `Cálculo pela LC 214/2025 · ${mes.dias} ${rotuloDias(dados.perfil.modoDias)} em ${mes.nome.toLowerCase()} de ${ano}`
-  $('#memFooterData').textContent = `Base ${base} · CBS/IBS pelo motor ${estado.opcoes?.motor?.versao || 'oficial'}`
+  $('#memFooterData').textContent = `Base ${base} · CBS/IBS pelo ${estado.opcoes?.motor?.versao ? `motor da Receita ${estado.opcoes.motor.versao}` : 'motor da Receita'}`
 
   const chave = chaveMemoria()
   if (estado.simulacao && estado.memoriaChave === chave) {

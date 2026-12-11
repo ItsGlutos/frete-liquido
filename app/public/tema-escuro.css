@@ -925,6 +925,41 @@ body {
   font-size: 10.5px;
 }
 
+/* -------------------------------------------------- transparência global */
+
+.app-transparencia {
+  padding: 0 40px 32px;
+}
+
+.app-transparencia__in {
+  width: 100%;
+  max-width: var(--content);
+  margin: 0 auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.app-transparencia a {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.app-transparencia a:hover {
+  color: var(--brand);
+  text-decoration-color: var(--brand);
+}
+
+@media (max-width: 720px) {
+  .app-transparencia {
+    padding: 0 18px 24px;
+  }
+}
+
 /* ------------------------------------------------------------- horizonte */
 
 .h-hero {

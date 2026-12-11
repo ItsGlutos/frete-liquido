@@ -5,12 +5,26 @@ Este repositório, o software Frete Líquido e todos os seus componentes origina
 — código-fonte, binários, banco de dados, documentação, textos, imagens, designs
 e demais materiais — são propriedade exclusiva do titular dos direitos autorais.
 
+ESCOPO DESTA LICENÇA
+
+Esta licença cobre apenas os componentes originais do Frete Líquido. Ela não
+altera, reduz nem recondiciona os direitos das licenças de terceiros. Os dois
+motores de cálculo publicados pela Receita Federal do Brasil — Calculadora RTC
+Regime Regular (versão incorporada 1.7.2) e Calculadora RTC Simples Nacional
+(versão incorporada 1.0.2) — permanecem sob a licença MIT, com os respectivos
+avisos de copyright. O texto integral e a versão de cada componente estão em
+THIRD_PARTY_NOTICES.md e TRANSPARENCY.md.
+
+O Frete Líquido é um produto independente. Não é afiliado, mantido, patrocinado
+ou endossado pela Receita Federal do Brasil ou pelo SERPRO.
+
 Nenhuma licença ou autorização de uso, cópia, modificação, distribuição,
 publicação, sublicenciamento ou exploração comercial é concedida por este
 repositório, salvo mediante contrato ou autorização prévia e expressa por escrito
 do titular.
 
-É expressamente proibido, sem a autorização acima:
+É expressamente proibido, sem a autorização acima, quanto aos componentes
+originais do Frete Líquido:
 
 1. usar o software para fins comerciais, inclusive SaaS, consultoria, revenda ou
    incorporação em outro produto;
@@ -21,16 +35,20 @@ do titular.
 5. disponibilizar o software ou o código-fonte a terceiros.
 
 O acesso ao código-fonte em repositório público, quando existir, tem finalidade
-informativa e não concede qualquer direito além da leitura. O uso do software por
-clientes ou parceiros depende de contrato de licença comercial específico.
+informativa e não concede qualquer direito além da leitura, sem prejuízo dos
+direitos concedidos pelas licenças de terceiros. O uso do software por clientes
+ou parceiros depende de contrato de licença comercial específico.
 
 COMPONENTES DE TERCEIROS
 
 Os componentes listados em THIRD_PARTY_NOTICES.md permanecem sob suas próprias
-licenças. Em especial, os motores oficiais da Receita Federal incorporados a este
-projeto são distribuídos sob a licença MIT e mantêm os avisos de copyright da
-Receita Federal do Brasil. Esta licença não restringe os direitos que a licença
-MIT concede sobre esses componentes.
+licenças. Em especial, os motores publicados pela Receita Federal do Brasil
+incorporados a este projeto são distribuídos sob a licença MIT e mantêm os
+avisos de copyright da Receita Federal do Brasil. Esta licença não restringe os
+direitos que a licença MIT concede sobre esses componentes, inclusive o direito
+de copiar, modificar, sublicenciar e distribuir o código herdado. A origem, a
+versão incorporada e os links dos repositórios oficiais estão em
+TRANSPARENCY.md.
 
 SEM GARANTIAS
 

@@ -65,7 +65,7 @@ public sealed class PrincipalViewModel : ObservableObject
                 Comparador.Atualizar(consulta);
                 if (resposta is not null)
                 {
-                    Memoria.Atualizar(consulta, resposta, "Norte · motor oficial");
+                    Memoria.Atualizar(consulta, resposta, "Norte · motor publicado pela Receita");
                 }
             },
             $"{VersaoApp.Numero} · {statusDetalhe}");

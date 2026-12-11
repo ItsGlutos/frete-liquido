@@ -1,7 +1,7 @@
 /**
  * Frete Líquido — backend local.
  *
- * Serve a página única e expõe a API que conversa com o motor oficial da Receita.
+ * Serve a página única e expõe a API que conversa com o motor publicado pela Receita.
  * Toda a apuração de CBS/IBS acontece no motor; aqui ficam apenas a validação de
  * entrada, a regra de crédito por regime e a montagem da memória de cálculo.
  */
@@ -68,6 +68,9 @@ import {
   todos as todosOsPerfis,
 } from './perfis-store.js'
 import {
+  MOTORES,
+  TRANSPARENCIA_URL,
+  AVISOS_URL,
   MOTOR_URL,
   MOTOR_SIMPLES_URL,
   MotorError,
@@ -323,8 +326,11 @@ async function simular(entrada) {
       aliquotaIbs: dados.aliquotaIbs,
     })
     motor.fonte = 'simples-nacional'
-    motor.nome = 'Motor do Simples Nacional'
+    motor.nome = MOTORES.simplesNacional.nome
     motor.url = MOTOR_SIMPLES_URL
+    motor.repositorio = MOTORES.simplesNacional.repositorio
+    motor.licenca = MOTORES.simplesNacional.licenca
+    motor.versaoIncorporada = MOTORES.simplesNacional.versaoIncorporada
     motor.rotuloOperacao = `CT-e tpDoc 57 · CRT 1 · atividade ${dados.atividade.id} · cClassTrib 000001 · NBS ${NBS_FRETE}`
   } else {
     motor = await calcularFrete({
@@ -335,8 +341,11 @@ async function simular(entrada) {
       aliquotas,
     })
     motor.fonte = 'regime-regular'
-    motor.nome = 'Motor oficial (regime regular)'
+    motor.nome = MOTORES.regimeRegular.nome
     motor.url = MOTOR_URL
+    motor.repositorio = MOTORES.regimeRegular.repositorio
+    motor.licenca = MOTORES.regimeRegular.licenca
+    motor.versaoIncorporada = MOTORES.regimeRegular.versaoIncorporada
     motor.rotuloOperacao = `CT-e NBS ${NBS_FRETE} · CST 000 · cClassTrib 000001`
   }
 
@@ -639,7 +648,7 @@ function montarPremissas({ dados, motor, aliquotas, avaliacao }) {
     )
   } else {
     lista.push(
-      `Cálculo de CBS/IBS feito pelo motor oficial da Receita (regime regular): item de CT-e NBS ${NBS_FRETE}, CST 000, cClassTrib 000001, competência ${dados.ano}-06.`,
+      `Cálculo de CBS/IBS feito pelo motor publicado pela Receita (regime regular): item de CT-e NBS ${NBS_FRETE}, CST 000, cClassTrib 000001, competência ${dados.ano}-06.`,
     )
     lista.push(
       `Alíquotas nominais de ${dados.ano} (CBS ${pct(aliquotas.cbs)}, IBS UF ${pct(aliquotas.ibsUf)}, IBS município ${pct(aliquotas.ibsMun)}) informadas ao motor, que apura base, reduções e valores.`,
@@ -1416,7 +1425,7 @@ async function reforma(entrada) {
     avisos,
     fonte: {
       projecao: Boolean(projecao),
-      motorRegular: projecao ? 'projeção oficial do frete' : 'motor oficial ano a ano',
+      motorRegular: projecao ? 'projeção oficial do frete' : 'motor da Receita ano a ano',
       motorSimples: usaMotorSimples && simples ? 'motor do Simples Nacional' : null,
       versaoBaseDados: projecao?.versaoBaseDados ?? estado.motor.baseDados ?? null,
       versaoApi: projecao?.headers?.aplicacao ?? estado.motor.versao ?? null,
@@ -1458,7 +1467,7 @@ async function pagador(entrada) {
   } catch (erro) {
     throw new HttpError(
       503,
-      `A visão de hoje até 2033 precisa da projeção anual do frete do motor oficial e ela não respondeu (${erro.message}). Suba o motor do regime regular com .\\run.ps1 e tente de novo.`,
+      `A visão de hoje até 2033 precisa da projeção anual do frete do motor da Receita e ela não respondeu (${erro.message}). Suba o motor do regime regular com .\\run.ps1 e tente de novo.`,
     )
   }
 
@@ -1743,7 +1752,7 @@ async function taxasDaRotaPerfil({ ufOrigem, ufDestino }) {
   } catch (erro) {
     throw new HttpError(
       503,
-      `Os perfis precisam da projeção anual do frete do motor oficial e ela não respondeu (${erro.message}). Suba o motor do regime regular com .\\run.ps1 e tente de novo.`,
+      `Os perfis precisam da projeção anual do frete do motor da Receita e ela não respondeu (${erro.message}). Suba o motor do regime regular com .\\run.ps1 e tente de novo.`,
     )
   }
 }
@@ -2063,7 +2072,10 @@ async function opcoes() {
     motor: {
       online: Boolean(motor.online),
       url: MOTOR_URL,
-      nome: 'Regime regular',
+      nome: MOTORES.regimeRegular.nome,
+      repositorio: MOTORES.regimeRegular.repositorio,
+      licenca: MOTORES.regimeRegular.licenca,
+      versaoIncorporada: MOTORES.regimeRegular.versaoIncorporada,
       versao: motor.versao ?? null,
       baseDados: motor.baseDados ?? null,
       fonteAliquotas: estado.fonteAliquotas,
@@ -2073,11 +2085,20 @@ async function opcoes() {
     motorSimples: {
       online: Boolean(motorSimples.online),
       url: MOTOR_SIMPLES_URL,
-      nome: 'Simples Nacional',
+      nome: MOTORES.simplesNacional.nome,
+      repositorio: MOTORES.simplesNacional.repositorio,
+      licenca: MOTORES.simplesNacional.licenca,
+      versaoIncorporada: MOTORES.simplesNacional.versaoIncorporada,
       versao: motorSimples.versao ?? null,
       baseDados: motorSimples.baseDados ?? null,
       ambiente: motorSimples.ambiente ?? null,
       erro: motorSimples.online ? null : motorSimples.erro ?? null,
+    },
+    transparencia: {
+      url: TRANSPARENCIA_URL,
+      avisos: AVISOS_URL,
+      produtoIndependente: true,
+      motores: MOTORES,
     },
     nbs: NBS_FRETE,
   }
@@ -2094,14 +2115,26 @@ const rotas = {
       status: 200,
       corpo: {
         ok: motor.online,
-        motor: { online: motor.online, url: MOTOR_URL, versao: motor.versao, baseDados: motor.baseDados },
+        motor: {
+          online: motor.online,
+          url: MOTOR_URL,
+          repositorio: MOTORES.regimeRegular.repositorio,
+          licenca: MOTORES.regimeRegular.licenca,
+          versaoIncorporada: MOTORES.regimeRegular.versaoIncorporada,
+          versao: motor.versao,
+          baseDados: motor.baseDados,
+        },
         motorSimples: {
           online: motorSimples.online,
           url: MOTOR_SIMPLES_URL,
+          repositorio: MOTORES.simplesNacional.repositorio,
+          licenca: MOTORES.simplesNacional.licenca,
+          versaoIncorporada: MOTORES.simplesNacional.versaoIncorporada,
           versao: motorSimples.versao,
           baseDados: motorSimples.baseDados,
           erro: motorSimples.erro,
         },
+        transparencia: { url: TRANSPARENCIA_URL, avisos: AVISOS_URL },
         fonteAliquotas: estado.fonteAliquotas,
         uptime: Math.round(process.uptime()),
         desde: estado.desde.toISOString(),

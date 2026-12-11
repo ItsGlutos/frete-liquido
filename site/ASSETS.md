@@ -35,7 +35,7 @@ rodapé e no README do site.
 
 ## `src/assets/desktop/`
 
-Capturas reais do app desktop **Frete Líquido 1.0.0** em tema escuro, com os motores oficiais
+Capturas reais do app desktop **Frete Líquido 1.0.0** em tema escuro, com os motores publicados pela Receita
 conectados (regime regular, base V0073). Foram geradas em 8 de dezembro de 2026 a partir do build de
 `desktop/src/FreteLiquido.Desktop` em execução, em uma janela de 1725 × 1023 px.
 

@@ -9,6 +9,14 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ### Adicionado
 
+- **Transparência de origem em todos os produtos.** Novo [TRANSPARENCY.md](TRANSPARENCY.md) com os
+  motores, versões incorporadas (regime regular 1.7.2 e Simples Nacional 1.0.2), links oficiais,
+  escopo da licença e aviso de independência. O site ganhou a seção “Transparência”; o app web ganhou
+  rodapé global e a página `/transparencia.html`, com `motor.repositorio` e `motor.licenca` na API; o
+  desktop ganhou o diálogo “Sobre e licenças”; o instalador passou a declarar a origem no `LEIA-ME`.
+  Os documentos da raiz (`GOVERNANCE`, `CONTRIBUTING`, `MAINTAINERS`, `ROADMAP`, `SECURITY`) foram
+  reescritos para o Frete Líquido e o `LICENSE` teve o escopo delimitado.
+
 - **Desktop nativo 1.0.0 (M4): pacote autocontido, instalador e fim do launcher Edge.** O build
   publica `FreteLiquido.exe` single-file .NET 8 para `win-x64` e copia Node, JRE (`jlink`), JARs e
   banco para a mesma pasta. O instalador Inno Setup instala por usuário em

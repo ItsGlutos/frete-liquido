@@ -235,7 +235,7 @@ public sealed class NorteTela
             Premissas = resposta.Premissas,
             AvisosTexto = Lista(resposta.Avisos),
             PremissasTexto = Lista(resposta.Premissas),
-            Fonte = string.IsNullOrWhiteSpace(fonte) ? "Motores oficiais" : fonte,
+            Fonte = string.IsNullOrWhiteSpace(fonte) ? "Motores publicados pela Receita" : fonte,
             AtualizadoEm = DateTime.Now.ToString("HH:mm", cultura),
             Resumo = $"{consulta.UfOrigem} → {consulta.UfDestino} · {mesNome.ToLowerInvariant()} {linha.Ano} · {linha.Dias} dias",
         };

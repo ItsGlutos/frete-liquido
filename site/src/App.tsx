@@ -7,6 +7,7 @@ import Mechanism from './sections/Mechanism';
 import Demo from './components/Demo';
 import Horizon from './sections/Horizon';
 import Proof from './sections/Proof';
+import Transparency from './sections/Transparency';
 import DesktopApp from './components/DesktopApp';
 import DownloadBand from './components/DownloadBand';
 import ContactBand from './components/ContactBand';
@@ -27,6 +28,7 @@ export default function App() {
         <Demo />
         <Horizon />
         <Proof />
+        <Transparency />
         <DesktopApp />
         <DownloadBand />
         <ContactBand />

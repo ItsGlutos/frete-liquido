@@ -125,9 +125,12 @@ public partial class App : Application
             var menu = new NativeMenu();
             var abrir = new NativeMenuItem("Abrir Frete Líquido");
             abrir.Click += (_, _) => AtivarJanela();
+            var sobre = new NativeMenuItem("Sobre e licenças");
+            sobre.Click += (_, _) => Dispatcher.UIThread.Post(() => _janela?.AbrirSobre());
             var sair = new NativeMenuItem("Sair");
             sair.Click += (_, _) => SolicitarSaida();
             menu.Items.Add(abrir);
+            menu.Items.Add(sobre);
             menu.Items.Add(sair);
 
             _bandeja = new TrayIcon

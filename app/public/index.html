@@ -55,7 +55,7 @@
               <span class="scenario-chip__name" id="sideCenarioNome">Carregando…</span>
               <span class="scenario-chip__meta" id="sideCenarioMeta">—</span>
             </a>
-            <div class="engine-chip" title="Motores oficiais da Receita">
+            <div class="engine-chip" title="Motores publicados pela Receita Federal (MIT)">
               <span class="dot" id="engineDot"></span>
               <span class="engine-chip__text" id="engineVersion">conectando…</span>
               <span class="engine-chip__base" id="engineBase">Base —</span>
@@ -345,7 +345,7 @@
             </div>
 
             <footer class="footer">
-              <p id="footerCalc">CBS/IBS apurados pelo motor oficial; ICMS/PIS/COFINS, crédito, retenções e split conforme premissas; não substitui a apuração fiscal</p>
+              <p id="footerCalc">CBS/IBS apurados pelos motores publicados pela Receita Federal (MIT); ICMS/PIS/COFINS, crédito, retenções e split conforme premissas; não substitui a apuração fiscal. <a href="/transparencia.html">Origem e licenças</a></p>
               <p class="right" id="footerData">—</p>
             </footer>
           </section>
@@ -505,6 +505,7 @@
                 </details>
                 <div class="raw__bar">
                   <span id="memMotorOrigem">—</span>
+                  <a class="text-link" href="/transparencia.html">Origem e licenças</a>
                   <button class="ghost" type="button" id="copiarJson">Copiar JSON</button>
                 </div>
               </div>
@@ -516,6 +517,17 @@
             </footer>
           </section>
         </main>
+
+        <footer class="app-transparencia">
+          <div class="app-transparencia__in">
+            <p>
+              CBS/IBS apurados pelos
+              <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noreferrer">motores publicados pela Receita Federal</a>
+              (MIT). O Frete Líquido é um produto independente, sem vínculo ou endosso da Receita.
+              <a href="/transparencia.html">Transparência e licenças</a>.
+            </p>
+          </div>
+        </footer>
       </div>
     </div>
 

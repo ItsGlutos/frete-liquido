@@ -6,18 +6,24 @@ de terceiros incorporados ou usados pelo projeto. Nada na licença proprietária
 restringe os direitos concedidos pelas licenças abaixo sobre os respectivos
 componentes.
 
-## Motores oficiais da Receita Federal
+O Frete Líquido é um produto independente. Não é afiliado, mantido, patrocinado
+ou endossado pela Receita Federal do Brasil ou pelo SERPRO. A origem técnica dos
+motores, a versão incorporada e o histórico de sincronização estão em
+[TRANSPARENCY.md](TRANSPARENCY.md).
+
+## Motores publicados pela Receita Federal
 
 O projeto incorpora e deriva dos seguintes softwares, ambos distribuídos sob a
 licença MIT:
 
 - **Calculadora RTC — Regime Regular**  
   <https://github.com/ReceitaFederal/calculadora-rtc-regime-regular>  
-  Copyright (c) 2026 Receita Federal do Brasil
+  Versão incorporada: **1.7.2** · Copyright (c) 2026 Receita Federal do Brasil
 
 - **Calculadora RTC — Simples Nacional**  
   <https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional>  
-  Copyright (c) 2026 Receita Federal do Brasil  
+  Versão incorporada: **1.0.2** · Copyright (c) 2026 Receita Federal do Brasil
+
   O subtree em `simples-nacional/` mantém o arquivo original
   [`simples-nacional/LICENSE`](simples-nacional/LICENSE).
 

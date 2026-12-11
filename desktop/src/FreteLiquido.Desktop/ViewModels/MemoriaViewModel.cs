@@ -22,11 +22,11 @@ public sealed class MemoriaViewModel : ObservableObject
         new("ICMS interestadual de 7,00% na rota até 2028, com redução de 1/9 ao ano a partir de 2029."),
         new("PIS/COFINS de 9,25% apenas até 2026 e somente para a pagadora não cumulativa."),
         new("Simples/DAS: alíquotas efetivas do PGDAS (CBS 2,3591% + IBS 0,0260%) a partir de 2027."),
-        new("Cálculo de CBS/IBS apurado pelos motores oficiais da Receita (regime regular ou Simples Nacional)."),
+        new("Cálculo de CBS/IBS apurado pelos motores publicados pela Receita (regime regular ou Simples Nacional)."),
     };
 
     private string _json = string.Empty;
-    private string _fonte = "Norte · motor oficial";
+    private string _fonte = "Norte · motor publicado pela Receita";
     private string _resumo = "Nenhum cenário calculado.";
     private string _ano = "—";
     private string _certeza = "—";
@@ -100,7 +100,7 @@ public sealed class MemoriaViewModel : ObservableObject
         private set => Definir(ref _temDados, value);
     }
 
-    public void Atualizar(ConsultaNorte consulta, NorteResposta resposta, string fonte = "Motores oficiais")
+    public void Atualizar(ConsultaNorte consulta, NorteResposta resposta, string fonte = "Motores publicados pela Receita")
     {
         var linha = resposta.Anos.FirstOrDefault(a => a.Ano == resposta.AnoAlvo)
             ?? resposta.Anos.FirstOrDefault();
@@ -217,7 +217,7 @@ public sealed class MemoriaViewModel : ObservableObject
         Resumo =
             $"{consulta.UfOrigem} → {consulta.UfDestino} · {mes.ToLowerInvariant()} de {linha.Ano} · " +
             $"{modalidade.Curto} · {linha.Dias} dias";
-        Fonte = string.IsNullOrWhiteSpace(fonte) ? "Norte · motor oficial" : fonte;
+        Fonte = string.IsNullOrWhiteSpace(fonte) ? "Norte · motor publicado pela Receita" : fonte;
         Ano = linha.Ano.ToString(Formatador.Brasil);
         Certeza = RotuloCerteza(linha.Certeza);
         Proveniencia =

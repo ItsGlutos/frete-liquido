@@ -1,63 +1,54 @@
-# Governança do Projeto
+# Governança do Frete Líquido
 
-## 1. Objetivo
+## 1. Escopo
 
-Este documento define as regras de governança da **Calculadora de Tributos**,
-projeto de código aberto mantido pela Receita Federal do Brasil (RFB) e desenvolvido em
-parceria com o SERPRO. O objetivo é garantir a qualidade, rastreabilidade e sustentabilidade
-do projeto, definindo papéis, responsabilidades e processos de decisão.
+Este documento rege o repositório e o produto **Frete Líquido**. Ele não rege os dois motores de
+cálculo herdados da Receita Federal do Brasil, que têm governança própria nos repositórios oficiais:
 
-## 2. Papéis e Responsabilidades
+- [calculadora-rtc-regime-regular](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular)
+- [calculadora-rtc-simples-nacional](https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional)
 
-| Perfil               | Responsabilidade                                                                                   | Instituição   |
-|----------------------|----------------------------------------------------------------------------------------------------|---------------|
-| **Administrador**    | Gestão de permissões, criação de repositórios, auditoria de acessos                                | RFB           |
-| **Líder Técnico**    | Decisões estratégicas, aprovação de mudanças arquiteturais, alinhamento institucional              | RFB           |
-| **Mantenedor**       | Revisão de código (code review), gestão de issues, garantia da qualidade e segurança               | RFB / SERPRO  |
-| **Desenvolvedor**    | Desenvolvimento de funcionalidades, correção de bugs, escrita de testes                            | RFB / SERPRO  |
-| **Leitor**           | Leitura do código-fonte, abertura de Issues e participação em Discussions                          | Externo       |
+A origem, a versão incorporada e as obrigações de licença estão em
+[TRANSPARENCY.md](TRANSPARENCY.md).
 
-## 3. Versionamento
+## 2. Papéis
 
-O projeto adota **Semantic Versioning (SemVer)** com a estrutura `MAJOR.MINOR.PATCH`:
+| Perfil | Responsabilidade |
+|---|---|
+| **Titular e mantenedor** | Decisões de produto, arquitetura, licenciamento, releases e segurança do Frete Líquido. |
+| **Colaborador autorizado** | Alterações de código sob contrato ou autorização escrita; segue o `CONTRIBUTING.md`. |
+| **Leitor** | Leitura do código, abertura de issues e relato responsável de segurança. |
 
-- **MAJOR**: mudanças incompatíveis com versões anteriores da API
-- **MINOR**: novas funcionalidades retrocompatíveis
-- **PATCH**: correções de bugs retrocompatíveis
+O mantenedor do produto está identificado em [MAINTAINERS.md](MAINTAINERS.md).
 
-Todas as versões são registradas no [CHANGELOG.md](CHANGELOG.md).
+## 3. Versionamento e releases
 
-## 4. Processo Decisório
+O produto segue **Semantic Versioning** (`MAJOR.MINOR.PATCH`) e registra as mudanças em
+[CHANGELOG.md](CHANGELOG.md). Cada release:
 
-### 4.1 Mudanças de Rotina
+1. atualiza a versão do produto e o changelog;
+2. roda os testes de unidade, o build do site, do app e do desktop;
+3. preserva `LICENSE`, `THIRD_PARTY_NOTICES.md` e os avisos da MIT;
+4. atualiza [TRANSPARENCY.md](TRANSPARENCY.md) quando a versão de um motor mudar.
 
-Mudanças de rotina incluem correções de bugs, atualizações de tabelas tributárias e melhorias
-incrementais sem impacto arquitetural. O processo é:
+## 4. Decisões
 
-1. Abertura de issue descrevendo a necessidade e referência normativa (quando aplicável)
-2. Avaliação interna pela equipe da RFB
-3. Se aprovada, incorporadas por meio dos processos internos de desenvolvimento
-4. Validação automática por pipeline de integração contínua internos
+- **Rotina** — correções, textos, design e melhorias sem impacto de contrato: decisão do mantenedor,
+  com registro no changelog.
+- **Arquitetura ou contrato** — mudanças de API, banco, distribuição ou licenciamento: registro em
+  ADR em `docs/` ou `desktop/docs/`, revisão do mantenedor e atualização do changelog.
+- **Motores publicados pela Receita** — atualizações são importadas do upstream; correções de regra tributária não
+  são reimplementadas localmente. A sincronização é registrada em [TRANSPARENCY.md](TRANSPARENCY.md).
 
-### 4.2 Mudanças Arquiteturais
+## 5. Transparência
 
-Mudanças que impactam a arquitetura, contratos de API ou estrutura do banco de dados exigem:
+Toda menção pública aos motores deve apontar para o repositório oficial correspondente e para
+[TRANSPARENCY.md](TRANSPARENCY.md). É proibido remover avisos de copyright, sugerir endosso da
+Receita Federal ou apresentar o Frete Líquido como produto oficial. O fork no GitHub é mantido como
+prova de origem.
 
-1. Elaboração de Architecture Decision Record (ADR) em `docs/`
-2. Revisão e aprovação pelo Líder Técnico e Mantenedores
-3. Validação de conformidade com as normas da Reforma Tributária sobre o Consumo
-4. Registro no CHANGELOG.md e atualização do ROADMAP.md quando aplicável
+## 6. Canais
 
-### 4.3 Publicação de Novas Versões (Release)
-
-O processo de publicação de novas versões segue:
-
-1. Atualização do `pom.xml` com a nova versão SemVer
-2. Atualização do `CHANGELOG.md` com todas as alterações da versão
-3. Criação de tag Git com o número da versão (`vMAJOR.MINOR.PATCH`)
-4. Publicação de release no repositório com as notas de versão
-
-## 5. Canais de Comunicação
-
-- **Issues**: para relato de bugs e sugestões de melhoria técnica, examinadas pela equipe definida pela área de negócio da RFB
-- **Discussions**: para debate de propostas e esclarecimentos, examinadas pela equipe definida pela área de negócio da RFB
+- **Issues** — relatos de bug e sugestões sobre o Frete Líquido.
+- **Segurança** — siga [SECURITY.md](SECURITY.md); não abra issue pública.
+- **Contato** — <gustavinpinhero123@gmail.com>.

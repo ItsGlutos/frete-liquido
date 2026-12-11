@@ -112,7 +112,7 @@ export const PERFIS = [
     motor: 'regular',
     requerAliquotas: false,
     descricao: 'Destaca CBS/IBS no CT-e e transfere o crédito integral ao tomador.',
-    fonte: 'Crédito integral apurado pelo motor oficial.',
+    fonte: 'Crédito integral apurado pelo motor publicado pela Receita.',
   },
   {
     id: 'AUTONOMO_MEI',

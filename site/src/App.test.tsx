@@ -21,6 +21,20 @@ describe('página editorial', () => {
     expect(screen.getByRole('heading', { name: /Cada centavo com origem/ })).toBeInTheDocument();
   });
 
+  it('expõe a origem e a licença dos motores na seção de transparência', () => {
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', { name: /A conta vem de fora\. A origem fica à vista\./ })
+    ).toBeInTheDocument();
+    const repoLinks = screen.getAllByRole('link', { name: /Repositório oficial/i });
+    expect(repoLinks.map(link => link.getAttribute('href'))).toEqual([
+      'https://github.com/ReceitaFederal/calculadora-rtc-regime-regular',
+      'https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional'
+    ]);
+    expect(screen.getAllByText(/sem vínculo ou endosso/i).length).toBeGreaterThan(0);
+  });
+
   it('explica o aviso de download em vez de entregar um botão morto', async () => {
     const user = userEvent.setup();
     render(<App />);

@@ -12,10 +12,12 @@ O projeto tem três partes executáveis e uma vitrine estática:
 | Aplicação | Node 20+ (sem dependências) | `5180` | valida a entrada, escolhe o motor, aplica a regra do regime e serve a SPA de quatro views |
 | Vitrine | React 19 + Vite | — | site do projeto na Vercel |
 
-Os motores são forks locais de
-[`calculadora-rtc-regime-regular`](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular) e
-[`calculadora-rtc-simples-nacional`](https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional)
-(MIT). **Nenhuma alíquota de CBS/IBS é reimplementada na aplicação.**
+Os motores são derivados locais de
+[`calculadora-rtc-regime-regular`](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular) (1.7.2) e
+[`calculadora-rtc-simples-nacional`](https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional) (1.0.2),
+ambos MIT. **Nenhuma alíquota de CBS/IBS é reimplementada na aplicação.** A origem, a versão incorporada
+e o aviso de independência estão em [TRANSPARENCY.md](TRANSPARENCY.md): o Frete Líquido não é produto,
+nem é endossado pela Receita Federal ou pelo SERPRO.
 
 ## Por que três serviços
 
@@ -95,7 +97,7 @@ referência, cronograma de alíquotas e o cálculo do crédito/custo líquido. N
 
 ### `app/engine.js`
 
-Clientes dos dois motores oficiais. Monta a operação, faz a chamada com timeout, guarda a resposta bruta e lê
+Clientes dos dois motores publicados pela Receita. Monta a operação, faz a chamada com timeout, guarda a resposta bruta e lê
 o grupo IBS/CBS (ou o `tribCalc` do Simples). Também descobre a versão de cada motor, o catálogo de transição
 do regular e testa o endpoint oficial quando o catálogo não existe (motor “puro”).
 

@@ -1,4 +1,4 @@
-# Sobe os motores oficiais da Receita (regime regular e Simples Nacional) e a aplicacao Frete Liquido.
+# Sobe os motores publicados pela Receita (MIT: regime regular e Simples Nacional) e a aplicacao Frete Liquido.
 # Uso:  .\run.ps1            (porta 5180)
 #       .\run.ps1 -Abrir     (abre o navegador quando a aplicacao estiver no ar)
 #       .\run.ps1 -Porta 5200

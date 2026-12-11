@@ -1,68 +1,32 @@
-# Guia de Contribuição
+# Como contribuir
 
-Obrigado pelo interesse em contribuir com a **Calculadora de Tributos**!
-Este guia descreve como você pode participar do projeto de forma organizada e efetiva.
+O **Frete Líquido** é um produto proprietário. O código original é publicado para leitura,
+auditoria e avaliação técnica; ele não é software de código aberto.
 
----
+## Antes de contribuir
 
-## 1. Formas de Contribuição
+- **Pull requests externos não são aceitos** sem contrato ou autorização prévia e por escrito do
+  mantenedor. Envie a proposta por issue ou pelo contato abaixo antes de investir tempo em código.
+- **Bugs e sugestões** podem ser relatados nas issues do repositório, com passos de reprodução,
+  versão do app e o cenário usado.
+- **Vulnerabilidades** devem seguir [SECURITY.md](SECURITY.md) e não ser divulgadas em issue pública.
+- **Bugs nos motores publicados pela Receita** pertencem ao upstream e devem ser relatados nos repositórios da
+  Receita Federal:
+  [regime regular](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular) e
+  [Simples Nacional](https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional).
 
-Este projeto é mantido pela Receita Federal do Brasil (RFB) e pelo SERPRO.
-**Pull Requests externos não são aceitos diretamente.** Contribuições externas devem ser
-encaminhadas exclusivamente pelos canais oficiais listados abaixo:
+## Regras de atribuição
 
-| Canal                         | Tipo de Contribuição                                                                  |
-|-------------------------------|--------------------------------------------------------------------------------------|
-| **Issues do repositório**     | Relato de bugs, sugestões de melhoria, dúvidas técnicas                              |
-| **Discussions do repositório**| Debate de propostas      |
+Ao propor qualquer alteração que toque em código herdado, dependência ou material de terceiros:
 
-> **Nota:** Sugestões e correções recebidas por Issues ou Discussions serão avaliadas pela
-> equipe definida pela área de negócio da RFB responsável pelo projeto e, se aprovadas,
-> incorporadas por meio dos processos internos de desenvolvimento.
+1. preserve `LICENSE`, avisos de copyright e o texto da MIT;
+2. atualize [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) se entrar nova dependência;
+3. atualize [TRANSPARENCY.md](TRANSPARENCY.md) se a versão de um motor mudar;
+4. não remova links para os repositórios oficiais nem o aviso de independência.
 
----
+A versão incorporada de cada motor está em [TRANSPARENCY.md](TRANSPARENCY.md). O Frete Líquido não é
+afiliado, mantido, patrocinado ou endossado pela Receita Federal do Brasil ou pelo SERPRO.
 
-## 2. Relatos sobre o código
+## Contato
 
-### Bug Report
-
-Ao relatar um bug, inclua:
-
-- Versão da aplicação utilizada (campo `versao` no retorno da API ou `pom.xml`)
-- Endpoint afetado e payload de entrada utilizado
-- Comportamento observado vs. comportamento esperado
-- Logs de erro relevantes
-- Versão do Java e sistema operacional
-
-### Sugestão de Melhoria
-
-Ao sugerir uma melhoria, inclua:
-
-- Descrição clara do problema ou necessidade
-- Referência normativa aplicável (artigo de lei, nota técnica, portaria, etc.)
-- Proposta de solução ou comportamento esperado
-- Impacto esperado sobre outros endpoints ou funcionalidades
-
----
-
-## 3. Pull Requests
-
-**Este repositório não aceita Pull Requests abertos pelo público em geral no GitHub.**
-
-Eventuais Pull Requests abertos por usuários externos serão encerrados sem mesclagem.
-
----
-
-## 4. Padrões de Código
-
-- **Linguagem dos identificadores:** Português sem acentuação (ex: `calcularAliquota`, `buscarNcm`)
-- **Estilo:** convenções padrão Java (camelCase para métodos/variáveis, PascalCase para classes)
-- **JavaDoc:** obrigatório em classes de domínio, serviços e controllers
-- **Logs:** usar `SLF4J` com níveis adequados (`DEBUG`, `INFO`, `WARN`, `ERROR`). Proibido `System.out`
-- **Testes:** testes unitários obrigatórios; testes de integração quando aplicável
-
----
-
-## 5. Código de Conduta
-
-Ao participar deste projeto, você concorda em seguir nosso [Código de Conduta](CODE_OF_CONDUCT.md).
+<gustavinpinhero123@gmail.com>

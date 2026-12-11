@@ -1,8 +1,23 @@
-# Calculadora de Tributos
+# Frete Líquido
 
-## Descrição do Projeto
+**Simulador do custo líquido do frete para quem paga o frete.** O produto calcula quanto sobra
+depois do crédito de CBS/IBS, ano a ano da reforma, e mantém a memória de cálculo de cada passo.
 
-API REST que realiza o cálculo da CBS, do IBS e do Imposto Seletivo (Reforma Tributária do Consumo — LC 214/2025) nas operações do regime geral, consulta as tabelas oficiais usadas no cálculo e gera e valida os grupos de tributação dos documentos fiscais eletrônicos.
+> **Transparência e origem.** A CBS/IBS não é recalculada pelo Frete Líquido: ela vem de dois
+> motores publicados pela Receita Federal do Brasil — [Calculadora RTC — Regime
+> Regular](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular) (MIT, versão
+> incorporada 1.7.2) e [Calculadora RTC — Simples
+> Nacional](https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional) (MIT, versão
+> incorporada 1.0.2). O Frete Líquido é um produto independente, **sem vínculo, patrocínio ou
+> endosso** da Receita Federal ou do SERPRO. Links, versões e obrigações de licença estão em
+> [TRANSPARENCY.md](TRANSPARENCY.md) e [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Motor do regime regular (código herdado)
+
+O motor do regime regular, derivado da calculadora oficial, expõe uma API REST que realiza o
+cálculo da CBS, do IBS e do Imposto Seletivo (Reforma Tributária do Consumo — LC 214/2025) nas
+operações do regime geral, consulta as tabelas oficiais usadas no cálculo e gera e valida os grupos
+de tributação dos documentos fiscais eletrônicos.
 
 ---
 
@@ -34,16 +49,20 @@ Todos os caminhos começam com `http://localhost:8080/api/calculadora`. A lista 
 
 Exemplos de utilização da API estão em [docs/exemplos.md](docs/exemplos.md).
 
-### Dois motores oficiais
+### Dois motores publicados pela Receita Federal
 
-Este fork reúne as duas calculadoras oficiais da Receita para a reforma do consumo:
+Este projeto reúne as duas calculadoras publicadas pela Receita para a reforma do consumo, ambas
+sob licença MIT:
 
-| Motor | Repositório | Porta | Papel |
-|---|---|---|---|
-| Regime regular | [`calculadora-rtc-regime-regular`](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular) | `8080` | CBS/IBS das operações do regime regular |
-| Simples Nacional | [`calculadora-rtc-simples-nacional`](https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional) | `8082` | CBS/IBS do Simples (CT-e, NF-e, NFS-e) |
+| Motor | Repositório oficial | Versão incorporada | Porta | Papel |
+|---|---|---|---|---|
+| Regime regular | [`calculadora-rtc-regime-regular`](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular) | `1.7.2` | `8080` | CBS/IBS das operações do regime regular |
+| Simples Nacional | [`calculadora-rtc-simples-nacional`](https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional) | `1.0.2` | `8082` | CBS/IBS do Simples (CT-e, NF-e, NFS-e) |
 
-O código do Simples está em `simples-nacional/`, incorporado ao fork como *subtree* do repositório oficial. Os
+O Frete Líquido é independente e não é endossado pela Receita Federal. A origem, a versão e o status
+de sincronização de cada motor estão em [TRANSPARENCY.md](TRANSPARENCY.md).
+
+O código do Simples está em `simples-nacional/`, incorporado ao projeto como *subtree* do repositório oficial. Os
 dois motores são aplicações Spring Boot independentes, leem o **mesmo SQLite** (`calculadora/db/calculadora-pro.db`)
 e compartilham o schema criado pelo Flyway (a base já contém as tabelas do Simples a partir da `V0071`).
 
@@ -61,7 +80,7 @@ com alíquotas do PGDAS usa a `8082`.
 
 ### Simulador de frete
 
-Além dos endpoints de cálculo, este fork inclui um simulador da carga tributária do **transporte de
+Além dos endpoints de cálculo, este projeto inclui um simulador da carga tributária do **transporte de
 cargas** ao longo da transição da reforma (2025 a 2034), com interface visual simples em três abas:
 
 1. **Projeção anual** — valor do frete **diário, quinzenal ou mensal**, contando apenas **dias úteis**
@@ -103,7 +122,7 @@ reforma. A interface foi reorganizada em **quatro páginas**:
   leitura de por que a diária mais barata pode custar mais depois do crédito;
 - **Memória** — recibo do mês, premissas, memória do motor e resposta bruta; exportação do cenário em JSON;
 - **cenários salvos** — carregar, salvar, atualizar e excluir cenários; a diária vira faturamento mensal pelo
-  calendário de dias úteis, com os mesmos motores oficiais;
+  calendário de dias úteis, com os mesmos motores publicados pela Receita;
 - **premissas** — diária, base de dias, competência, regime do transportador, tipo de transportador
   (TDE/TAC/Simples/MEI), operação B2B/B2C, rota, regime da pagadora, proporção de operações tributadas e
   alíquotas do PGDAS.
@@ -144,7 +163,7 @@ Interface local: `http://127.0.0.1:5180` · site do projeto:
 
 ### Distribuição do desktop (Windows x64)
 
-O app nativo é distribuído com os motores oficiais e os runtimes na mesma pasta. O
+O app nativo é distribuído com os motores publicados pela Receita e os runtimes na mesma pasta. O
 build publica o executável Avalonia autocontido, copia os sidecars, gera o instalador
 por usuário e, opcionalmente, um ZIP portátil:
 
@@ -215,7 +234,7 @@ crédito de 15,50% e recomendação de renegociar até R$ 65.909,76 (R$ 3.468,93
 ### App desktop: Frete Líquido (nativo, .NET + Avalonia)
 
 > **Status (08/12/2026): M4 concluído.** A janela é Avalonia nativa, abre com o tema escuro/magma
-> dos tokens, sobe os motores oficiais e cobre Norte, Horizonte, Comparador e Memória. O M3 trouxe
+> dos tokens, sobe os motores publicados pela Receita e cobre Norte, Horizonte, Comparador e Memória. O M3 trouxe
 > cenários salvos/abertos, exportação JSON, recibo nativo do Norte, bandeja, instância única e
 > atalhos. O M4 publica o executável autocontido com os sidecars, gera o instalador por usuário e
 > aposenta o launcher do Edge. A decisão está na [ADR 002](desktop/docs/adr-002-ui-nativa.md), com
@@ -247,7 +266,7 @@ secundárias. O projeto está em [desktop/](desktop/README.md).
   Iniciar, atalho opcional na área de trabalho e desinstalador;
 - **comandos assíncronos** com debounce de 280 ms, cancelamento da consulta anterior e estado de erro
   com “Tentar de novo” — o resultado antigo fica marcado como desatualizado;
-- **motores oficiais**: partida fria sobe BFF Node e os dois Java em `127.0.0.1`, com Job Object para
+- **motores publicados pela Receita**: partida fria sobe BFF Node e os dois Java em `127.0.0.1`, com Job Object para
   não deixar processo órfão;
 - **testes**: 43/43 no desktop (32 no Core + 11 de apresentação, arquivo e instância única) e
   95/95 no app web; build sem avisos no SDK 8.
@@ -326,8 +345,8 @@ java -version
 ### 2. Clonar o Repositório
 
 ```bash
-git clone https://github.com/ReceitaFederal/calculadora-rtc-regime-regular.git
-cd calculadora-rtc-regime-regular
+git clone https://github.com/ItsGlutos/frete-liquido.git
+cd frete-liquido
 ```
 
 ### 3. Gerar o Banco de Dados (obrigatório)
@@ -424,9 +443,13 @@ desktop, API de frete, documentação e design — é distribuído sob a licenç
 todos os direitos reservados, sem concessão de uso, cópia, modificação, distribuição ou exploração comercial
 sem autorização prévia e por escrito.
 
-Os dois motores oficiais da Receita Federal incorporados ao fork continuam sob a licença **MIT** e mantêm
-seus avisos de copyright. Os créditos e o texto integral estão em
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); o subtree do Simples mantém o arquivo
-[simples-nacional/LICENSE](simples-nacional/LICENSE).
+Os dois motores publicados pela Receita Federal incorporados ao projeto continuam sob a licença **MIT** e
+mantêm seus avisos de copyright. A versão incorporada é 1.7.2 (regime regular) e 1.0.2 (Simples
+Nacional). Os créditos, o texto integral e o status de sincronização estão em
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) e [TRANSPARENCY.md](TRANSPARENCY.md); o subtree do
+Simples mantém o arquivo [simples-nacional/LICENSE](simples-nacional/LICENSE).
+
+O Frete Líquido é independente e não é afiliado, mantido, patrocinado ou endossado pela Receita
+Federal do Brasil ou pelo SERPRO.
 
 Para licenciamento comercial, entre em contato: <gustavinpinhero123@gmail.com>.

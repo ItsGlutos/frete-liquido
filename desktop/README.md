@@ -8,6 +8,14 @@
 > checkpoints em [M0](docs/m0-nativo.md), [M1](docs/m1-nativo.md),
 > [M2](docs/m2-nativo.md), [M3](docs/m3-nativo.md) e [M4](docs/m4-nativo.md).
 
+> **Transparência.** CBS/IBS vêm dos motores publicados pela Receita Federal —
+> [regime regular](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular) (1.7.2) e
+> [Simples Nacional](https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional) (1.0.2),
+> ambos MIT. O Frete Líquido é independente, sem vínculo ou endosso da Receita. O diálogo
+> **Sobre e licenças** (topo e menu da bandeja), o `LEIA-ME.txt` e o `versao.txt` do pacote repetem
+> a origem e as versões; os avisos completos estão em `LICENSE`, `THIRD_PARTY_NOTICES.md` e
+> `TRANSPARENCY.md`. Ver [TRANSPARENCY.md](../TRANSPARENCY.md).
+
 ![Norte com toolbar de arquivo](../docs/redesign/desktop-nativo/m3-norte.png)
 
 ## O que está pronto
@@ -21,7 +29,7 @@
 - **Assíncrono de verdade** — cada alteração espera 280 ms, cancela a consulta anterior e só
   aplica a última resposta. O resultado antigo fica visível com o selo “resultado anterior”, e a
   falha mostra a mensagem do BFF com “Tentar de novo”.
-- **Motores oficiais e sidecars** — o supervisor reaproveita serviços saudáveis ou sobe o BFF
+- **Motores publicados pela Receita e sidecars** — o supervisor reaproveita serviços saudáveis ou sobe o BFF
   Node e os dois Java em `127.0.0.1`, com portas alternativas, logs e Job Object para não deixar
   processo órfão.
 - **Horizonte** — crédito efetivo por marco e efeito no caixa por R$ 100 mil em `/api/reforma`,
@@ -198,5 +206,5 @@ O build de distribuição fica na raiz: `scripts/build-desktop.ps1` e o atalho
 ## Decisões
 
 A escolha de stack está na [ADR 001](docs/adr-001-stack-avalonia.md) e a migração para UI nativa
-na [ADR 002](docs/adr-002-ui-nativa.md). Em resumo: Avalonia sobre os motores oficiais, sem
+na [ADR 002](docs/adr-002-ui-nativa.md). Em resumo: Avalonia sobre os motores publicados pela Receita, sem
 WebView2 e sem reescrever as regras fiscais; a UI web continua como referência e fallback.

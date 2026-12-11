@@ -47,7 +47,7 @@ const SCREENS = [
   {
     step: 'Tela 04 · Memória',
     title: 'Cada centavo com origem.',
-    text: 'O recibo do Norte: cenário consultado, base de comparação de 2026, composição do crédito, série anual, avisos e premissas. Ao lado, a consulta e a resposta do motor oficial em JSON.',
+    text: 'O recibo do Norte: cenário consultado, base de comparação de 2026, composição do crédito, série anual, avisos e premissas. Ao lado, a consulta e a resposta do motor publicado pela Receita em JSON.',
     image: capturaMemoria,
     alt: 'Tela Memória do Frete Líquido desktop em tema escuro: recibo do Norte com valor do frete, rota, competência, regime e base de comparação de 2026; à direita, o JSON com a consulta e a resposta do motor.',
     caption: 'Memória · captura real da versão 1.0.0',
@@ -60,7 +60,7 @@ const SCREENS = [
 ];
 
 const READY = [
-  'Motores oficiais do regime regular e do Simples Nacional',
+  'Motores publicados pela Receita (MIT): regime regular e Simples Nacional',
   'Base V0073 e serviços empacotados no próprio app',
   'Cenário em arquivo, relatório JSON e bandeja',
   'Atalhos de teclado em todas as abas'
@@ -78,10 +78,10 @@ export default function DesktopApp() {
     <section className="edi-section desktop" id="desktop" aria-labelledby="desktop-title">
       <div className="shell">
         <SectionHead
-          index="07"
+          index="08"
           id="desktop-title"
           title="O desktop inteiro, tela por tela."
-          lede="Quatro telas, uma única simulação. Você muda o frete na Norte e o Horizonte, o Comparador e a Memória respondem juntos — com os motores oficiais rodando dentro do app."
+          lede="Quatro telas, uma única simulação. Você muda o frete na Norte e o Horizonte, o Comparador e a Memória respondem juntos — com os motores publicados pela Receita (MIT) rodando dentro do app."
           note="desktop · Windows x64 · v1.0.0"
         />
 
@@ -132,10 +132,14 @@ export default function DesktopApp() {
         </div>
 
         <p className="desk-note">
-          Os cálculos rodam nos motores oficiais, com o cronograma da LC 214/2025 e a base V0073
-          empacotados no app — sem servidor externo e sem conexão obrigatória. O instalador ainda
-          não está publicado e será distribuído sem assinatura de código nesta primeira rodada.
-          Requer Windows 10 ou 11, 64 bits.
+          Os cálculos rodam nos motores publicados pela Receita (MIT), com o cronograma da LC
+          214/2025 e a base V0073 empacotados no app — sem servidor externo e sem conexão
+          obrigatória. O instalador ainda não está publicado e será distribuído sem assinatura de
+          código nesta primeira rodada. Requer Windows 10 ou 11, 64 bits.{' '}
+          <a className="text-link" href="#transparencia">
+            Origem e licenças
+          </a>
+          .
         </p>
 
         <p className="desk-cta">

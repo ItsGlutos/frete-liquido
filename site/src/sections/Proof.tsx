@@ -4,9 +4,10 @@ import SectionHead from '../components/SectionHead';
 const FACTS = [
   { label: 'Motor do regime regular', value: 'Spring Boot · :8080', href: LINKS.engineRegular },
   { label: 'Motor do Simples Nacional', value: 'Spring Boot · :8082', href: LINKS.engineSimples },
+  { label: 'Licença dos motores', value: 'MIT · Receita Federal', href: LINKS.transparency },
   { label: 'CBS/IBS', value: 'apurados pelo motor' },
   { label: 'Base de dados', value: 'SQLite · Flyway' },
-  { label: 'Licença', value: 'Proprietária', href: LINKS.license }
+  { label: 'Licença do produto', value: 'Proprietária', href: LINKS.license }
 ];
 
 const REQUEST = `POST /api/calculadora/regime-geral
@@ -39,8 +40,8 @@ export default function Proof() {
           index="06"
           id="prova-title"
           title="Nenhuma alíquota é inventada."
-          lede="O app não recria o cronograma da reforma. Ele chama o motor do regime regular ou o do Simples Nacional e usa o destaque do documento como teto do crédito."
-          note="Dois motores oficiais · LC 214/2025"
+          lede="O app não recria o cronograma da reforma. Ele chama o motor do regime regular ou o do Simples Nacional, ambos publicados pela Receita Federal sob licença MIT, e usa o destaque do documento como teto do crédito."
+          note="Dois motores MIT · LC 214/2025"
         />
 
         <div className="proof">
@@ -67,6 +68,11 @@ export default function Proof() {
               O motor devolve CBS/IBS e a memória. O ICMS e o PIS/COFINS entram pelo cronograma da
               LC 214/2025; na conta do crédito, o destaque é o limite. Quando o motor não responde,
               o app mostra o erro e o comando para subir — não inventa um cálculo de reserva.
+              A origem e a licença estão em{' '}
+              <a className="text-link" href={LINKS.transparency} target="_blank" rel="noreferrer">
+                Transparência e origem
+              </a>
+              ; o Frete Líquido é independente e não é endossado pela Receita Federal.
             </p>
           </div>
 

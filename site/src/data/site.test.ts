@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { COMPOSITION_ROWS, HORIZON, TRANSPORTERS, decimals, money, percent } from './site';
+import {
+  COMPOSITION_ROWS,
+  ENGINES,
+  HORIZON,
+  LINKS,
+  TRANSPORTERS,
+  decimals,
+  money,
+  percent
+} from './site';
 
 const plain = (value: string) => value.replace(/\s/g, ' ');
 
@@ -36,5 +45,14 @@ describe('dados da vitrine', () => {
       expect(point.net).toBeCloseTo(1000 * (1 - point.load), 2);
     }
     expect(HORIZON.map(point => point.year)).toEqual([2026, 2027, 2029, 2033]);
+  });
+
+  it('mantém a atribuição dos motores com repositório oficial e versão', () => {
+    expect(ENGINES).toHaveLength(2);
+    expect(ENGINES.map(engine => engine.version)).toEqual(['1.7.2', '1.0.2']);
+    expect(LINKS.engineRegular).toMatch(/^https:\/\/github\.com\/ReceitaFederal\//);
+    expect(LINKS.engineSimples).toMatch(/^https:\/\/github\.com\/ReceitaFederal\//);
+    expect(LINKS.transparency).toContain('TRANSPARENCY.md');
+    expect(LINKS.notices).toContain('THIRD_PARTY_NOTICES.md');
   });
 });

@@ -15,10 +15,10 @@ const CASES = [
   {
     label: 'Como usar',
     title: 'Cinco dados. Uma resposta rastreável.',
-    text: 'Você informa o cenário; o app escolhe o motor oficial do regime e devolve o destaque, o crédito e o líquido com a memória de cada passo.',
+    text: 'Você informa o cenário; o app escolhe o motor publicado pela Receita e devolve o destaque, o crédito e o líquido com a memória de cada passo.',
     items: [
       'Informe frete, rota, regime, ano e operação',
-      'O app escolhe o motor oficial',
+      'O app escolhe o motor publicado pela Receita',
       'Leia crédito, líquido e recomendação',
       'Salve o cenário e reabra depois'
     ]

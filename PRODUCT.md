@@ -9,7 +9,7 @@ web
 ## Stack
 
 Vitrine: React 19 + Vite + TypeScript, publicada na Vercel a partir de `site/`.
-Produto: aplicação Node + SPA em `app/`, dois motores Spring Boot oficiais (regime regular na 8080 e
+Produto: aplicação Node + SPA em `app/`, dois motores Spring Boot publicados pela Receita (regime regular na 8080 e
 Simples Nacional na 8082) e app desktop .NET 8 + Avalonia em `desktop/`.
 
 ## Users
@@ -28,9 +28,12 @@ recupera e a partir de quando o frete fica mais caro.
 
 ## Positioning
 
-O produto **não recalcula alíquota**: CBS/IBS são apurados pelos dois motores oficiais da Receita
-Federal, e a aplicação decide apenas quanto do destaque do documento o pagador consegue aproveitar. O
-teto do crédito é o destaque; a diferença entre regimes é o que a planilha não mostra.
+O produto **não recalcula alíquota**: CBS/IBS são apurados pelos dois motores publicados pela Receita
+Federal — [regime regular](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular) e
+[Simples Nacional](https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional) — e a aplicação
+decide apenas quanto do destaque do documento o pagador consegue aproveitar. O teto do crédito é o
+destaque; a diferença entre regimes é o que a planilha não mostra. O Frete Líquido é um produto
+independente, sem vínculo ou endosso da Receita Federal ([TRANSPARENCY.md](TRANSPARENCY.md)).
 
 ## Operating Context
 
@@ -56,7 +59,8 @@ teto do crédito é o destaque; a diferença entre regimes é o que a planilha n
   número. O produto deve nomear a certeza (Lei, Referência, Premissa).
 - A vitrine é estática: não há backend hospedado nem cálculo server-side na Vercel.
 - Distribuição: o Frete Líquido é proprietário (`LICENSE`); uso por clientes ou parceiros depende de
-  contrato de licença comercial. Apenas os motores oficiais da Receita Federal permanecem sob MIT.
+  contrato de licença comercial. Apenas os motores publicados pela Receita Federal permanecem sob MIT
+  ([TRANSPARENCY.md](TRANSPARENCY.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
 ## Brand Commitments
 
@@ -70,15 +74,15 @@ teto do crédito é o destaque; a diferença entre regimes é o que a planilha n
 
 - `app/docs/capturas/` — capturas reais do app (Norte, Horizonte, Comparador, Memória, mobile).
 - `app/README.md` — tabela de aceite de 2027: R$ 155,00 / R$ 85,00 / R$ 23,85 de crédito para R$ 1.000,00.
-- `ARCHITECTURE.md` e `docs/frete.md` — arquitetura dos dois motores e cronograma.
-- Release do desktop no GitHub; motores oficiais públicos da Receita Federal (MIT); licença do produto
-  proprietária (`LICENSE`, desde 05/12/2026).
+- `ARCHITECTURE.md` e `docs/frete.md` - arquitetura dos dois motores e cronograma.
+- Release do desktop no GitHub; motores públicos da Receita Federal (MIT, versões 1.7.2 e 1.0.2);
+  licença do produto proprietária (`LICENSE`, desde 05/12/2026).
 - Não há clientes, depoimentos, preços ou SLA confirmados; a vitrine não deve inventá-los.
 
 ## Product Principles
 
 1. O número que decide é o líquido, e ele precisa vir com a memória do cálculo.
-2. Nenhuma alíquota é recriada no app: o destaque do motor oficial é o teto do crédito.
+2. Nenhuma alíquota é recriada no app: o destaque do motor publicado pela Receita é o teto do crédito.
 3. Certeza é parte do dado: Lei, Referência e Premissa não se misturam.
 4. O mesmo preço nominal pode esconder custos diferentes; mostrar o regime, não só o total.
 5. Falha explícita: sem motor, o app mostra o erro e o comando — não inventa um cálculo de reserva.

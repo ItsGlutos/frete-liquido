@@ -5,13 +5,20 @@ ICMS e PIS/COFINS), compara transportadoras de regimes tributários diferentes e
 da reforma tributária, ano a ano (2025–2033)** — incluindo o desembolso com repasse, o preço que você
 deveria pagar e o que fazer em cada ano.
 
-O CBS/IBS **não é calculado neste projeto**. Cada simulação chama um dos dois motores oficiais da Receita,
-ambos com licença MIT e execução local, e a resposta bruta fica disponível na interface para auditoria:
+O CBS/IBS **não é calculado neste projeto**. Cada simulação chama um dos dois motores publicados pela
+Receita Federal, ambos com licença MIT e execução local, e a resposta bruta fica disponível na interface
+para auditoria:
 
-| Perfil | Motor | Porta |
-|---|---|---|
-| Regime regular e Simples híbrido | [`calculadora-rtc-regime-regular`](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular) | `8080` |
-| Simples/DAS com alíquotas do PGDAS | [`calculadora-rtc-simples-nacional`](https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional) | `8082` |
+| Perfil | Motor | Versão incorporada | Porta |
+|---|---|---|---|
+| Regime regular e Simples híbrido | [`calculadora-rtc-regime-regular`](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular) | `1.7.2` | `8080` |
+| Simples/DAS com alíquotas do PGDAS | [`calculadora-rtc-simples-nacional`](https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional) | `1.0.2` | `8082` |
+
+> **Transparência.** O Frete Líquido é um produto independente, sem vínculo ou endosso da Receita
+> Federal ou do SERPRO. A origem, a versão e o escopo da licença estão em
+> [TRANSPARENCY.md](../TRANSPARENCY.md); os avisos completos, em
+> [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). A interface expõe a página local
+> `/transparencia.html` e a API devolve `motor.repositorio` e `motor.licenca` em cada simulação.
 
 ## Nova interface
 
@@ -20,8 +27,8 @@ Horizonte, Comparador e Memória — com o sistema duotone graphite navy / haze 
 navegação lateral no desktop e quatro abas no celular. Ela trabalha com o **perfil do transportador**
 (diária, competência, dias faturáveis, regime e rota): a calculadora fecha o mês, o horizonte mostra a
 trajetória por R$ 100 mil, o comparador coloca três regimes no mesmo trecho e a memória abre o recibo e a
-resposta bruta do motor. O cálculo continua sendo apurado pelos motores oficiais; nenhuma alíquota de
-CBS/IBS é recalculada na interface.
+resposta bruta do motor. O cálculo continua sendo apurado pelos motores publicados pela Receita;
+nenhuma alíquota de CBS/IBS é recalculada na interface.
 
 A interface nova abre em **novembro de 2026** com o perfil salvo *Carreta dedicada · SP → BA* (R$ 3.500,00/dia,
 19 dias úteis, 16,25% de crédito). A página aceita qualquer ano de 2026 a 2033 e mantém os cenários salvos em
