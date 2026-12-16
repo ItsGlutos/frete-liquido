@@ -78,14 +78,26 @@ export default function Proof() {
 
           <div className="contract">
             <div className="contract__block">
-              <p className="contract__title">Requisição</p>
-              <pre>
+              <p className="contract__title" id="contract-request-title">
+                Requisição
+              </p>
+              <pre
+                tabIndex={0}
+                role="region"
+                aria-labelledby="contract-request-title"
+              >
                 <code>{REQUEST}</code>
               </pre>
             </div>
             <div className="contract__block">
-              <p className="contract__title">Resposta · recorte</p>
-              <pre>
+              <p className="contract__title" id="contract-response-title">
+                Resposta · recorte
+              </p>
+              <pre
+                tabIndex={0}
+                role="region"
+                aria-labelledby="contract-response-title"
+              >
                 <code>{RESPONSE}</code>
               </pre>
             </div>

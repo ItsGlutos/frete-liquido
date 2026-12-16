@@ -19,9 +19,10 @@ rodapé e no README do site.
 - **Transformação:** redimensionamento para 1280 px de largura (JPEG, qualidade 72–75) e recorte via
   `object-fit` no CSS. O tratamento em preto e branco é aplicado no CSS (`filter: grayscale`), não no
   arquivo original.
-- **Variantes responsivas:** cada fotografia ganhou `-640.jpg` e `-960.jpg`, redimensionadas com
-  interpolação bicúbica (qualidade 78) e servidas por `srcset`/`sizes` para evitar baixar 1280 px em
-  telas pequenas.
+- **Variantes responsivas:** cada fotografia ganhou `-480.jpg`, `-640.jpg`, `-720.jpg` e `-960.jpg`,
+  redimensionadas com interpolação bicúbica (qualidade 70–78) e servidas por `srcset`/`sizes`. O
+  `sizes` acompanha o slot real em celular, tablet, desktop e telas largas; a hero ainda é pré-carregada
+  no HTML com `imagesrcset`/`imagesizes` equivalentes.
 - **Proveniência:** os identificadores das imagens estão preservados nas URLs acima; não há imagem
   gerada por IA nesta página.
 
@@ -65,7 +66,7 @@ A marca do Frete Líquido (chama entre colchetes) passou a ser a única identida
 | -------------------------- | ------------------------------------------------ |
 | `public/logo.svg`          | Arquivo oficial, com as cores originais da marca |
 | `public/favicon.svg`       | Favicon adaptado aos tokens do site              |
-| `public/favicon.ico`       | Fallback de 16 a 256 px para navegadores antigos |
+| `public/favicon.ico`       | Fallback compacto de 16, 32 e 48 px em PNG (≈5 KB) |
 | `public/apple-touch-icon.png` | Ícone de 180 px para iOS                      |
 | `public/icon-192.png`      | Ícone do manifest (Android/PWA)                  |
 | `public/icon-512.png`      | Ícone do manifest em alta resolução              |

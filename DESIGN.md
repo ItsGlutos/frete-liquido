@@ -3,7 +3,7 @@ name: Frete Líquido
 description: Calculadora de custo líquido de frete sob a reforma tributária.
 colors:
   ground: "#070B11"
-  shell: "#090E15"
+  shell: "#090F17"
   panel: "#0C131D"
   panel-raised: "#101927"
   ink: "#F3F6FB"

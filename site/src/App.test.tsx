@@ -35,6 +35,17 @@ describe('página editorial', () => {
     expect(screen.getAllByText(/sem vínculo ou endosso/i).length).toBeGreaterThan(0);
   });
 
+  it('torna os blocos de contrato regiões roláveis pelo teclado', () => {
+    render(<App />);
+
+    const request = screen.getByRole('region', { name: 'Requisição' });
+    const response = screen.getByRole('region', { name: 'Resposta · recorte' });
+    expect(request.tagName).toBe('PRE');
+    expect(request).toHaveAttribute('tabindex', '0');
+    expect(response.tagName).toBe('PRE');
+    expect(response).toHaveAttribute('tabindex', '0');
+  });
+
   it('explica o aviso de download em vez de entregar um botão morto', async () => {
     const user = userEvent.setup();
     render(<App />);
