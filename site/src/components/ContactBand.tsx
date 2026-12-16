@@ -40,7 +40,7 @@ export default function ContactBand() {
           <p className="fine">
             Simulação, não apuração fiscal. Os números do exemplo são do aceite do projeto, com
             CBS/IBS apurados pelos motores publicados pela Receita (MIT).{' '}
-            <a className="text-link" href="#transparencia">
+            <a className="inline-link" href="#transparencia">
               Origem e licenças
             </a>
             .

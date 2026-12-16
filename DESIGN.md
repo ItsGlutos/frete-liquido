@@ -319,5 +319,7 @@ A home do site usa o mesmo sistema de tokens em uma composição de campanha, n�
 - **Ritmo.** Seções alternam título grande, tabela, prosa e silêncio; o fio de 1 px e o espaço fazem a separação. O magma fica nos índices, no CTA, nos links ativos e no foco.
 - **Download reservado.** O botão magma existe em três pontos; ao ser ativado, rola até a seção `#download`, revela um aviso `role="status"` e move o foco para ele. Não há download real nesta fase.
 - **Piso de texto.** Apoio, legendas e notas usam 12 px; rótulos funcionais (nav, tabela, metadados) seguem em 11 px, conforme o piso existente.
+- **Monitores largos e ultrawide.** O shell mantém 1200 px até 1699 px; em 1700–2399 px cresce para até 1400 px e, a partir de 2400 px, para até 1600 px, com gutters proporcionais e conteúdo centralizado.
+- **Refluxo intermediário.** Entre 701 e 980 px as seções e as capturas do desktop passam a uma coluna; abaixo de 700 px o hero reduz o respiro entre texto e ações, e a fita do exemplo mantém a tabela dentro do cartão. O menu suspenso tem altura máxima do viewport e rolagem interna em telas baixas.
 
 Nenhum token novo de cor ou tipografia foi introduzido; a camada usa apenas `var(--…)` e as famílias já definidas.

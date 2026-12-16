@@ -21,7 +21,7 @@ export default function EditorialHero() {
         <div className="edi-hero__intro">
           <p className="edi-hero__lede">
             O Frete Líquido apura o crédito de CBS/IBS de cada CT-e nos dois{' '}
-            <a className="text-link" href="#transparencia">
+            <a className="inline-link" href="#transparencia">
               motores publicados pela Receita Federal
             </a>{' '}
             e revela o custo que sobra para quem paga o frete — regime por regime, ano a ano.
@@ -107,7 +107,7 @@ export default function EditorialHero() {
             </table>
             <p className="edi-tape__note">
               SP → BA · Exemplo do aceite do projeto. CBS/IBS apurados pelos{' '}
-              <a className="text-link" href="#transparencia">
+              <a className="inline-link" href="#transparencia">
                 motores publicados pela Receita
               </a>{' '}
               (MIT).

@@ -232,6 +232,22 @@ img {
   border-color: var(--magma);
 }
 
+.inline-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--control-rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+
+.inline-link:hover {
+  color: var(--magma);
+  text-decoration-color: var(--magma);
+}
+
 /* ---------- folha de conferência ---------- */
 
 .sheet {
@@ -1120,6 +1136,10 @@ img {
   color: var(--ink);
 }
 
+.transp__note > p:not(.transp__docs) {
+  max-width: 68ch;
+}
+
 .transp__docs {
   display: flex;
   flex-wrap: wrap;
@@ -1252,7 +1272,9 @@ img {
   .ledger__regime {
     grid-column: 1;
     grid-row: 2;
+    min-width: 0;
     margin-top: 2px;
+    overflow-wrap: anywhere;
   }
 
   .ledger__credit {
@@ -1569,6 +1591,10 @@ section[id] {
 }
 
 .site-head__drawer {
+  max-height: calc(100vh - 65px);
+  max-height: calc(100dvh - 65px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border-top: 1px solid var(--hairline);
   background: var(--shell);
 }
@@ -1750,20 +1776,20 @@ section[id] {
 }
 
 .edi-tape__table th:nth-child(1) {
-  width: 40%;
+  width: 38%;
 }
 
 .edi-tape__table th:nth-child(2) {
-  width: 34%;
+  width: 32%;
 }
 
 .edi-tape__table th:nth-child(3) {
-  width: 26%;
+  width: 30%;
 }
 
 .edi-tape__table th,
 .edi-tape__table td {
-  padding: 9px 8px 9px 0;
+  padding: 9px 6px 9px 0;
   border-bottom: 1px solid var(--hairline-soft);
   font-size: 11px;
   line-height: 1.35;
@@ -1774,7 +1800,7 @@ section[id] {
 .edi-tape__table th:last-child,
 .edi-tape__table td:last-child {
   padding-right: 0;
-  padding-left: 8px;
+  padding-left: 6px;
 }
 
 .edi-tape__table td:nth-child(2),
@@ -2495,6 +2521,10 @@ section[id] {
   .site-foot__brand {
     grid-column: 1 / -1;
   }
+
+  .desk-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 700px) {
@@ -2506,8 +2536,17 @@ section[id] {
     min-height: 60px;
   }
 
+  .site-head__drawer {
+    max-height: calc(100vh - 61px);
+    max-height: calc(100dvh - 61px);
+  }
+
   .edi-hero {
-    padding-top: 32px;
+    padding-top: 28px;
+  }
+
+  .edi-hero__intro {
+    gap: 24px;
   }
 
   .edi-hero__media {
@@ -2603,6 +2642,15 @@ section[id] {
 }
 
 @media (max-width: 420px) {
+  .edi-hero__lede {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .edi-note {
+    white-space: normal;
+  }
+
   .edi-tape {
     padding: 12px;
   }
@@ -2631,5 +2679,17 @@ section[id] {
 @media (min-width: 981px) {
   .site-head__drawer {
     display: none;
+  }
+}
+
+@media (min-width: 1700px) {
+  .shell {
+    width: min(1400px, calc(100% - 128px));
+  }
+}
+
+@media (min-width: 2400px) {
+  .shell {
+    width: min(1600px, calc(100% - 176px));
   }
 }

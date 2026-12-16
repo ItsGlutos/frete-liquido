@@ -13,7 +13,7 @@ const STEPS = [
     text: (
       <>
         Em 2027, o CT-e destaca CBS 8,40% e IBS 0,10% sobre o frete. O valor vem do{' '}
-        <a className="text-link" href="#transparencia">
+        <a className="inline-link" href="#transparencia">
           motor publicado pela Receita
         </a>
         , não de uma tabela digitada no app.

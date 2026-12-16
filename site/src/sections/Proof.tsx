@@ -69,7 +69,7 @@ export default function Proof() {
               LC 214/2025; na conta do crédito, o destaque é o limite. Quando o motor não responde,
               o app mostra o erro e o comando para subir — não inventa um cálculo de reserva.
               A origem e a licença estão em{' '}
-              <a className="text-link" href={LINKS.transparency} target="_blank" rel="noreferrer">
+              <a className="inline-link" href={LINKS.transparency} target="_blank" rel="noreferrer">
                 Transparência e origem
               </a>
               ; o Frete Líquido é independente e não é endossado pela Receita Federal.
